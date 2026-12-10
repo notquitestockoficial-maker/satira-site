@@ -32,4 +32,5 @@ function renderCalendar() {
 document.querySelector('#calendar-prev').addEventListener('click', () => { calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1); renderCalendar(); });
 document.querySelector('#calendar-next').addEventListener('click', () => { calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1); renderCalendar(); });
 renderCalendar();
+window.addEventListener('load', () => window.instgrm?.Embeds?.process?.());
 
