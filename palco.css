@@ -34,18 +34,48 @@ html {
   .satira-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .satira-grafia {
     display: block;
+    position: relative;
     aspect-ratio: 314 / 138;
     /* Usa só o lettering do topo da arte original da coleção. */
-    background: url("media/camiseta-preta-1515.webp") 66.028% 1.778% / 482.484% 752.174% no-repeat;
+    --satira-arte: url("media/camiseta-preta-1515.webp") 66.028% 1.778% / 482.484% 752.174% no-repeat;
+  }
+  .satira-grafia::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--satira-arte);
     filter: url("#satira-tinta") drop-shadow(0 1px 0 #ab815d);
   }
   .site-header .satira-grafia { width: clamp(99px, 10vw, 130px); }
   .hero-marca .satira-grafia {
     width: min(100%, 395px);
+  }
+  .hero-marca .satira-grafia::before {
     filter: url("#satira-tinta") drop-shadow(0 1px 0 #ffd5a2)
       drop-shadow(0 3px 0 #8d552e) drop-shadow(0 9px 13px #dd894646);
   }
   .band-footer-wordmark .satira-grafia { width: clamp(150px, 20vw, 230px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (mask-image: linear-gradient(black, transparent)) {
+    :is(.site-header, .hero-marca) .satira-grafia::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--satira-arte);
+      filter: url("#satira-tinta") brightness(1.48) drop-shadow(0 0 4px #ffe4af83);
+      mask-image: linear-gradient(110deg, transparent 42%, #0004 46%, #000 50%, #0004 54%, transparent 58%);
+      mask-size: 280% 100%;
+      mask-repeat: no-repeat;
+      pointer-events: none;
+      animation: satira-brilho 6s linear infinite;
+    }
+  }
+}
+@keyframes satira-brilho {
+  0% { mask-position: 100% 0; }
+  35%, 100% { mask-position: 0% 0; }
 }
 
 @media (max-width: 760px) {
