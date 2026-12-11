@@ -3,6 +3,118 @@
   --pin-top: 106px;
 }
 
+.som-cena img.som-cartaz { object-fit: contain; }
+.som-cena:has(.som-cartaz)::after { display: none; }
+
+.site-header .main-nav { margin-inline-start: auto; min-width: 0; }
+.site-header > .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #16120f;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.site-header > .nav-cta:hover { background: var(--accent-2); }
+
+.shows-arquivo { margin-top: clamp(48px, 8vw, 96px); }
+.shows-arquivo > h3, .agenda-history-title {
+  margin: 0 0 16px;
+  font: 600 clamp(1.35rem, 3vw, 1.85rem)/1.2 var(--display);
+}
+.shows-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: clamp(10px, 2vw, 22px);
+}
+.show-post a {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #161217;
+}
+.show-post a:hover { border-color: var(--accent); }
+.show-post img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #0f0d11;
+}
+.show-post-info { display: grid; align-content: start; gap: 5px; padding: 14px; }
+.show-post-info h4 { margin: 0; font: 600 1.15rem/1.15 var(--display); }
+.show-post-info p { margin: 0; font-size: .82rem; color: var(--muted); }
+.show-post-credit { margin-top: 6px; color: var(--accent-2); font-size: .75rem; overflow-wrap: anywhere; }
+
+.agenda-layout .agenda-feature { align-self: start; min-height: auto; }
+.agenda-item h4 { margin: 0; font: 600 1rem var(--display); }
+.calendar-week, .calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.calendar-grid :is(.has-event, .calendar-day) {
+  display: block;
+  min-height: 72px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+.calendar-grid .calendar-day { color: var(--muted); }
+.calendar-grid .today { border-color: var(--line); }
+.calendar-grid .has-event { background: #f2a24c20; border-color: #f2a24c5c; }
+.calendar-grid .bookable { min-width: 0; border-color: #f2a24c45; }
+
+.live-dialog.booking-dialog {
+  width: min(100% - 24px, 590px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 4vw, 26px);
+  color-scheme: dark;
+}
+.booking-dialog .live-dialog-bar h2 { font: 600 clamp(1.55rem, 5vw, 2rem)/1.15 var(--display); }
+.booking-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.booking-fields label { display: grid; min-width: 0; gap: 5px; color: var(--ink); font-size: .88rem; }
+.booking-wide { grid-column: 1 / -1; }
+.booking-fields input {
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 11px;
+  border: 1px solid #ffffff40;
+  border-radius: 10px;
+  background: #211b23;
+  color: var(--ink);
+  font: inherit;
+}
+.booking-help { margin: 8px 0 12px; color: var(--muted); font-size: .82rem; }
+.booking-help:last-child { margin-bottom: 0; }
+.booking-price { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; color: var(--accent-2); }
+.booking-terms { border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+.booking-terms summary { padding-block: 11px; cursor: pointer; font-weight: 700; line-height: 1.4; }
+.booking-terms p { margin: 0 0 12px; color: var(--muted); font-size: .85rem; line-height: 1.55; }
+.booking-accept { display: flex; align-items: center; gap: 9px; min-height: 44px; margin: 8px 0; font-size: .88rem; cursor: pointer; }
+.booking-accept input { width: 20px; height: 20px; flex: 0 0 auto; margin: 0; accent-color: var(--accent); }
+:is(.site-header > .nav-cta, .show-post a, .calendar-grid a, .booking-dialog input, .booking-terms summary):focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .calendar-grid :is(.has-event, .calendar-day) { min-height: 55px; padding: 7px; font-size: .78rem; }
+}
+@media (max-width: 520px) {
+  .site-header > .nav-cta { padding-inline: 12px; font-size: .8rem; }
+  .shows-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .show-post-info { padding: 10px; }
+  .calendar-grid .has-event { border-block-end: 3px solid var(--accent); }
+  .booking-dialog button[type="submit"] { width: 100%; }
+}
+
 html {
   scroll-padding-top: var(--anchor-gap);
 }

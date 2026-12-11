@@ -40,7 +40,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="media/camiseta-preta-1515.webp">
   <link rel="stylesheet" href="styles.css?v=colecao">
-  <link rel="stylesheet" href="palco.css?v=brilho">
+  <link rel="stylesheet" href="palco.css?v=shows">
 </head>
 <body>
   <svg class="marca-filtros" width="0" height="0" aria-hidden="true" focusable="false">
@@ -58,12 +58,12 @@
   <header class="site-header">
     <a class="brand" href="#top" aria-label="SÁTIRA — início"><span class="satira-grafia" aria-hidden="true"></span><span class="satira-texto">SÁTIRA</span></a>
     <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#som">Shows</a>
       <a href="#agenda">Agenda</a>
       <a href="#calendario">Calendário</a>
-      <a href="#som">O som</a>
       <a href="#vestuario">Vestuário</a>
-      <a class="nav-cta" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">Instagram ↗</a>
     </nav>
+    <a class="nav-cta" href="#calendario" data-contratar>Contratar show</a>
   </header>
 
   <main id="top">
@@ -74,12 +74,12 @@
         <h1 id="hero-title"><span data-reveal>Som de estrada.</span><em data-reveal>Energia ao vivo.</em></h1>
         <p class="hero-lede">SÁTIRA conecta rock nacional, reggae e a energia do litoral. Encontre o próximo show, vista a banda e acompanhe cada capítulo.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#agenda">Ver agenda <span>↓</span></a>
-          <a class="button button-ghost" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">Acompanhar no Instagram ↗</a>
+          <a class="button button-primary" href="#som">Ver shows <span>↓</span></a>
+          <a class="button button-ghost" href="#calendario" data-contratar>Contratar show</a>
         </div>
       </div>
       <a class="live-card" id="galeria" data-media="Ao vivo em Maresias" href="https://www.instagram.com/reel/DTImglzDV45/" target="_blank" rel="noreferrer" aria-label="Assistir à SÁTIRA ao vivo em Maresias">
-        <img class="live-photo" src="maresias.jpg" alt="Músicos da SÁTIRA tocando em Maresias" width="480" height="853" fetchpriority="high">
+        <img class="live-photo" src="media/shows/DTImglzDV45.webp" alt="Músicos da SÁTIRA tocando em Maresias" width="540" height="960" fetchpriority="high">
         <span class="live-card-caption">
           <span class="live-card-title">Ao vivo em Maresias</span>
           <span class="live-card-play" aria-hidden="true">▶</span>
@@ -91,15 +91,14 @@
       <div class="wrap">
         <span id="instrumentos" class="legacy-anchor" aria-hidden="true"></span>
         <div class="section-heading">
-          <div><p class="eyebrow">ESTRADA E PALCO</p><h2 id="som-title">O som do Sátira</h2></div>
+          <div><p class="eyebrow">ESTRADA E PALCO</p><h2 id="som-title">Shows do Sátira</h2></div>
           <a class="text-link" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">@oficialsatira ↗</a>
         </div>
         <div class="som-story">
           <div class="som-palco" aria-hidden="true">
-            <div class="som-cena is-current" data-cena="maresias"><img src="maresias.jpg" width="480" height="853" loading="lazy" decoding="async" alt=""><span>Maresias</span></div>
-            <div class="som-cena som-jam" data-cena="jam"><span>Rock Jam<br>Session</span></div>
-            <div class="som-cena som-ubatuba" data-cena="ubatuba"><span>Ubatuba</span></div>
-            <div class="som-cena som-banda" data-cena="banda"><span>SÁTIRA</span></div>
+            <div class="som-cena is-current" data-cena="maresias"><img src="media/shows/DTImglzDV45.webp" loading="lazy" decoding="async" alt=""><span>Maresias</span></div>
+            <div class="som-cena som-jam" data-cena="jam"><img class="som-cartaz" src="media/shows/Df2hIe8Oew0.webp" loading="lazy" decoding="async" alt=""></div>
+            <div class="som-cena som-ubatuba" data-cena="ubatuba"><img src="media/shows/DRuJ8PbFCdn.webp" loading="lazy" decoding="async" alt=""><span>Ubatuba</span></div>
           </div>
           <div class="som-cards">
             <article class="som-card is-current" data-passo="maresias">
@@ -117,12 +116,11 @@
               <h3>Pop rock e reggae</h3>
               <a class="button button-ghost" href="https://www.instagram.com/reel/DRuJ8PbFCdn/" target="_blank" rel="noreferrer" data-media="Pop rock e reggae em Ubatuba">Assistir ao reel ↗</a>
             </article>
-            <article class="som-card" data-passo="banda">
-              <p class="eyebrow">INSTAGRAM · PUBLICAÇÃO</p>
-              <h3>Do perfil oficial</h3>
-              <a class="button button-ghost" href="https://www.instagram.com/p/DgubJwvGL6N/" target="_blank" rel="noreferrer" data-media="Publicação do Sátira">Ver publicação ↗</a>
-            </article>
           </div>
+        </div>
+        <div class="shows-arquivo">
+          <h3>Publicações de shows</h3>
+          <div class="shows-grid" id="shows-grid"></div>
         </div>
       </div>
     </section>
@@ -135,30 +133,30 @@
 
     <section class="section wrap" id="agenda" aria-labelledby="agenda-title">
       <div class="section-heading">
-        <div><p class="eyebrow">PRÓXIMA PARADA</p><h2 id="agenda-title">Agenda de shows</h2></div>
+        <div><p class="eyebrow">DATAS E LOCAIS</p><h2 id="agenda-title">Agenda de shows</h2></div>
         <a class="text-link" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">Datas oficiais no Instagram ↗</a>
       </div>
       <div class="agenda-layout">
         <div class="agenda-feature">
-          <div class="event-status"><span class="status-dot"></span> agenda em atualização</div>
-          <p class="event-date">PRÓXIMO SHOW</p>
-          <h3>Uma noite de SÁTIRA</h3>
-          <p class="event-place">Litoral Norte · SP</p>
-          <p class="muted">A próxima data será publicada primeiro no perfil oficial. Ative o lembrete no Instagram para não perder a abertura da agenda.</p>
-          <a class="button button-primary" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">Ativar lembrete ↗</a>
+          <h3>Leve o Sátira para o seu evento</h3>
+          <p class="muted">Escolha uma data futura no calendário ou abra o formulário para consultar a disponibilidade da banda.</p>
+          <a class="button button-primary" href="#calendario" data-contratar>Contratar show</a>
         </div>
-        <div class="agenda-list" id="agenda-list" aria-live="polite"></div>
+        <div>
+          <h3 class="agenda-history-title">Histórico de 2026</h3>
+          <div class="agenda-list" id="agenda-list"></div>
+        </div>
       </div>
     </section>
 
     <section class="section section-dark" id="calendario" aria-labelledby="calendar-title">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">SEM PERDER O RITMO</p><h2 id="calendar-title">Calendário</h2></div><div class="calendar-controls"><button class="icon-button" id="calendar-prev" aria-label="Mês anterior">←</button><strong id="calendar-label"></strong><button class="icon-button" id="calendar-next" aria-label="Próximo mês">→</button></div></div>
+        <div class="section-heading"><div><p class="eyebrow">SEM PERDER O RITMO</p><h2 id="calendar-title">Calendário</h2></div><div class="calendar-controls"><button class="icon-button" id="calendar-prev" aria-label="Mês anterior">←</button><strong id="calendar-label" aria-live="polite"></strong><button class="icon-button" id="calendar-next" aria-label="Próximo mês">→</button></div></div>
         <div class="calendar-card">
           <div class="calendar-week"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span></div>
           <div class="calendar-grid" id="calendar-grid"></div>
         </div>
-        <p class="calendar-note"><span class="legend-dot"></span> Datas confirmadas aparecem aqui. Datas novas entram conforme o perfil oficial publicar.</p>
+        <p class="calendar-note"><span class="legend-dot"></span> Selecione uma data futura para solicitar um show. As datas com shows divulgados abrem a publicação original.</p>
       </div>
     </section>
 
@@ -201,14 +199,14 @@
       <nav class="band-footer-nav" aria-label="Links úteis">
         <h2>Explore</h2>
         <ul>
+          <li><a href="#som">Shows</a></li>
           <li><a href="#agenda">Agenda de shows</a></li>
-          <li><a href="#som">O som do Sátira</a></li>
           <li><a href="#vestuario">Vestuário</a></li>
         </ul>
       </nav>
       <div class="band-footer-contact">
         <h2>Shows e eventos</h2>
-        <a class="button button-primary" href="tel:+5512992105254">Contratar a banda</a>
+        <a class="button button-primary" href="#calendario" data-contratar>Contratar show</a>
         <a class="text-link" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">@oficialsatira ↗</a>
       </div>
     </div>
@@ -221,6 +219,36 @@
     <a id="live-original" class="text-link" target="_blank" rel="noreferrer">Abrir no Instagram ↗</a>
     <div class="live-player" id="live-player"></div>
   </dialog>
-  <script src="app.js?v=colecao"></script>
+  <dialog class="live-dialog booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <div class="live-dialog-bar">
+      <h2 id="booking-title">Contratar show</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Fechar contratação">×</button></form>
+    </div>
+    <form id="booking-form" method="dialog">
+      <div class="booking-fields">
+        <label class="booking-wide">Nome da empresa ou estabelecimento
+          <input name="empresa" type="text" autocomplete="organization" maxlength="100" required autofocus>
+        </label>
+        <label class="booking-wide">Local e endereço do show
+          <input name="local" type="text" placeholder="Nome do local, rua, número e cidade" maxlength="200" required>
+        </label>
+        <label>Data do show <input name="data" type="date" required></label>
+        <label>Hora de início <input name="hora" type="time" required></label>
+        <label class="booking-wide">Distância por estrada, só de ida (km)
+          <input id="booking-distance" name="distancia" type="number" min="0" step="0.1" inputmode="decimal" aria-describedby="booking-route">
+        </label>
+      </div>
+      <p class="booking-help" id="booking-route">Saída do Centro de Caraguatatuba. <a class="text-link" id="booking-map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Centro%2C%20Caraguatatuba%20-%20SP&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Ver rota no Google Maps ↗</a></p>
+      <p class="booking-price"><strong>Cachê</strong> <output id="booking-quote" for="booking-distance">Sob consulta</output></p>
+      <details class="booking-terms" open>
+        <summary>Termo de responsabilidade do estabelecimento</summary>
+        <p id="booking-term-text">O estabelecimento deve fornecer palco seguro, coberto quando necessário, e instalação elétrica adequada. Da montagem à retirada, deve isolar a área do palco, manter pessoal responsável pelo controle de acesso e impedir que o público e pessoas não autorizadas pela banda subam ao palco ou manuseiem os equipamentos. O estabelecimento responde por danos comprovadamente causados por falhas da estrutura, da instalação elétrica ou do controle de acesso sob sua responsabilidade, inclusive por interferência do público.</p>
+      </details>
+      <label class="booking-accept"><input type="checkbox" name="aceite" aria-describedby="booking-term-text" required> Li e aceito o termo em nome do estabelecimento.</label>
+      <button class="button button-primary" type="submit">Continuar no WhatsApp ↗</button>
+      <p class="booking-help">O WhatsApp abre com o pedido preenchido para você enviar. A solicitação fica sujeita à disponibilidade e à confirmação da banda.</p>
+    </form>
+  </dialog>
+  <script src="app.js?v=shows"></script>
 </body>
 </html>
