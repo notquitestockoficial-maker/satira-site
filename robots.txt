@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: http://satira.notquitestock.com.br/sitemap.xml
