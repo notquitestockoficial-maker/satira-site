@@ -1,0 +1,154 @@
+:root {
+  --anchor-gap: 92px;
+  --pin-top: 106px;
+}
+
+html {
+  scroll-padding-top: var(--anchor-gap);
+}
+
+.hero {
+  min-height: auto;
+  gap: clamp(30px, 6vw, 88px);
+  padding-block: clamp(34px, 6vw, 86px);
+}
+
+.hero h1 {
+  max-width: 11ch;
+  font-size: clamp(2.9rem, 7vw, 6.6rem);
+}
+
+.hero h1 > * {
+  display: block;
+}
+
+.live-card {
+  position: relative;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 340px;
+  aspect-ratio: 1 / 1.06;
+  max-height: 660px;
+  border-radius: 20px;
+  background: #201519;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.live-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(9 9 11 / .94), transparent 44%);
+  pointer-events: none;
+}
+
+.live-card:focus-visible,
+.instrument-viewer:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 5px;
+}
+
+.live-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center calc(48% + var(--photo-scroll, 0px));
+  transform: translate3d(var(--photo-x, 0px), var(--photo-y, 0px), 0) scale(1.045);
+  transition: transform 550ms var(--ease);
+}
+
+.live-card-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(14px, 3vw, 26px);
+}
+
+.live-card-title {
+  font: 600 clamp(1.2rem, 2.7vw, 2.2rem)/1.1 var(--display);
+}
+
+.live-card-play {
+  display: grid;
+  flex: 0 0 52px;
+  min-height: 52px;
+  place-items: center;
+  border: 1px solid rgb(255 239 215 / .45);
+  border-radius: 50%;
+  background: #2a201c;
+}
+
+@supports (backdrop-filter: blur(14px)) {
+  .live-card-play {
+    background: rgb(42 32 28 / .72);
+    backdrop-filter: blur(14px);
+  }
+}
+
+.live-dialog {
+  width: min(100% - 24px, 470px);
+  max-height: calc(100% - 24px);
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #151318;
+  color: var(--ink);
+}
+
+.live-dialog::backdrop { background: rgb(0 0 0 / .84); }
+.live-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.live-dialog-bar h2 { margin: 0; font-size: 1.1rem; }
+.live-player iframe { display: block; width: 100%; height: min(720px, 70vh); height: min(720px, 70dvh); border: 0; background: #fff; border-radius: 10px; }
+.live-dialog > a { display: inline-flex; align-items: center; min-height: 44px; }
+body:has(.live-dialog[open]) { overflow: hidden; }
+
+.instrument-story { align-items: start; }
+.instrument-pin { min-width: 0; align-self: start; }
+.instrument-pin .instrument-picker { margin: 12px 0 0; justify-content: center; }
+.instrument-chapters { display: grid; gap: 20px; }
+.instrument-chapters article { padding: 20px 0 20px 16px; border-inline-start: 2px solid var(--line); }
+.instrument-chapters article.is-current { border-color: var(--accent); }
+.instrument-chapters h3 { margin-top: 0; }
+.instrument-model[hidden] { display: none !important; }
+
+@media (min-width: 761px) and (min-height: 520px) and (prefers-reduced-motion: no-preference) {
+  .instrument-story { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .instrument-pin { position: sticky; top: var(--pin-top); }
+  .instrument-pin .instrument-viewer {
+    min-height: clamp(230px, calc(100vh - var(--pin-top) - 115px), 460px);
+    max-height: clamp(230px, calc(100vh - var(--pin-top) - 115px), 460px);
+  }
+  .instrument-pin .instrument-svg { max-height: calc(100vh - var(--pin-top) - 155px); }
+  .instrument-chapters { padding-block: 7vh 20vh; }
+  .instrument-chapters article { display: grid; align-content: center; min-height: min(48vh, 330px); }
+}
+
+@media (max-width: 760px) {
+  :root { --anchor-gap: 74px; }
+  .hero { grid-template-columns: 1fr; }
+  .live-card { min-height: 300px; max-height: 510px; }
+}
+
+html.instrument-transition { view-transition-name: none; }
+html.instrument-transition .instrument-svg { view-transition-name: stage-instrument; }
+::view-transition-group(stage-instrument) { animation-duration: 260ms; animation-timing-function: var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .live-photo { object-position: center 48%; transform: none; transition: none; }
+  .instrument-pin { position: static; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .live-card-play { background: #2a201c; backdrop-filter: none; }
+}

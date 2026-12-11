@@ -88,51 +88,67 @@ renderCalendar();
 
 const instrumentData = {
   guitar: {
-    name: 'Guitarra elétrica',
-    description: 'Ataque, textura e melodia. A guitarra conduz riffs e solos que atravessam o rock e encontram o balanço do reggae.',
     caption: 'GUITARRA · OBJETO 3D ESTILIZADO',
     label: 'Guitarra elétrica em visualização tridimensional estilizada'
   },
   bass: {
-    name: 'Baixo',
-    description: 'A linha que segura o groove. Grave redondo e firme para costurar a bateria com as guitarras.',
     caption: 'BAIXO · OBJETO 3D ESTILIZADO',
     label: 'Baixo elétrico em visualização tridimensional estilizada'
   },
   drums: {
-    name: 'Bateria',
-    description: 'Pulso, dinâmica e virada. A bateria dá corpo ao show e faz o rock e o reggae respirarem juntos.',
     caption: 'BATERIA · OBJETO 3D ESTILIZADO',
     label: 'Bateria em visualização tridimensional estilizada'
   }
 };
 
-const instrumentName = document.querySelector('#instrument-name');
-const instrumentDescription = document.querySelector('#instrument-description');
 const instrumentCaption = document.querySelector('#instrument-object-caption');
 const instrumentViewer = document.querySelector('#instrument-viewer');
+const instrumentModels = document.querySelectorAll('[data-instrument-art]');
+const instrumentChoices = document.querySelectorAll('.instrument-choice');
+const chapters = [...document.querySelectorAll('[data-instrument-step]')];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let selectedInstrument = 'guitar';
+let instrumentTransition;
 
 function chooseInstrument(type) {
   const item = instrumentData[type];
   if (!item) return;
+  selectedInstrument = type;
 
-  document.querySelectorAll('[data-instrument-art]').forEach(art => {
-    art.hidden = art.dataset.instrumentArt !== type;
+  instrumentModels.forEach(art => {
+    art.toggleAttribute('hidden', art.dataset.instrumentArt !== type);
   });
-  document.querySelectorAll('.instrument-choice').forEach(button => {
+  instrumentChoices.forEach(button => {
     const active = button.dataset.instrument === type;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
+  chapters.forEach(chapter => chapter.classList.toggle('is-current', chapter.dataset.instrumentStep === type));
 
-  if (instrumentName) instrumentName.textContent = item.name;
-  if (instrumentDescription) instrumentDescription.textContent = item.description;
   if (instrumentCaption) instrumentCaption.textContent = item.caption;
   if (instrumentViewer) instrumentViewer.setAttribute('aria-label', `${item.label}. Use as setas do teclado ou arraste para girar.`);
 }
 
-document.querySelectorAll('.instrument-choice').forEach(button => {
-  button.addEventListener('click', () => chooseInstrument(button.dataset.instrument));
+instrumentChoices.forEach(button => {
+  button.addEventListener('click', () => {
+    const type = button.dataset.instrument;
+    if (type === selectedInstrument && !instrumentTransition) return;
+    if (reducedMotion.matches || !document.startViewTransition) {
+      chooseInstrument(type);
+      return;
+    }
+
+    instrumentTransition?.skipTransition();
+    document.documentElement.classList.add('instrument-transition');
+    const transition = document.startViewTransition(() => chooseInstrument(type));
+    instrumentTransition = transition;
+    const finish = () => {
+      if (instrumentTransition !== transition) return;
+      instrumentTransition = undefined;
+      document.documentElement.classList.remove('instrument-transition');
+    };
+    transition.finished.then(finish, finish);
+  });
 });
 
 if (instrumentViewer) {
@@ -141,7 +157,6 @@ if (instrumentViewer) {
   let rotationY = 0;
   let rotationX = 0;
   let isPointerDown = false;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const applyRotation = () => {
     instrumentViewer.style.setProperty('--tilt-x', `${rotationX}deg`);
@@ -158,7 +173,7 @@ if (instrumentViewer) {
   });
 
   instrumentViewer.addEventListener('pointermove', event => {
-    if (!isPointerDown || reduceMotion) return;
+    if (!isPointerDown) return;
     const dx = event.clientX - pointerStartX;
     const dy = event.clientY - pointerStartY;
     pointerStartX = event.clientX;
@@ -177,7 +192,6 @@ if (instrumentViewer) {
   instrumentViewer.addEventListener('lostpointercapture', finishPointer);
 
   instrumentViewer.addEventListener('keydown', event => {
-    if (reduceMotion) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       rotationY = Math.max(-26, Math.min(26, rotationY + (event.key === 'ArrowLeft' ? -6 : 6)));
@@ -191,4 +205,106 @@ if (instrumentViewer) {
   });
 }
 
-window.addEventListener('load', () => window.instgrm?.Embeds?.process?.());
+function revealHeadings() {
+  if (!window.IntersectionObserver || !Element.prototype.animate) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      observer.unobserve(target);
+      if (reducedMotion.matches) return;
+      target.animate([
+        { clipPath: 'inset(0 -0.12em 105% -0.12em)', transform: 'translateY(.25em)' },
+        { clipPath: 'inset(-.25em -.12em -.25em -.12em)', transform: 'translateY(0)' }
+      ], { duration: 720, delay: target.matches('em') ? 120 : 0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    });
+  }, { threshold: .2 });
+  document.querySelectorAll('[data-reveal], .section-heading h2').forEach(heading => observer.observe(heading));
+}
+
+const liveCard = document.querySelector('.live-card');
+const livePhoto = liveCard?.querySelector('.live-photo');
+if (liveCard) {
+  const dialog = document.querySelector('#live-dialog');
+  const player = document.querySelector('#live-player');
+  const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  liveCard.addEventListener('pointermove', event => {
+    if (!pointer.matches || reducedMotion.matches) return;
+    const bounds = liveCard.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    liveCard.style.setProperty('--photo-x', `${x * 10}px`);
+    liveCard.style.setProperty('--photo-y', `${y * 12}px`);
+  });
+  liveCard.addEventListener('pointerleave', () => {
+    liveCard.style.removeProperty('--photo-x');
+    liveCard.style.removeProperty('--photo-y');
+  });
+
+  if (dialog?.showModal && player) {
+    liveCard.setAttribute('aria-haspopup', 'dialog');
+    liveCard.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.title = 'SÁTIRA ao vivo em Maresias';
+      frame.src = new URL('embed/', liveCard.href).href;
+      frame.allow = 'fullscreen; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      player.replaceChildren(frame);
+      dialog.showModal();
+    });
+    dialog.addEventListener('close', () => {
+      player.replaceChildren();
+      liveCard.focus({ preventScroll: true });
+    });
+  }
+}
+
+const pinMedia = window.matchMedia('(min-width: 761px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)');
+let scrollChapter = 'guitar';
+let scrollFrame;
+
+function updateScrollEffects() {
+  scrollFrame = undefined;
+  if (reducedMotion.matches) return;
+
+  if (liveCard) {
+    const { top, bottom } = liveCard.getBoundingClientRect();
+    if (bottom > 0 && top < window.innerHeight) {
+      const pixels = Math.min(9, Math.max(0, (100 - top) * .035));
+      livePhoto?.style.setProperty('--photo-scroll', `${pixels}px`);
+    }
+  }
+
+  if (!pinMedia.matches || !chapters.length) return;
+  const activationLine = window.innerHeight * .58;
+  if (chapters[0].getBoundingClientRect().top > activationLine ||
+      chapters.at(-1).getBoundingClientRect().bottom < 0) return;
+
+  const nextIndex = chapters.findIndex(step => step.getBoundingClientRect().top > activationLine);
+  const chapter = chapters[nextIndex === -1 ? chapters.length - 1 : nextIndex - 1];
+  const type = chapter.dataset.instrumentStep;
+  if (type === scrollChapter) return;
+
+  scrollChapter = type;
+  if (instrumentTransition) {
+    instrumentTransition.skipTransition();
+    instrumentTransition.updateCallbackDone.then(() => {
+      if (scrollChapter === type) chooseInstrument(type);
+    }, () => {});
+  } else {
+    chooseInstrument(type);
+  }
+}
+
+function scheduleScrollEffects() {
+  if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScrollEffects);
+}
+
+chooseInstrument('guitar');
+revealHeadings();
+window.addEventListener('scroll', scheduleScrollEffects, { passive: true });
+window.addEventListener('resize', scheduleScrollEffects);
+pinMedia.addEventListener('change', scheduleScrollEffects);
+scheduleScrollEffects();
