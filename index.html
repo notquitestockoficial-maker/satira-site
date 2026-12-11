@@ -38,13 +38,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="media/camiseta-preta-1515.webp">
   <link rel="stylesheet" href="styles.css?v=colecao">
-  <link rel="stylesheet" href="palco.css?v=colecao">
+  <link rel="stylesheet" href="palco.css?v=marca">
 </head>
 <body>
+  <svg class="marca-filtros" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="satira-tinta" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.2126 -.7152 -.0722 0 .56"/>
+        <feComponentTransfer result="tinta"><feFuncA type="linear" slope="2.55"/></feComponentTransfer>
+        <feComposite in="tinta" in2="SourceAlpha" operator="in" result="recorte"/>
+        <feFlood flood-color="#fff2dc"/>
+        <feComposite in2="recorte" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
   <div class="grain" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="SÁTIRA — início"><span>SÁTIRA</span></a>
+    <a class="brand" href="#top" aria-label="SÁTIRA — início"><span class="satira-grafia" aria-hidden="true"></span><span class="satira-texto">SÁTIRA</span></a>
     <nav class="main-nav" aria-label="Navegação principal">
       <a href="#agenda">Agenda</a>
       <a href="#calendario">Calendário</a>
@@ -58,6 +70,7 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">ROOTS ROCK · REGGAE · LIFESTYLE VIBES</p>
+        <p class="hero-marca"><span class="satira-grafia" aria-hidden="true"></span><span class="satira-texto">SÁTIRA</span></p>
         <h1 id="hero-title"><span data-reveal>Som de estrada.</span><em data-reveal>Energia ao vivo.</em></h1>
         <p class="hero-lede">SÁTIRA conecta rock nacional, reggae e a energia do litoral. Encontre o próximo show, vista a banda e acompanhe cada capítulo.</p>
         <div class="hero-actions">
@@ -182,7 +195,7 @@
   <footer class="site-footer band-footer">
     <div class="wrap band-footer-layout">
       <div class="band-footer-brand">
-        <a href="#top" class="band-footer-wordmark" aria-label="SÁTIRA — início">SÁTIRA</a>
+        <a href="#top" class="band-footer-wordmark" aria-label="SÁTIRA — início"><span class="satira-grafia" aria-hidden="true"></span><span class="satira-texto">SÁTIRA</span></a>
         <p>Roots rock e reggae do Litoral Norte paulista.</p>
       </div>
       <nav class="band-footer-nav" aria-label="Links úteis">

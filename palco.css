@@ -15,11 +15,45 @@ html {
 
 .hero h1 {
   max-width: 11ch;
-  font-size: clamp(2.9rem, 7vw, 6.6rem);
+  font-size: clamp(2.4rem, 4.6vw, 4.55rem);
 }
 
 .hero h1 > * {
   display: block;
+}
+
+.marca-filtros { position: absolute; }
+.satira-grafia { display: none; }
+.hero-marca {
+  margin: 0 0 clamp(14px, 2.2vw, 28px);
+  font: 700 clamp(2.8rem, 8vw, 6.5rem)/1 var(--display);
+}
+.site-header .brand { min-height: 44px; flex-shrink: 0; }
+
+@supports (filter: url("#satira-tinta")) {
+  .satira-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .satira-grafia {
+    display: block;
+    aspect-ratio: 314 / 138;
+    /* Usa só o lettering do topo da arte original da coleção. */
+    background: url("media/camiseta-preta-1515.webp") 66.028% 1.778% / 482.484% 752.174% no-repeat;
+    filter: url("#satira-tinta") drop-shadow(0 1px 0 #ab815d);
+  }
+  .site-header .satira-grafia { width: clamp(99px, 10vw, 130px); }
+  .hero-marca .satira-grafia {
+    width: min(100%, 395px);
+    filter: url("#satira-tinta") drop-shadow(0 1px 0 #ffd5a2)
+      drop-shadow(0 3px 0 #8d552e) drop-shadow(0 9px 13px #dd894646);
+  }
+  .band-footer-wordmark .satira-grafia { width: clamp(150px, 20vw, 230px); }
+}
+
+@media (max-width: 760px) {
+  .hero-marca .satira-grafia { width: min(79%, 310px); }
+}
+@media (forced-colors: active) {
+  .satira-grafia { display: none; }
+  .satira-texto { position: static; width: auto; height: auto; clip-path: none; }
 }
 
 .live-card {
