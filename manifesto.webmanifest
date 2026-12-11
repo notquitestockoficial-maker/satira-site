@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Clube Sátira",
+  "short_name": "Sátira",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#131014",
+  "theme_color": "#131014",
+  "icons": [
+    { "src": "/media/clube-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/media/clube-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

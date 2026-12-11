@@ -1,0 +1,17 @@
+{
+  "name": "satira-clube",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "api-satira.notquitestock.com.br", "custom_domain": true }],
+  "vars": { "SITE_ORIGIN": "https://satira.notquitestock.com.br" },
+  "d1_databases": [{
+    "binding": "MEMBERS",
+    "database_name": "satira-clube",
+    "database_id": "45c61afb-2f45-4088-8ffd-157c536899ff"
+  }],
+  "ratelimits": [{ "name": "ACTION_LIMIT", "namespace_id": "4001", "simple": { "limit": 20, "period": 60 } }],
+  "triggers": { "crons": ["*/5 * * * *"] }
+}

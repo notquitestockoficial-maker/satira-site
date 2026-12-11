@@ -1,0 +1,16 @@
+{
+  "name": "satira-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:clube": "esbuild clube.js --bundle --format=esm --target=es2022 --minify --outfile=clube.bundle.js"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "2.0.0",
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

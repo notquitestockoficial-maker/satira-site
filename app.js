@@ -90,7 +90,7 @@ if (showsGrid) {
     <a href="${post.link}" target="_blank" rel="noreferrer">
       <img src="media/shows/${post.cover}.webp" loading="lazy" decoding="async" alt="">
       <div class="show-post-info">
-        <p>${post.date ? `<time datetime="${post.date}">${dateFormatter.format(dateFromKey(post.date))}</time> · ` : ''}${post.reel ? 'Reel' : 'Publicação'}</p>
+        <p>${post.date ? `<time datetime="${post.date}">${dateFormatter.format(dateFromKey(post.date))}</time>` : ''}</p>
         <h4>${escapeHTML(post.title)}</h4>
         <p>${escapeHTML(post.place)}</p>
         <span class="show-post-credit">@${escapeHTML(post.account)} ↗</span>
@@ -106,7 +106,7 @@ if (agendaList) {
     .map(event => `<a class="agenda-item" href="${event.link}" target="_blank" rel="noreferrer">
       <time datetime="${event.date}">${dateFormatter.format(dateFromKey(event.date))}</time>
       <div><h4>${escapeHTML(event.title)}</h4><p>${escapeHTML(event.place)}</p></div>
-      <span class="item-status">Ver publicação ↗</span>
+      <span class="item-status" aria-hidden="true">↗</span>
     </a>`)
     .join('');
 }
@@ -138,7 +138,8 @@ function renderCalendar() {
     const dayLabel = fullDateFormatter.format(date);
     const number = `<span class="day-number">${day}</span>`;
     if (event) {
-      cells.push(`<a class="has-event" href="${event.link}" target="_blank" rel="noreferrer" aria-label="${escapeHTML(dayLabel + ' — ' + event.title + ', ' + event.place)}"${currentDay}>${number}<span class="day-event">Show</span></a>`);
+      const target = event.link.startsWith('#') ? '' : ' target="_blank" rel="noreferrer"';
+      cells.push(`<a class="has-event" href="${event.link}"${target} aria-label="${escapeHTML(dayLabel + ' — ' + event.title + ', ' + event.place)}"${currentDay}>${number}<span class="day-event">Show</span></a>`);
     } else if (key > today) {
       cells.push(`<button type="button" class="bookable" data-show-date="${key}" aria-label="Solicitar show em ${dayLabel}">${number}</button>`);
     } else {
@@ -160,6 +161,14 @@ document.querySelector('#calendar-next')?.addEventListener('click', () => {
 });
 
 renderCalendar();
+
+window.addEventListener('satira:shows', event => {
+  for (const show of event.detail) {
+    const date = show.starts.slice(0, 10);
+    if (!eventMap.has(date)) eventMap.set(date, { title: show.title, place: show.venue, link: '#proximos-shows' });
+  }
+  renderCalendar();
+});
 
 const bookingDialog = document.querySelector('#booking-dialog');
 const bookingForm = document.querySelector('#booking-form');

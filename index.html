@@ -40,7 +40,10 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="media/camiseta-preta-1515.webp">
   <link rel="stylesheet" href="styles.css?v=colecao">
-  <link rel="stylesheet" href="palco.css?v=shows">
+  <link rel="stylesheet" href="palco.css?v=clube">
+  <link rel="stylesheet" href="clube.css?v=1">
+  <link rel="manifest" href="manifesto.webmanifest">
+  <link rel="apple-touch-icon" href="media/clube-192.png">
 </head>
 <body>
   <svg class="marca-filtros" width="0" height="0" aria-hidden="true" focusable="false">
@@ -54,35 +57,57 @@
       </filter>
     </defs>
   </svg>
-  <div class="grain" aria-hidden="true"></div>
+  <svg class="ui-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-shows" viewBox="0 0 24 24"><path d="M14 9.5a4 4 0 1 0-5.7-5.6 4 4 0 0 0 5.7 5.6ZM8.4 9.5l-5 8.9 2.2 2.2 8.9-5M9 8l5.5 5.5M16 14l3.6 1.7a2 2 0 0 1-1 3.8h-2.4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 10h18m-14 5h2m3 0h2m3 0h1M7 18h2m3 0h2"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="m7 4-5 3 2 5 3-1v9h10v-9l3 1 2-5-5-3a5 5 0 0 1-10 0Z"/></symbol>
+    <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4m8.4-8.4a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 8-3 8-3 9h18c0-1-3-1-3-9M10 21h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1l8.8 8.7 8.8-8.7a5 5 0 0 0 0-7.1Z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 13a21 21 0 0 0 18 0m-9 0v3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="10" r="5"/><path d="m12 13 8 8m-3-3 2-2m-4 0 2-2"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4Zm12 2v2m0 4v2"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  </svg>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="SÁTIRA — início"><span class="satira-grafia" aria-hidden="true"></span><span class="satira-texto">SÁTIRA</span></a>
     <nav class="main-nav" aria-label="Navegação principal">
-      <a href="#som">Shows</a>
-      <a href="#agenda">Agenda</a>
-      <a href="#calendario">Calendário</a>
-      <a href="#vestuario">Vestuário</a>
+      <a href="#som" aria-label="Shows" title="Shows"><svg class="ui-icon" aria-hidden="true"><use href="#i-shows"/></svg><span>Shows</span></a>
+      <a href="#ao-vivo" aria-label="Ao vivo" title="Ao vivo"><svg class="ui-icon" aria-hidden="true"><use href="#i-live"/></svg><span>Ao vivo</span></a>
+      <a href="#calendario" aria-label="Agenda e calendário" title="Agenda e calendário"><svg class="ui-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Agenda</span></a>
+      <a href="#vestuario" aria-label="Vestuário" title="Vestuário"><svg class="ui-icon" aria-hidden="true"><use href="#i-shirt"/></svg><span>Vestuário</span></a>
     </nav>
-    <a class="nav-cta" href="#calendario" data-contratar>Contratar show</a>
+    <div class="nav-tools">
+      <button class="ui-tool" type="button" data-clube-open="avisos" aria-label="Avisos" aria-haspopup="dialog" title="Avisos">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="ui-unread" hidden></span>
+      </button>
+      <button class="ui-tool" type="button" data-clube-open="conta" aria-label="Minha conta" aria-haspopup="dialog" title="Minha conta">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-user"/></svg>
+      </button>
+      <a class="ui-tool ui-contract" href="#calendario" data-contratar aria-label="Contratar show" title="Contratar show">
+        <svg class="ui-icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Contratar</span>
+      </a>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">ROOTS ROCK · REGGAE · LIFESTYLE VIBES</p>
-        <p class="hero-marca"><span class="satira-grafia" aria-hidden="true"></span><span class="satira-texto">SÁTIRA</span></p>
-        <h1 id="hero-title"><span data-reveal>Som de estrada.</span><em data-reveal>Energia ao vivo.</em></h1>
-        <p class="hero-lede">SÁTIRA conecta rock nacional, reggae e a energia do litoral. Encontre o próximo show, vista a banda e acompanhe cada capítulo.</p>
+        <h1 class="hero-marca" id="hero-title" data-reveal><span class="satira-grafia" aria-hidden="true"></span><span class="satira-texto">SÁTIRA</span></h1>
         <div class="hero-actions">
-          <a class="button button-primary" href="#som">Ver shows <span>↓</span></a>
-          <a class="button button-ghost" href="#calendario" data-contratar>Contratar show</a>
+          <a class="button button-primary" href="#ao-vivo"><svg class="ui-icon" aria-hidden="true"><use href="#i-live"/></svg>Ao vivo</a>
+          <a class="button button-ghost" href="#clube"><svg class="ui-icon" aria-hidden="true"><use href="#i-user"/></svg>Clube Sátira</a>
         </div>
       </div>
       <a class="live-card" id="galeria" data-media="Ao vivo em Maresias" href="https://www.instagram.com/reel/DTImglzDV45/" target="_blank" rel="noreferrer" aria-label="Assistir à SÁTIRA ao vivo em Maresias">
         <img class="live-photo" src="media/shows/DTImglzDV45.webp" alt="Músicos da SÁTIRA tocando em Maresias" width="540" height="960" fetchpriority="high">
         <span class="live-card-caption">
           <span class="live-card-title">Ao vivo em Maresias</span>
-          <span class="live-card-play" aria-hidden="true">▶</span>
+          <span class="live-card-play" aria-hidden="true"><svg class="ui-icon"><use href="#i-play"/></svg></span>
         </span>
       </a>
     </section>
@@ -91,8 +116,8 @@
       <div class="wrap">
         <span id="instrumentos" class="legacy-anchor" aria-hidden="true"></span>
         <div class="section-heading">
-          <div><p class="eyebrow">ESTRADA E PALCO</p><h2 id="som-title">Shows do Sátira</h2></div>
-          <a class="text-link" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">@oficialsatira ↗</a>
+          <h2 id="som-title">Shows</h2>
+          <a class="ui-tool" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer" title="Instagram" aria-label="Instagram do Sátira"><svg class="ui-icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
         </div>
         <div class="som-story">
           <div class="som-palco" aria-hidden="true">
@@ -102,44 +127,61 @@
           </div>
           <div class="som-cards">
             <article class="som-card is-current" data-passo="maresias">
-              <p class="eyebrow">MARESIAS · REEL</p>
               <h3>Ao vivo em Maresias</h3>
-              <a class="button button-ghost" href="https://www.instagram.com/reel/DTImglzDV45/" target="_blank" rel="noreferrer" data-media="Ao vivo em Maresias">Assistir ao reel ↗</a>
+              <a class="ui-tool" href="https://www.instagram.com/reel/DTImglzDV45/" target="_blank" rel="noreferrer" data-media="Ao vivo em Maresias" aria-label="Assistir ao show em Maresias"><svg class="ui-icon" aria-hidden="true"><use href="#i-play"/></svg></a>
             </article>
             <article class="som-card" data-passo="jam">
-              <p class="eyebrow">CARAGUATATUBA · REEL</p>
               <h3>Rock Jam Session</h3>
-              <a class="button button-ghost" href="https://www.instagram.com/reel/Df2hIe8Oew0/" target="_blank" rel="noreferrer" data-media="Rock Jam Session">Assistir ao reel ↗</a>
+              <a class="ui-tool" href="https://www.instagram.com/reel/Df2hIe8Oew0/" target="_blank" rel="noreferrer" data-media="Rock Jam Session" aria-label="Assistir ao Rock Jam Session"><svg class="ui-icon" aria-hidden="true"><use href="#i-play"/></svg></a>
             </article>
             <article class="som-card" data-passo="ubatuba">
-              <p class="eyebrow">UBATUBA · REEL</p>
-              <h3>Pop rock e reggae</h3>
-              <a class="button button-ghost" href="https://www.instagram.com/reel/DRuJ8PbFCdn/" target="_blank" rel="noreferrer" data-media="Pop rock e reggae em Ubatuba">Assistir ao reel ↗</a>
+              <h3>Ubatuba</h3>
+              <a class="ui-tool" href="https://www.instagram.com/reel/DRuJ8PbFCdn/" target="_blank" rel="noreferrer" data-media="Pop rock e reggae em Ubatuba" aria-label="Assistir ao show em Ubatuba"><svg class="ui-icon" aria-hidden="true"><use href="#i-play"/></svg></a>
             </article>
           </div>
         </div>
-        <div class="shows-arquivo">
-          <h3>Publicações de shows</h3>
+        <details class="shows-arquivo">
+          <summary>Arquivo de shows</summary>
           <div class="shows-grid" id="shows-grid"></div>
-        </div>
+        </details>
       </div>
     </section>
 
-    <section class="signal-strip" aria-label="Resumo da banda">
-      <div class="wrap signal-inner">
-        <span>CARAGUATATUBA</span><span class="signal-line"></span><span>MARESIAS</span><span class="signal-line"></span><span>UBATUBA</span><span class="signal-line"></span><span>ROCK AO VIVO</span>
+    <section class="section wrap" id="ao-vivo" aria-labelledby="live-title">
+      <div class="section-heading">
+        <h2 id="live-title">Ao vivo</h2>
+        <button type="button" class="ui-tool" data-clube-open="avisos" aria-label="Avisar sobre shows" aria-haspopup="dialog"><svg class="ui-icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+      </div>
+      <div class="live-screen" id="live-screen">
+        <img src="media/shows/DgthWF2okMa.webp" alt="" loading="lazy" decoding="async">
+        <div class="live-offline" id="live-status">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-live"/></svg>
+          <span>Sem transmissão no momento</span>
+        </div>
+      </div>
+      <ul class="club-event-list" id="proximos-shows" aria-label="Próximos shows"></ul>
+    </section>
+
+    <section class="section club-section" id="clube" aria-labelledby="clube-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="clube-title">Clube Sátira</h2></div>
+        <div class="club-grid">
+          <button type="button" class="club-tile" data-clube-open="conta" aria-haspopup="dialog"><svg class="ui-icon" aria-hidden="true"><use href="#i-user"/></svg><span>Minha conta</span></button>
+          <button type="button" class="club-tile" data-clube-open="beneficios" aria-haspopup="dialog"><svg class="ui-icon" aria-hidden="true"><use href="#i-ticket"/></svg><span>Descontos</span></button>
+          <a class="club-tile" id="doacao-link" href="https://wa.me/5512992105254?text=Quero%20apoiar%20o%20S%C3%A1tira%20com%20uma%20doa%C3%A7%C3%A3o." target="_blank" rel="noreferrer"><svg class="ui-icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Doar</span></a>
+          <a class="club-tile" href="https://wa.me/5512992105254?text=Quero%20conversar%20sobre%20patrocinar%20o%20S%C3%A1tira." target="_blank" rel="noreferrer"><svg class="ui-icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Patrocinar</span></a>
+        </div>
       </div>
     </section>
 
     <section class="section wrap" id="agenda" aria-labelledby="agenda-title">
       <div class="section-heading">
-        <div><p class="eyebrow">DATAS E LOCAIS</p><h2 id="agenda-title">Agenda de shows</h2></div>
-        <a class="text-link" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">Datas oficiais no Instagram ↗</a>
+        <h2 id="agenda-title">Agenda</h2>
+        <a class="ui-tool" href="#calendario" aria-label="Abrir calendário" title="Calendário"><svg class="ui-icon" aria-hidden="true"><use href="#i-calendar"/></svg></a>
       </div>
       <div class="agenda-layout">
         <div class="agenda-feature">
-          <h3>Leve o Sátira para o seu evento</h3>
-          <p class="muted">Escolha uma data futura no calendário ou abra o formulário para consultar a disponibilidade da banda.</p>
+          <h3>Seu evento com Sátira</h3>
           <a class="button button-primary" href="#calendario" data-contratar>Contratar show</a>
         </div>
         <div>
@@ -151,12 +193,12 @@
 
     <section class="section section-dark" id="calendario" aria-labelledby="calendar-title">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">SEM PERDER O RITMO</p><h2 id="calendar-title">Calendário</h2></div><div class="calendar-controls"><button class="icon-button" id="calendar-prev" aria-label="Mês anterior">←</button><strong id="calendar-label" aria-live="polite"></strong><button class="icon-button" id="calendar-next" aria-label="Próximo mês">→</button></div></div>
+        <div class="section-heading"><h2 id="calendar-title">Calendário</h2><div class="calendar-controls"><button class="icon-button" id="calendar-prev" aria-label="Mês anterior">←</button><strong id="calendar-label" aria-live="polite"></strong><button class="icon-button" id="calendar-next" aria-label="Próximo mês">→</button></div></div>
         <div class="calendar-card">
           <div class="calendar-week"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span></div>
           <div class="calendar-grid" id="calendar-grid"></div>
         </div>
-        <p class="calendar-note"><span class="legend-dot"></span> Selecione uma data futura para solicitar um show. As datas com shows divulgados abrem a publicação original.</p>
+        <p class="calendar-note">Selecione uma data para ver ou contratar um show.</p>
       </div>
     </section>
 
@@ -170,8 +212,7 @@
           </a>
           <div class="product-info">
             <h3>Camiseta preta</h3>
-            <p>Logos brancos na frente e estampa de instrumentos nas costas.</p>
-            <a class="button button-ghost" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">Consultar disponibilidade ↗</a>
+            <a class="button button-ghost" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer" aria-label="Consultar a camiseta preta">Consultar <svg class="ui-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
         <article class="product-card">
@@ -181,8 +222,7 @@
           </a>
           <div class="product-info">
             <h3>Camiseta branca</h3>
-            <p>Logos pretos na frente e estampa de instrumentos nas costas.</p>
-            <a class="button button-ghost" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">Consultar disponibilidade ↗</a>
+            <a class="button button-ghost" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer" aria-label="Consultar a camiseta branca">Consultar <svg class="ui-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
       </div>
@@ -194,20 +234,20 @@
     <div class="wrap band-footer-layout">
       <div class="band-footer-brand">
         <a href="#top" class="band-footer-wordmark" aria-label="SÁTIRA — início"><span class="satira-grafia" aria-hidden="true"></span><span class="satira-texto">SÁTIRA</span></a>
-        <p>Roots rock e reggae do Litoral Norte paulista.</p>
       </div>
       <nav class="band-footer-nav" aria-label="Links úteis">
-        <h2>Explore</h2>
+        <h2 class="visually-hidden">Explore</h2>
         <ul>
           <li><a href="#som">Shows</a></li>
-          <li><a href="#agenda">Agenda de shows</a></li>
+          <li><a href="#agenda">Agenda</a></li>
           <li><a href="#vestuario">Vestuário</a></li>
+          <li><a href="#clube">Clube</a></li>
         </ul>
       </nav>
       <div class="band-footer-contact">
-        <h2>Shows e eventos</h2>
+        <h2 class="visually-hidden">Contato</h2>
         <a class="button button-primary" href="#calendario" data-contratar>Contratar show</a>
-        <a class="text-link" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer">@oficialsatira ↗</a>
+        <a class="ui-tool" href="https://www.instagram.com/oficialsatira/" target="_blank" rel="noreferrer" aria-label="Instagram do Sátira" title="Instagram"><svg class="ui-icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
       </div>
     </div>
   </footer>
@@ -249,6 +289,54 @@
       <p class="booking-help">O WhatsApp abre com o pedido preenchido para você enviar. A solicitação fica sujeita à disponibilidade e à confirmação da banda.</p>
     </form>
   </dialog>
-  <script src="app.js?v=shows"></script>
+  <dialog class="live-dialog club-dialog" id="club-dialog" aria-labelledby="club-dialog-title">
+    <div class="live-dialog-bar">
+      <h2 id="club-dialog-title">Clube Sátira</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Fechar clube">×</button></form>
+    </div>
+    <p class="club-message" id="club-message" role="status" hidden></p>
+    <div class="club-guest" id="club-guest">
+      <button class="button button-primary" type="button" id="club-login"><svg class="ui-icon" aria-hidden="true"><use href="#i-key"/></svg>Entrar</button>
+      <details id="club-join">
+        <summary>Criar conta</summary>
+        <form id="club-join-form" class="booking-fields" method="dialog">
+          <label class="booking-wide">Nome ou nome da empresa<input name="name" autocomplete="nickname" maxlength="60" minlength="2" required></label>
+          <label class="booking-wide">CPF ou CNPJ<input name="document" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required></label>
+          <p class="club-hint booking-wide">Você vai entrar com uma chave de acesso salva no seu dispositivo.</p>
+          <details class="booking-wide club-privacy">
+            <summary>Privacidade</summary>
+            <p>O Sátira usa o nome e uma impressão criptográfica do CPF ou CNPJ para evitar cadastros duplicados. O número completo é descartado após a validação. Os avisos são opcionais. É possível desativá-los ou apagar a conta e os dados vinculados pelo clube. <a class="text-link" href="https://wa.me/5512992105254" target="_blank" rel="noreferrer">Falar com o Sátira</a></p>
+          </details>
+          <button type="submit" class="button button-primary booking-wide">Criar conta</button>
+        </form>
+      </details>
+    </div>
+    <div id="club-member" class="club-member" hidden>
+      <p id="club-member-name"></p>
+      <button type="button" class="button button-ghost" data-clube-open="avisos"><svg class="ui-icon" aria-hidden="true"><use href="#i-bell"/></svg>Avisos</button>
+      <button type="button" class="button button-ghost" data-clube-open="beneficios"><svg class="ui-icon" aria-hidden="true"><use href="#i-ticket"/></svg>Descontos</button>
+      <div class="club-account-actions">
+        <button type="button" class="text-link" id="club-logout">Sair</button>
+        <button type="button" class="text-link" id="club-delete">Excluir conta</button>
+      </div>
+    </div>
+    <div id="club-benefits" hidden>
+      <p id="club-benefit-text">Descontos em definição.</p>
+      <a class="button button-primary" id="club-benefit-link" href="https://wa.me/5512992105254?text=Quero%20usar%20meu%20benef%C3%ADcio%20do%20Clube%20S%C3%A1tira." target="_blank" rel="noreferrer" hidden>Usar desconto</a>
+      <button type="button" class="button button-ghost" data-clube-open="conta" id="club-benefit-login">Entrar no clube</button>
+    </div>
+  </dialog>
+  <dialog class="live-dialog club-dialog alerts-dialog" id="alerts-dialog" aria-labelledby="alerts-title">
+    <div class="live-dialog-bar">
+      <h2 id="alerts-title"><svg class="ui-icon" aria-hidden="true"><use href="#i-bell"/></svg>Avisos de shows</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Fechar avisos">×</button></form>
+    </div>
+    <ul class="club-event-list" id="alerts-events"></ul>
+    <p id="alerts-empty" class="club-hint">Nenhum show anunciado no momento.</p>
+    <p class="club-message" id="alerts-message" role="status" hidden></p>
+    <button class="button button-primary" type="button" id="alerts-subscribe">Ativar avisos</button>
+  </dialog>
+  <script src="app.js?v=clube"></script>
+  <script type="module" src="clube.bundle.js?v=1"></script>
 </body>
 </html>

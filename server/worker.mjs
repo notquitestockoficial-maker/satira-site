@@ -1,0 +1,286 @@
+import {
+  generateAuthenticationOptions, generateRegistrationOptions,
+  verifyAuthenticationResponse, verifyRegistrationResponse
+} from '@simplewebauthn/server';
+import { buildPushPayload } from '@block65/webcrypto-web-push';
+
+const encoder = new TextEncoder();
+const sessionCookie = '__Host-satira';
+const sessionSeconds = 14 * 86400;
+const token = () => bytesToBase64(crypto.getRandomValues(new Uint8Array(32)));
+const bytesToBase64 = bytes => new Uint8Array(bytes).toBase64({ alphabet: 'base64url', omitPadding: true });
+const base64ToBytes = value => Uint8Array.fromBase64(value, { alphabet: 'base64url' });
+
+function documentNumber(raw) {
+  if (typeof raw !== 'string') return null;
+  const code = raw.toUpperCase().replace(/[./\s-]/g, '');
+  if (/^([0-9])\1+$/.test(code)) return null;
+  if (/^\d{11}$/.test(code)) {
+    const digit = length => {
+      const sum = [...code.slice(0, length)].reduce((total, value, index) => total + Number(value) * (length + 1 - index), 0);
+      const remainder = sum * 10 % 11;
+      return remainder === 10 ? 0 : remainder;
+    };
+    return code.slice(-2) === `${digit(9)}${digit(10)}` ? `CPF:${code}` : null;
+  }
+  if (!/^[A-Z0-9]{12}\d{2}$/.test(code)) return null;
+  const digit = length => {
+    const sum = [...code.slice(0, length)].reduce((total, value, index) => total + (value.charCodeAt(0) - 48) * ((length - 1 - index) % 8 + 2), 0);
+    const remainder = sum % 11;
+    return remainder < 2 ? 0 : 11 - remainder;
+  };
+  return code.slice(-2) === `${digit(12)}${digit(13)}` ? `CNPJ:${code}` : null;
+}
+
+async function documentKey(value, secret) {
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return bytesToBase64(await crypto.subtle.sign('HMAC', key, encoder.encode(value)));
+}
+
+async function hash(value) {
+  return bytesToBase64(await crypto.subtle.digest('SHA-256', encoder.encode(value)));
+}
+
+function sessionHeader(value = '') {
+  return `${sessionCookie}=${value}; Path=/; Max-Age=${value ? sessionSeconds : 0}; HttpOnly; Secure; SameSite=Strict`;
+}
+
+function sessionToken(request) {
+  const part = request.headers.get('Cookie')?.split(';').map(cookie => cookie.trim()).find(cookie => cookie.startsWith(sessionCookie + '='));
+  const value = part?.slice(sessionCookie.length + 1);
+  return /^[A-Za-z0-9_-]{43}$/.test(value || '') ? value : null;
+}
+
+async function sessionMember(db, sessionHash) {
+  if (!sessionHash) return null;
+  return db.prepare('SELECT m.id, m.name FROM sessions s JOIN members m ON m.id = s.member_id WHERE s.token_hash = ? AND s.expires > ?')
+    .bind(sessionHash, Date.now()).first();
+}
+
+async function startSession(db, id, previous) {
+  const value = token();
+  const insert = db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').bind(await hash(value), id, Date.now() + sessionSeconds * 1000);
+  if (previous) await db.batch([db.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(previous), insert]);
+  else await insert.run();
+  return sessionHeader(value);
+}
+
+const pushHosts = /^(?:fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|(?:[a-z0-9-]+\.)?push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com)$/i;
+function pushEndpoint(value) {
+  if (typeof value !== 'string' || value.length > 1800) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' && !url.port && !url.username && !url.password && !url.hash && pushHosts.test(url.hostname)) return url.href;
+  } catch { return null; }
+  return null;
+}
+
+export function futureShows(config, now = Date.now()) {
+  return (Array.isArray(config.shows) ? config.shows : []).filter(show =>
+    typeof show?.title === 'string' && show.title.length > 0 && show.title.length <= 100 &&
+    typeof show.venue === 'string' && show.venue.length > 0 && show.venue.length <= 100 &&
+    typeof show.starts === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}-03:00$/.test(show.starts) &&
+    new Date(show.starts).getTime() > now &&
+    typeof show.id === 'string' && /^[a-z0-9-]{1,48}$/.test(show.id)
+  );
+}
+
+async function sendAlerts(env) {
+  const db = env.MEMBERS;
+  const now = Date.now();
+  await db.batch([
+    db.prepare('DELETE FROM challenges WHERE expires <= ?').bind(now),
+    db.prepare('DELETE FROM sessions WHERE expires <= ?').bind(now)
+  ]);
+  if (!env.VAPID_PUBLIC || !env.VAPID_PRIVATE) return;
+  const config = await fetch(new URL('/clube-config.json', env.SITE_ORIGIN), { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
+  if (!config.ok) return;
+  const shows = futureShows(await config.json(), now).sort((a, b) => a.starts.localeCompare(b.starts));
+  const formatter = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+  let budget = 25;
+  for (const show of shows) {
+    if (!budget) break;
+    const { results } = await db.prepare(`
+      SELECT s.endpoint, s.subscription FROM subscriptions s
+      WHERE NOT EXISTS (
+        SELECT 1 FROM deliveries d WHERE d.endpoint = s.endpoint AND d.show_id = ?
+        AND (d.sent = 1 OR d.retry_at > ?)
+      )
+      ORDER BY s.endpoint LIMIT ?
+    `).bind(show.id, now, budget).all();
+    budget -= results.length;
+    await Promise.all(results.map(async row => {
+      const endpoint = pushEndpoint(row.endpoint);
+      if (!endpoint) return;
+      try {
+        const notification = {
+          title: show.title,
+          body: `${show.venue} · ${formatter.format(new Date(show.starts))}`,
+          tag: `satira-${show.id}`,
+          path: '/#ao-vivo'
+        };
+        const request = await buildPushPayload(
+          { data: notification, options: { ttl: 86400 } },
+          JSON.parse(row.subscription),
+          { subject: env.SITE_ORIGIN, publicKey: env.VAPID_PUBLIC, privateKey: env.VAPID_PRIVATE }
+        );
+        const response = await fetch(endpoint, { ...request, redirect: 'error', signal: AbortSignal.timeout(8000) });
+        if (response.status === 404 || response.status === 410) {
+          await db.prepare('DELETE FROM subscriptions WHERE endpoint = ?').bind(endpoint).run();
+          return;
+        }
+        if (response.ok) {
+          await db.prepare('INSERT OR REPLACE INTO deliveries (endpoint, show_id) VALUES (?, ?)').bind(endpoint, show.id).run();
+          return;
+        }
+      } catch { /* O adiamento dá lugar às demais inscrições na próxima execução. */ }
+      await db.prepare(`
+        INSERT INTO deliveries VALUES (?, ?, 0, ?)
+        ON CONFLICT(endpoint, show_id) DO UPDATE SET retry_at = excluded.retry_at WHERE deliveries.sent = 0
+      `).bind(endpoint, show.id, now + 900000).run();
+    }));
+  }
+}
+
+export { documentNumber, pushEndpoint };
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get('Origin');
+    const allowedOrigin = env.SITE_ORIGIN;
+    const headers = {
+      'Cache-Control': 'no-store',
+      'Content-Type': 'application/json; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+      Vary: 'Origin'
+    };
+    if (origin === allowedOrigin) {
+      headers['Access-Control-Allow-Origin'] = allowedOrigin;
+      headers['Access-Control-Allow-Credentials'] = 'true';
+    }
+    const response = (data, status = 200, cookie) => Response.json(data, { status, headers: cookie ? { ...headers, 'Set-Cookie': cookie } : headers });
+    if (url.pathname === '/health' && request.method === 'GET') {
+      const ready = !!env.DOCUMENT_KEY && !!env.MEMBERS;
+      return response({ ready, push: !!env.VAPID_PUBLIC && !!env.VAPID_PRIVATE }, ready ? 200 : 503);
+    }
+    if (origin !== allowedOrigin) return response({ error: 'Origem não autorizada.' }, 403);
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: {
+      ...headers,
+      'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Max-Age': '3600'
+    } });
+    const db = env.MEMBERS;
+    if (!db || !env.DOCUMENT_KEY) return response({ error: 'Clube temporariamente indisponível.' }, 503);
+    const route = `${request.method} ${url.pathname}`;
+    const rpID = new URL(allowedOrigin).hostname;
+
+    try {
+      const rawSession = sessionToken(request);
+      const sessionHash = rawSession ? await hash(rawSession) : null;
+      const getMember = () => sessionMember(db, sessionHash);
+      if (route === 'GET /session') {
+        const member = await getMember();
+        return response({ member, discount: member ? env.DESCONTO || null : null, pushKey: env.VAPID_PRIVATE ? env.VAPID_PUBLIC || null : null });
+      }
+
+      if (request.method !== 'POST' && request.method !== 'DELETE') return response({ error: 'Ação não encontrada.' }, 404);
+      const limit = await env.ACTION_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'local' });
+      if (!limit.success) return response({ error: 'Muitas tentativas. Tente de novo em um minuto.' }, 429);
+
+      if (route === 'DELETE /session') {
+        if (sessionHash) await db.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(sessionHash).run();
+        return response({}, 200, sessionHeader());
+      }
+      if (!request.headers.get('Content-Type')?.startsWith('application/json')) return response({ error: 'Formato inválido.' }, 415);
+      if (Number(request.headers.get('Content-Length')) > 14000) return response({ error: 'Pedido muito grande.' }, 413);
+      const raw = await request.text();
+      if (raw.length > 14000) return response({ error: 'Pedido muito grande.' }, 413);
+      let data;
+      try { data = JSON.parse(raw); } catch { return response({ error: 'Pedido inválido.' }, 400); }
+      if (!data || typeof data !== 'object') return response({ error: 'Pedido inválido.' }, 400);
+
+      if (route === 'POST /join/options') {
+        const name = typeof data.name === 'string' ? data.name.trim().replace(/\s+/g, ' ') : '';
+        const document = documentNumber(data.document);
+        if (!document || name.length < 2 || name.length > 60) return response({ error: 'Confira o nome e o CPF ou CNPJ.' }, 400);
+        const memberId = crypto.randomUUID();
+        const options = await generateRegistrationOptions({
+          rpName: 'Clube Sátira', rpID, userID: encoder.encode(memberId),
+          userName: name, userDisplayName: name, attestationType: 'none',
+          authenticatorSelection: { residentKey: 'required', userVerification: 'required' }
+        });
+        const id = token();
+        await db.prepare('INSERT INTO challenges VALUES (?, ?, ?, ?, ?, ?, ?)')
+          .bind(id, 'join', options.challenge, memberId, await documentKey(document, env.DOCUMENT_KEY), name, Date.now() + 180000).run();
+        return response({ id, options });
+      }
+
+      if (route === 'POST /login/options' || route === 'POST /delete/options') {
+        const deleting = route === 'POST /delete/options';
+        const member = deleting ? await getMember() : null;
+        if (deleting && !member) return response({ error: 'Entre na sua conta.' }, 401);
+        const options = await generateAuthenticationOptions({ rpID, userVerification: 'required' });
+        const id = token();
+        await db.prepare('INSERT INTO challenges VALUES (?, ?, ?, ?, ?, ?, ?)')
+          .bind(id, deleting ? 'delete' : 'login', options.challenge, member?.id || '', '', '', Date.now() + 180000).run();
+        return response({ id, options });
+      }
+
+      if (['POST /join/verify', 'POST /login/verify', 'POST /delete/verify'].includes(route)) {
+        const purpose = url.pathname.split('/')[1];
+        if (!/^[A-Za-z0-9_-]{43}$/.test(data.id || '') || typeof data.credential?.id !== 'string') return response({ error: 'Chave de acesso inválida.' }, 400);
+        const challenge = await db.prepare('DELETE FROM challenges WHERE id = ? AND expires > ? AND purpose = ? RETURNING *')
+          .bind(data.id, Date.now(), purpose).first();
+        if (!challenge) return response({ error: 'A tentativa expirou. Tente de novo.' }, 400);
+        const verification = { expectedChallenge: challenge.challenge, expectedOrigin: allowedOrigin, expectedRPID: rpID, requireUserVerification: true };
+        if (purpose === 'join') {
+          const checked = await verifyRegistrationResponse({ ...verification, response: data.credential }).catch(() => null);
+          if (!checked?.verified) return response({ error: 'Não foi possível validar a chave de acesso.' }, 400);
+          const { credential } = checked.registrationInfo;
+          const saved = await db.prepare('INSERT OR IGNORE INTO members VALUES (?, ?, ?, ?, ?, ?)')
+            .bind(challenge.member_id, challenge.document_key, challenge.name, credential.id, bytesToBase64(credential.publicKey), credential.counter).run();
+          if (!saved.meta.changes) return response({ error: 'Já existe uma conta com esse documento. Use Entrar.' }, 409);
+          return response({ member: { id: challenge.member_id, name: challenge.name } }, 201, await startSession(db, challenge.member_id, sessionHash));
+        }
+
+        const member = await db.prepare('SELECT id, name, public_key, counter FROM members WHERE credential_id = ?').bind(data.credential.id).first();
+        if (!member || (purpose === 'delete' && (challenge.member_id !== member.id || (await getMember())?.id !== member.id))) return response({ error: 'Chave de acesso inválida.' }, 400);
+        const checked = await verifyAuthenticationResponse({
+          ...verification, response: data.credential,
+          credential: { id: data.credential.id, publicKey: base64ToBytes(member.public_key), counter: member.counter }
+        }).catch(() => null);
+        if (!checked?.verified) return response({ error: 'Não foi possível validar a chave de acesso.' }, 400);
+        if (purpose === 'delete') {
+          await db.prepare('DELETE FROM members WHERE id = ?').bind(member.id).run();
+          return response({}, 200, sessionHeader());
+        }
+        await db.prepare('UPDATE members SET counter = MAX(counter, ?) WHERE id = ?').bind(checked.authenticationInfo.newCounter, member.id).run();
+        return response({ member: { id: member.id, name: member.name } }, 200, await startSession(db, member.id, sessionHash));
+      }
+
+      if (route === 'POST /subscription' || route === 'DELETE /subscription') {
+        const member = await getMember();
+        if (!member) return response({ error: 'Entre na sua conta.' }, 401);
+        const endpoint = pushEndpoint(data.endpoint);
+        if (!endpoint) return response({ error: 'Os avisos não são compatíveis com este navegador.' }, 400);
+        if (request.method === 'DELETE') {
+          await db.prepare('DELETE FROM subscriptions WHERE endpoint = ? AND member_id = ?').bind(endpoint, member.id).run();
+        } else {
+          if (!/^[\w-]{87}$/.test(data.keys?.p256dh || '') || !/^[\w-]{22}$/.test(data.keys?.auth || '')) return response({ error: 'Inscrição inválida.' }, 400);
+          const subscription = JSON.stringify({ endpoint, keys: { p256dh: data.keys.p256dh, auth: data.keys.auth }, expirationTime: null });
+          await db.prepare('INSERT INTO subscriptions VALUES (?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET member_id = excluded.member_id, subscription = excluded.subscription')
+            .bind(endpoint, member.id, subscription).run();
+        }
+        return response({});
+      }
+      return response({ error: 'Ação não encontrada.' }, 404);
+    } catch {
+      return response({ error: 'Clube temporariamente indisponível. Tente novamente.' }, 503);
+    }
+  },
+  async scheduled(_event, env, context) {
+    context.waitUntil(sendAlerts(env));
+  }
+};
