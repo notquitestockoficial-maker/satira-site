@@ -6,8 +6,56 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.agenda-item,.product-card,.calendar-grid button{transition:none}.instrument{animation:none}}
 @media(prefers-reduced-transparency:reduce){.site-header{background:var(--bg)}}
 
+/* SÁTIRA image-first refresh */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.82);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);border-bottom:1px solid rgba(242,162,76,.22)}
+.brand{letter-spacing:.13em;font-weight:700;text-decoration:none}.brand-mark{display:none}
+.main-nav a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.main-nav a:focus-visible,.button:focus-visible,.text-link:focus-visible,.icon-button:focus-visible,.calendar-grid button:focus-visible,.instrument-choice:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+.hero{grid-template-columns:minmax(0,.82fr) minmax(360px,1.18fr);align-items:center;gap:clamp(28px,5vw,72px);padding-block:clamp(58px,8vw,112px)}
+.hero h1{max-width:9ch;text-wrap:balance}
+.hero-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:clamp(470px,48vw,650px);overflow:hidden;border:1px solid rgba(255,205,131,.42);border-radius:28px;background:radial-gradient(ellipse at 50% 35%,rgba(164,91,55,.34),transparent 56%),linear-gradient(145deg,#211920,#0b0a0d 72%);box-shadow:0 28px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12)}
+.hero-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 45%,rgba(0,0,0,.7)),repeating-linear-gradient(0deg,transparent 0 44px,rgba(255,205,131,.045) 45px 46px);pointer-events:none}
+.hero-media-label,.hero-media-link{position:absolute;z-index:2;left:18px;right:18px;width:max-content;max-width:calc(100% - 36px);padding:10px 14px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(18,14,16,.72);backdrop-filter:blur(16px);color:var(--ink);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase}
+.hero-media-label{top:18px}.hero-media-link{bottom:18px;left:auto;right:18px;text-decoration:none;letter-spacing:.02em;text-transform:none}
+.live-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#fc5b48;box-shadow:0 0 14px #fc5b48}
+.hero-instagram{position:relative;z-index:1;width:min(100%,540px)!important;min-width:0!important;margin:48px 0!important;border-radius:18px!important;overflow:hidden!important;background:#100d10!important;border:1px solid rgba(255,255,255,.16)!important}
+.hero-instagram>a{display:block;padding:24px;color:var(--accent-2);text-align:center}
+.instrument-section{border-block:1px solid rgba(242,162,76,.15);background:radial-gradient(ellipse at 76% 50%,rgba(100,57,36,.19),transparent 52%),linear-gradient(120deg,#111013,#09090b 62%)}
+.instrument-intro{max-width:390px;line-height:1.7}
+.instrument-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:34px}
+.instrument-viewer{position:relative;display:grid;place-items:center;min-height:clamp(320px,39vw,470px);overflow:hidden;isolation:isolate;border:1px solid rgba(255,205,131,.3);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),radial-gradient(ellipse at 50% 58%,rgba(242,162,76,.2),transparent 52%),#100d10;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 70px rgba(0,0,0,.28);perspective:900px;touch-action:pan-y}
+.instrument-viewer::after{content:"";position:absolute;z-index:-1;bottom:10%;left:18%;width:64%;height:10%;border-radius:50%;background:rgba(0,0,0,.62);filter:blur(18px);transform:rotateX(72deg)}
+.instrument-viewer-glow{position:absolute;inset:12% 20%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,197,119,.17),transparent 66%);filter:blur(12px);pointer-events:none}
+.instrument-svg{position:relative;width:min(90%,560px);height:auto;max-height:410px;overflow:visible;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-style:preserve-3d;transition:transform .35s var(--ease);filter:drop-shadow(0 16px 10px rgba(0,0,0,.28))}
+.instrument-viewer.is-dragging .instrument-svg{transition:none}
+.instrument-svg [hidden]{display:none!important}
+.object-caption{position:absolute;bottom:18px;left:20px;color:var(--accent-2);font-size:.65rem;font-weight:700;letter-spacing:.16em}
+.instrument-details h3{margin:8px 0 14px;font:600 clamp(1.8rem,3.2vw,2.7rem)/1.05 var(--display);letter-spacing:-.04em}
+.instrument-details>.muted{max-width:39ch;line-height:1.8}
+.instrument-picker{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.instrument-choice{min-height:46px;padding:0 18px;border:1px solid rgba(255,255,255,.17);border-radius:999px;background:rgba(255,255,255,.055);color:var(--ink);font:600 .9rem var(--sans);cursor:pointer;transition:background .22s var(--ease),border-color .22s var(--ease),transform .22s var(--ease)}
+.instrument-choice:hover{transform:translateY(-2px);border-color:rgba(255,205,131,.62)}
+.instrument-choice.is-active{border-color:var(--accent-2);background:linear-gradient(140deg,rgba(242,162,76,.3),rgba(242,162,76,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.instagram-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.instagram-media{min-height:430px}
+.instagram-media>a{min-height:100px;display:grid;place-items:center;text-align:center}
+.product-art{min-height:310px}
+.product-card{overflow:hidden}
+.product-info{gap:14px}
+.agenda-feature,.calendar-card,.product-card{box-shadow:0 20px 50px rgba(0,0,0,.14)}
+.agenda-item{min-height:88px}
+.icon-button,.calendar-grid button{min-width:44px;min-height:44px}
+.calendar-grid button.empty{min-height:44px}
+.site-footer .brand{letter-spacing:.13em}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:34px}.hero h1{max-width:12ch}.hero-stage{min-height:clamp(430px,76vw,600px)}.instrument-layout{grid-template-columns:1fr}.instrument-viewer{min-height:420px}.instagram-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.site-header{align-items:center;gap:10px;padding:10px 16px}.main-nav{max-width:72vw;gap:4px;padding:3px;scrollbar-width:none}.main-nav::-webkit-scrollbar{display:none}.main-nav a:not(.nav-cta){display:inline-flex!important}.main-nav a{min-height:42px;padding-inline:11px;font-size:.8rem}.hero{padding-block:46px 58px}.hero-stage{min-height:500px}.instrument-viewer{min-height:360px}.instrument-svg{width:min(98%,520px)}.instagram-grid{grid-template-columns:1fr}.instagram-media{width:min(100%,540px)!important;min-width:0!important;margin-inline:auto!important}.product-art{min-height:290px}}
+@media(max-width:520px){.site-header{padding-inline:12px}.brand{font-size:.83rem}.main-nav{max-width:calc(100vw - 105px)}.main-nav a{padding-inline:10px;font-size:.75rem}.main-nav .nav-cta{padding-inline:13px}.hero-stage{min-height:460px;border-radius:20px}.hero-instagram{margin-block:52px!important}.hero-media-label,.hero-media-link{left:12px;right:12px;font-size:.65rem}.hero-media-link{left:auto;width:auto}.instrument-viewer{min-height:300px;border-radius:20px}.object-caption{left:13px;bottom:12px;font-size:.55rem}.instrument-picker{gap:6px}.instrument-choice{padding-inline:14px}.product-art{min-height:250px}}
+@media(prefers-reduced-motion:reduce){.instrument-svg,.instrument-choice{transition:none!important}.instrument-viewer.is-dragging .instrument-svg{transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.site-header,.hero-media-label,.hero-media-link{backdrop-filter:none;-webkit-backdrop-filter:none;background:#151318}}
+@media(min-width:981px){.instagram-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* Instagram gallery + MADARO-inspired essential wardrobe */
 .gallery-lede{margin:-14px 0 26px;max-width:640px}.instagram-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.instagram-media{margin:0!important;width:100%!important;min-width:0!important;background:#151318!important;border:1px solid var(--line)!important;border-radius:18px!important;overflow:hidden!important}.instagram-media>a{display:block;padding:18px;color:var(--accent-2);font-size:.86rem}.product-art span{display:flex;flex-direction:column;align-items:center;gap:6px}.product-art span small{font:700 .45em var(--sans);letter-spacing:.2em;color:currentColor}.shirt-oversized{background:radial-gradient(circle at 50% 35%,#5f5961,#1b1820 68%)}.shirt-oversized::before{width:64%;height:80%;background:#34323a;border-radius:11px 11px 26px 26px}.shirt-oversized span{color:#f4eadb}.product-specs{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 20px}.product-specs span{font-size:.68rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px}.wardrobe-note{margin:22px 0 0;color:var(--muted);font-size:.8rem;max-width:760px}.tote{display:none}
 @media(max-width:980px){.instagram-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.instagram-grid{grid-template-columns:1fr}.instagram-media{max-width:540px;margin-inline:auto!important}}
-
+@media(min-width:981px){.instagram-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
