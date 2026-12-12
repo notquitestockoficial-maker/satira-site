@@ -1,4 +1,12 @@
-const origin = 'https://satira.notquitestock.com.br';
+const siteFiles = 'https://raw.githubusercontent.com/notquitestockoficial-maker/satira-site/main/sas';
+const mediaTypes = {
+  html: 'text/html; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+};
 
 export default {
   async fetch(request) {
@@ -11,20 +19,25 @@ export default {
 
     const { pathname } = new URL(request.url);
     const isHome = pathname === '/' || pathname === '/index.html';
-    const isAsset = /^\/(?:assets\/(?:aistudio\/)?|src\/assets\/images\/)[\w.-]+\.(?:css|js|jpg|png|webp)$/.test(pathname);
-    if (!isHome && !isAsset) return new Response('Página não encontrada.', { status: 404 });
+    const asset = pathname.match(/^\/(?:assets\/(?:aistudio\/)?|src\/assets\/images\/)[\w.-]+\.(css|js|jpg|png|webp)$/);
+    if (!isHome && !asset) return new Response('Página não encontrada.', { status: 404 });
 
-    const upstream = new URL(isHome ? '/sas/index.html' : `/sas${pathname}`, origin);
-    const headers = new Headers();
-    for (const name of ['if-none-match', 'if-modified-since']) {
-      const value = request.headers.get(name);
-      if (value) headers.set(name, value);
+    const upstream = siteFiles + (isHome ? '/index.html' : pathname);
+    try {
+      const file = await fetch(upstream, { method: request.method });
+      if (file.status === 404) return new Response('Arquivo não encontrado.', { status: 404 });
+      if (!file.ok) return new Response('Site temporariamente indisponível.', { status: 502 });
+
+      return new Response(file.body, {
+        headers: {
+          'Content-Type': mediaTypes[isHome ? 'html' : asset[1]],
+          'Cache-Control': 'public, max-age=120',
+          'X-Content-Type-Options': 'nosniff',
+        },
+      });
+    } catch (error) {
+      console.error('Erro ao carregar arquivo público do SAS:', error);
+      return new Response('Site temporariamente indisponível.', { status: 502 });
     }
-
-    const response = await fetch(upstream, { method: request.method, headers, redirect: 'error' });
-    const outgoing = new Response(response.body, response);
-    outgoing.headers.set('X-Content-Type-Options', 'nosniff');
-    if (isHome) outgoing.headers.set('Cache-Control', 'public, max-age=120');
-    return outgoing;
   },
 };
