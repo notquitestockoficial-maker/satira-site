@@ -1,5 +1,6 @@
+import { Venues } from './SasViews';
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   AGENDA_SHOWS,
   CIRCUIT_VENUES,
@@ -85,14 +86,14 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
               </p>
             </div>
 
-            <div className="divide-y divide-[#3a2e36] border-y border-[#3a2e36] max-h-[380px] overflow-y-auto pr-1">
+            <div className="sas-agenda">
               {AGENDA_SHOWS.map((show) => (
                 <a
                   key={`${show.date}-${show.title}`}
                   href={show.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-4 py-3 text-sm transition-colors hover:bg-white/[0.03]"
+                  className="sas-event"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2.5">
@@ -108,10 +109,6 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
                     </div>
                     <p className="mt-0.5 truncate text-xs text-[#b7aaa2]">{show.place}</p>
                   </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-[#b7aaa2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#f7efe5]"
-                    aria-hidden="true"
-                  />
                 </a>
               ))}
             </div>
@@ -244,19 +241,7 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
             </p>
           </div>
 
-          <div className="mt-6 divide-y divide-[#3a2e36] border-y border-[#3a2e36]">
-            {CIRCUIT_VENUES.map((item) => (
-              <div
-                key={item.venue}
-                className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-center sm:gap-4"
-              >
-                <p className="font-semibold text-[#f7efe5] sm:col-span-4">{item.venue}</p>
-                <p className="text-xs text-[#b7aaa2] sm:col-span-3">{item.city}</p>
-                <p className="text-xs font-medium text-[#f7efe5]/85 sm:col-span-2">{item.bandLabel}</p>
-                <p className="text-xs text-[#b7aaa2] sm:col-span-3 sm:text-right">{item.context}</p>
-              </div>
-            ))}
-          </div>
+          <Venues items={CIRCUIT_VENUES} />
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { Navigation } from './SasViews';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Disc3, Instagram } from 'lucide-react';
 import { BANDS, type BandId, type BandProfile } from '../data/bands';
@@ -415,58 +416,7 @@ export function CinematicHero({ activeBand, onSelectAndGo, onBookClick }: Cinema
             </button>
           </div>
 
-          <nav
-            aria-label="Navegação principal"
-            className="flex items-center justify-between md:justify-center gap-1 rounded-full bg-[#151318]/75 p-1.5 backdrop-blur-md ring-1 ring-inset ring-[#3a2e36] overflow-x-auto"
-          >
-            <a
-              href="#topo"
-              className="px-3 py-1.5 rounded-full bg-[#f7efe5] text-[#17100a] text-xs font-semibold whitespace-nowrap shrink-0"
-            >
-              Início
-            </a>
-            {BANDS.map((band) => {
-              const isCurrent = band.id === activeBand.id;
-              return (
-                <button
-                  key={band.id}
-                  type="button"
-                  onClick={() => onSelectAndGo(band.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                    isCurrent
-                      ? 'bg-[#f2a24c]/22 text-[#ffcd83]'
-                      : 'text-[#f7efe5]/85 hover:bg-white/10 hover:text-[#f7efe5]'
-                  }`}
-                >
-                  {band.name}
-                </button>
-              );
-            })}
-            <a
-              href="#ao-vivo"
-              className="px-3 py-1.5 rounded-full text-xs font-medium text-[#f7efe5]/85 hover:bg-white/10 hover:text-[#f7efe5] transition-colors duration-200 whitespace-nowrap shrink-0"
-            >
-              Ao vivo
-            </a>
-            <a
-              href="#agenda"
-              className="px-3 py-1.5 rounded-full text-xs font-medium text-[#f7efe5]/85 hover:bg-white/10 hover:text-[#f7efe5] transition-colors duration-200 whitespace-nowrap shrink-0"
-            >
-              Agenda
-            </a>
-            <a
-              href="#vestuario"
-              className="px-3 py-1.5 rounded-full text-xs font-medium text-[#f7efe5]/85 hover:bg-white/10 hover:text-[#f7efe5] transition-colors duration-200 whitespace-nowrap shrink-0"
-            >
-              Vestuário
-            </a>
-            <a
-              href="#clube"
-              className="px-3 py-1.5 rounded-full text-xs font-medium text-[#f7efe5]/85 hover:bg-white/10 hover:text-[#f7efe5] transition-colors duration-200 whitespace-nowrap shrink-0"
-            >
-              Clube
-            </a>
-          </nav>
+          <Navigation />
 
           <div className="hidden md:flex items-center gap-5 shrink-0">
             <span className="text-xs font-medium text-[#f7efe5]/85 whitespace-nowrap">Litoral Norte · SP</span>

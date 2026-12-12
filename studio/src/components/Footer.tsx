@@ -17,7 +17,7 @@ export function Footer() {
             Ao vivo
           </a>
           <a href="#clube" className="hover:text-[#ffcd83] transition-colors">
-            Clube Sátira
+            Clube do Apoiador
           </a>
           <a href="#agenda" className="hover:text-[#ffcd83] transition-colors">
             Agenda
@@ -25,6 +25,7 @@ export function Footer() {
           <a href="#vestuario" className="hover:text-[#ffcd83] transition-colors">
             Vestuário
           </a>
+          <a href="#privacidade" className="hover:text-[#ffcd83] transition-colors">Privacidade</a>
           <a href="#contratar" className="hover:text-[#ffcd83] transition-colors">
             Contratar
           </a>

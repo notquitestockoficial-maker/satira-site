@@ -149,14 +149,16 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin');
     const allowedOrigin = env.SITE_ORIGIN;
+    const sasLive = origin === 'https://sas.notquitestock.com.br'
+      && url.pathname === '/live' && request.method === 'GET';
     const headers = {
       'Cache-Control': 'no-store',
       'Content-Type': 'application/json; charset=utf-8',
       'X-Content-Type-Options': 'nosniff',
       Vary: 'Origin'
     };
-    if (origin === allowedOrigin) {
-      headers['Access-Control-Allow-Origin'] = allowedOrigin;
+    if (origin === allowedOrigin || sasLive) {
+      headers['Access-Control-Allow-Origin'] = origin;
       headers['Access-Control-Allow-Credentials'] = 'true';
     }
     const response = (data, status = 200, cookie) => Response.json(data, { status, headers: cookie ? { ...headers, 'Set-Cookie': cookie } : headers });
@@ -164,7 +166,7 @@ export default {
       const ready = !!env.DOCUMENT_KEY && !!env.MEMBERS;
       return response({ ready, push: !!env.VAPID_PUBLIC && !!env.VAPID_PRIVATE }, ready ? 200 : 503);
     }
-    if (origin !== allowedOrigin) return response({ error: 'Origem não autorizada.' }, 403);
+    if (origin !== allowedOrigin && !sasLive) return response({ error: 'Origem não autorizada.' }, 403);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: {
       ...headers,
       'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
@@ -180,6 +182,15 @@ export default {
       const rawSession = sessionToken(request);
       const sessionHash = rawSession ? await hash(rawSession) : null;
       const getMember = () => sessionMember(db, sessionHash);
+      if (route === 'GET /live') {
+        if (!await getMember()) return response({ error: 'Entre no Clube para assistir.' }, 401);
+        let live = null;
+        try {
+          const stream = new URL(env.MEMBERS_LIVE_URL);
+          if (stream.protocol === 'https:' && !stream.username && !stream.password) live = stream.href;
+        } catch { /* Sem transmissão configurada. */ }
+        return response({ url: live });
+      }
       if (route === 'GET /session') {
         const member = await getMember();
         return response({ member, discount: member ? env.DESCONTO || null : null, pushKey: env.VAPID_PRIVATE ? env.VAPID_PUBLIC || null : null });

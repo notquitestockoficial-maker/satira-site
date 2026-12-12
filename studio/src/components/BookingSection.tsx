@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, MapPin } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { BANDS, WHATSAPP_NUMBER, type BandId, type BandProfile } from '../data/bands';
 
 interface BookingSectionProps {
@@ -15,7 +15,6 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
   const [location, setLocation] = useState('');
   const [showDate, setShowDate] = useState('');
   const [startTime, setStartTime] = useState('');
-  const [distanceKm, setDistanceKm] = useState('');
   const [soundOption, setSoundOption] = useState<SoundOption>('casa');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -27,13 +26,6 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
       setSubmittedUrl(null);
     }
   }, [selectedDate]);
-
-  const numericDistance = Number(distanceKm);
-  const hasValidDistance = distanceKm.trim() !== '' && !Number.isNaN(numericDistance) && numericDistance >= 0;
-
-  const mapsOrigin = encodeURIComponent('Centro, Caraguatatuba - SP');
-  const mapsDestination = location.trim() ? `&destination=${encodeURIComponent(location.trim())}` : '';
-  const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${mapsOrigin}${mapsDestination}&travelmode=driving`;
 
   const formatDatePt = (iso: string) => {
     if (!iso) return '';
@@ -56,7 +48,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
     }
 
     if (!acceptedTerms) {
-      setErrorMsg('Confirme a leitura do termo de responsabilidade do local.');
+      setErrorMsg('Confirme a leitura do condições da solicitação.');
       return;
     }
 
@@ -73,8 +65,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
       `• Endereço / Cidade: ${location.trim()}`,
       `• Data e horário: ${formatDatePt(showDate)} às ${startTime}`,
       `• Estrutura de som: ${soundLabel}`,
-      hasValidDistance ? `• Distância estimada (ida): ${numericDistance} km a partir de Caraguatatuba` : null,
-      `• Termo de palco e segurança elétrica: Aceito pelo contratante.`,
+      `• Condições da solicitação e requisitos técnicos: leitura confirmada.`,
     ].filter(Boolean);
 
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageLines.join('\n'))}`;
@@ -96,7 +87,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
             </div>
 
             <p className="text-sm leading-relaxed text-[#b7aaa2]">
-              Você pode alternar entre as três vertentes antes de enviar o pedido. O WhatsApp já recebe a configuração escolhida, o perfil de som necessário e a rota a partir de Caraguatatuba.
+              Você pode alternar entre as três vertentes antes de enviar o pedido. O WhatsApp já recebe a configuração escolhida, o perfil de som necessário e o endereço informado.
             </p>
 
             <div className="rounded-[22px] border border-[#3a2e36] bg-[#151318] p-5 space-y-4">
@@ -127,7 +118,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-[22px] border border-[#3a2e36] bg-[#151318] p-6 sm:p-8 space-y-6"
+              className="sas-booking p-6 sm:p-8 space-y-6"
             >
               <div className="space-y-2">
                 <span className="block text-xs font-medium text-[#f7efe5]">1. Qual vertente de show você deseja?</span>
@@ -232,46 +223,20 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
                   </div>
                 </div>
 
-                <label className="block space-y-1.5 text-xs font-medium text-[#f7efe5]">
-                  <span>Distância de Caraguatatuba (km, ida)</span>
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.5"
-                    inputMode="decimal"
-                    value={distanceKm}
-                    onChange={(e) => setDistanceKm(e.target.value)}
-                    placeholder="Opcional (ex.: 45)"
-                    className="w-full rounded-xl border border-[#3a2e36] bg-[#21191e] px-3.5 py-2.5 text-sm text-[#f7efe5] placeholder:text-[#b7aaa2]/55 focus:border-[#f2a24c] focus:outline-none font-mono-tabular"
-                  />
-                </label>
-              </div>
-
-              <div className="flex items-center justify-between gap-4 text-xs text-[#b7aaa2]">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#f2a24c]" aria-hidden="true" />
-                  Saída do Centro de Caraguatatuba
-                </span>
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#f2a24c] hover:text-[#ffcd83] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
-                >
-                  Calcular rota no Maps
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-
+                </div>
               <details className="rounded-xl border border-[#3a2e36] bg-[#1d1820] p-4 text-xs text-[#b7aaa2]">
                 <summary className="cursor-pointer font-medium text-[#f7efe5]">
-                  Termo de estrutura, palco e segurança elétrica
+                  Condições da solicitação e requisitos técnicos
                 </summary>
                 <p className="mt-2.5 leading-relaxed">
-                  O contratante garante área segura, coberta quando necessário, e instalação elétrica compatível. Da montagem à desmontagem, o acesso ao palco e aos instrumentos permanece restrito à equipe técnica e aos músicos autorizados.
+                  O pedido consulta disponibilidade e cachê, sem reservar a data. A reserva depende de confirmação expressa e contrato de prestação de serviços artísticos, com regras de pagamento, duração, cancelamento e responsabilidades. A produção deve confirmar área segura, cobertura quando aplicável, instalação elétrica compatível e acesso restrito à equipe durante montagem, show e desmontagem.
                 </p>
               </details>
 
+              <details id="privacidade" className="rounded-xl border border-[#3a2e36] bg-[#1d1820] text-xs text-[#e0d1c9]">
+                <summary className="cursor-pointer">Privacidade no orçamento</summary>
+                <p>Os dados preenchidos montam o pedido no seu navegador. Se você optar por enviar no WhatsApp, a equipe recebe a vertente, nome e endereço do evento, data, horário e configuração de som para responder ao pedido. O WhatsApp tem política própria. Para consultar, corrigir ou pedir a exclusão dos dados enviados, fale com a equipe pelo mesmo canal.</p>
+              </details>
               <label className="flex items-start gap-2.5 text-xs text-[#f7efe5] cursor-pointer">
                 <input
                   type="checkbox"
@@ -279,7 +244,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
                   onChange={(e) => setAcceptedTerms(e.target.checked)}
                   className="mt-0.5 h-4 w-4 rounded border-[#3a2e36] bg-[#21191e] accent-[#f2a24c]"
                 />
-                <span>Li e concordo com as condições de palco e instalação elétrica para o evento.</span>
+                <span>Li as condições da solicitação e os requisitos técnicos do evento.</span>
               </label>
 
               {errorMsg && (
