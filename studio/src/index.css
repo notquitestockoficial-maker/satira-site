@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-grafia: 'Kaushan Script', cursive;
+
+    --satira-bg: #09090b;
+    --satira-panel: #151318;
+    --satira-panel-2: #1d1820;
+    --satira-tile: #221a20;
+    --satira-ink: #f7efe5;
+    --satira-muted: #b7aaa2;
+    --satira-line: #3a2e36;
+    --satira-accent: #f2a24c;
+    --satira-accent-2: #ffcd83;
+    --satira-btn-ink: #17100a;
+  }
+
+  .font-band-grafia {
+    font-family: var(--font-grafia);
+    letter-spacing: -0.02em;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--satira-bg);
+    color: var(--satira-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.satira-grain {
+  background-image: radial-gradient(rgba(247, 239, 229, 0.08) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+}
+
+@keyframes coastalCloudDrift {
+  0% {
+    transform: translate3d(-1.5%, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(1.5%, -0.8%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-1.5%, 0, 0) scale(1.04);
+  }
+}
+
+@keyframes coastalSeaShimmer {
+  0% {
+    opacity: 0.28;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+  50% {
+    opacity: 0.52;
+    transform: translate3d(-1.2%, 0.4%, 0) scaleX(1.03);
+  }
+  100% {
+    opacity: 0.28;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+}
+
+.animate-coastal-drift {
+  animation: coastalCloudDrift 22s ease-in-out infinite;
+}
+
+.animate-sea-shimmer {
+  animation: coastalSeaShimmer 11s ease-in-out infinite;
+}
+
+.mid-coast-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 33%,
+    rgba(0, 0, 0, 0.42) 45%,
+    rgba(0, 0, 0, 0.92) 56%,
+    #000 66%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 33%,
+    rgba(0, 0, 0, 0.42) 45%,
+    rgba(0, 0, 0, 0.92) 56%,
+    #000 66%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-coastal-drift,
+  .animate-sea-shimmer {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
