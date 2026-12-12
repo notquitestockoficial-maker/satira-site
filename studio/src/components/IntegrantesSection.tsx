@@ -233,7 +233,7 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
                 Circuito Litoral Norte SP
               </p>
               <h3 className="mt-1 text-2xl font-bold tracking-tight text-[#f7efe5]">
-                Palcos e festivais com a mesma base musical
+                Palcos e festivais por onde as bandas passaram
               </h3>
             </div>
             <p className="text-xs text-[#b7aaa2]">

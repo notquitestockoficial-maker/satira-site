@@ -179,13 +179,13 @@ export const BANDS: BandProfile[] = [
     instagramUrl: 'https://www.instagram.com/aztraloficial/',
     linkLabel: 'Ver @aztraloficial',
     genreLine: 'Rock Nacional',
-    formationLabel: 'Banda completa · 4 músicos',
+    formationLabel: 'Banda completa · 3 músicos',
     headline: 'Guitarras na frente e clássicos do rock nacional com pressão de festival.',
     summary:
-      'Os mesmos quatro integrantes em modo Rock Nacional: repertório direto, refrões que todo mundo canta junto e dinâmica de palco pensada para pubs, motofests e noites intensas.',
+      'Formação própria de três integrantes, com Lincoln e Vitor também na Sátira: repertório direto de Rock Nacional, refrões que todo mundo canta junto e dinâmica de palco pensada para pubs, motofests e noites intensas.',
     bestFor: 'Pubs de rock, festivais, eventos municipais, festas e casas noturnas',
     durationRange: '2h30 a 3h00',
-    soundSetup: '4 músicos · Overdrive encorpado, riffs de guitarra marcantes, baixo agressivo e bateria pesada',
+    soundSetup: '3 músicos · Overdrive encorpado, riffs de guitarra marcantes, baixo agressivo e bateria pesada',
     energyLevel: 'Alta voltagem',
     stageImage: '/src/assets/images/aztral_card_clean_1797035252753.jpg',
     imageAlt: 'Os integrantes da banda Aztral em palco de rock nacional com o logotipo oficial Aztral',
@@ -217,7 +217,7 @@ export const BANDS: BandProfile[] = [
     formationLabel: 'Duo acústico · 2 integrantes da banda',
     headline: 'Formato enxuto com violões, cajón e vozes para bistrôs, recepções e luaus.',
     summary:
-      'Dois integrantes da mesma equipe levam o repertório de Pop Rock, Reggae e MPB para espaços menores ou eventos intimistas, mantendo a entrega musical sem exigir palco grande.',
+      'Dois integrantes da mesma equipe levam o repertório de Pop Rock, Reggae e MPB em formato de Duo Acústico, para espaços menores ou eventos intimistas, mantendo a entrega musical sem exigir palco grande.',
     bestFor: 'Restaurantes, bistrôs, casamentos na praia, coquetéis e eventos corporativos',
     durationRange: '2h00 a 3h00',
     soundSetup: '2 músicos · Violão aço/nylon, cajón e percussão de pé, duas vozes e P.A. compacto',
@@ -241,6 +241,7 @@ export const BANDS: BandProfile[] = [
   },
 ];
 
+// Funções da formação da Sátira. A Aztral tem formação própria de 3 integrantes (só Lincoln e Vitor tocam nas duas).
 export const SHARED_MEMBERS: SharedMember[] = [
   {
     id: 'voz-base',

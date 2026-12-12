@@ -6,7 +6,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <div className="space-y-1">
           <p className="text-sm font-bold tracking-tight text-[#f7efe5]">SÁTIRA · AZTRAL · SINTONIZE</p>
-          <p>Caraguatatuba &amp; Litoral Norte SP · Os mesmos integrantes em três vertentes de show.</p>
+          <p>Caraguatatuba &amp; Litoral Norte SP · Três bandas, três propostas de show.</p>
         </div>
 
         <nav aria-label="Links do rodapé" className="flex flex-wrap items-center gap-5">
