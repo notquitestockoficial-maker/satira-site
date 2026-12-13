@@ -162,6 +162,24 @@ export default {
       headers['Access-Control-Allow-Credentials'] = 'true';
     }
     const response = (data, status = 200, cookie) => Response.json(data, { status, headers: cookie ? { ...headers, 'Set-Cookie': cookie } : headers });
+    // Vídeos do site SAS: o Worker do site só entrega imagens, então os vídeos saem daqui, com pedidos por partes (Range).
+    const media = url.pathname.match(/^\/midia\/([\w-]+\.mp4)$/);
+    if (media && (request.method === 'GET' || request.method === 'HEAD')) {
+      const range = request.headers.get('Range');
+      const upstream = await fetch(`https://raw.githubusercontent.com/notquitestockoficial-maker/satira-site/main/sas/src/assets/videos/${media[1]}`, {
+        method: request.method,
+        headers: range ? { Range: range } : {},
+        cf: { cacheEverything: true, cacheTtl: 3600 }
+      });
+      if (upstream.status === 404) return new Response('Vídeo não encontrado.', { status: 404 });
+      if (!upstream.ok) return new Response('Vídeo indisponível.', { status: 502 });
+      const mediaHeaders = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' };
+      for (const name of ['Content-Length', 'Content-Range']) {
+        const value = upstream.headers.get(name);
+        if (value) mediaHeaders[name] = value;
+      }
+      return new Response(upstream.body, { status: upstream.status, headers: mediaHeaders });
+    }
     if (url.pathname === '/health' && request.method === 'GET') {
       const ready = !!env.DOCUMENT_KEY && !!env.MEMBERS;
       return response({ ready, push: !!env.VAPID_PUBLIC && !!env.VAPID_PRIVATE }, ready ? 200 : 503);
