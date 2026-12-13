@@ -2,9 +2,8 @@ import * as react from 'react'
 import * as runtime from 'react/jsx-runtime'
 import './sas-ui.css'
 
-const club = 'https://satira.notquitestock.com.br/#clube'
 const images = '/src/assets/images/'
-const archive = 'https://satira.notquitestock.com.br/media/shows/'
+const archive = '/src/assets/images/show-'
 const sponsorship = 'https://wa.me/5512991094862?text='
 
 const bands = [
@@ -26,6 +25,7 @@ function createSasViews(runtime, react) {
     children.length > 1 ? runtime.jsxs(tag, { ...props, children }) :
     runtime.jsx(tag, children.length ? { ...props, children: children[0] } : props)
   const link = (title, href, className = 'sas-pill') => node('a', { href, className }, title)
+  const clubButton = (title, view = 'conta', className = 'sas-pill') => node('button', { type: 'button', className, 'data-clube-open': view, 'aria-haspopup': 'dialog' }, title)
   const cardLogo = band => band.logo
     ? node('img', { src: images + band.logo, alt: band.name })
     : node('span', { className: 'sas-wordmark' }, band.mark)
@@ -99,7 +99,8 @@ function createSasViews(runtime, react) {
           onClick: () => setActive(index), children: item.name }, item.name))),
       node('ul', { className: 'sas-perks' }, perks.map(item => runtime.jsx('li', { children: item }, item))),
       node('div', { className: 'sas-segment' },
-        link('Acessar minha conta', club),
+        clubButton('Acessar minha conta'),
+        clubButton('Avisos de shows', 'avisos'),
         link('Seja nosso patrocinador', sponsorship + encodeURIComponent('Olá! Quero conversar sobre patrocinar ' + band.name + '.'), 'sas-pill sas-primary')))
   }
 
@@ -116,6 +117,7 @@ function createSasViews(runtime, react) {
         .then(setStatus, () => setStatus({ unavailable: true }))
     }
     useEffect(check, [])
+    useEffect(() => { window.addEventListener('clube:session', check); return () => window.removeEventListener('clube:session', check) }, [])
     return section('ao-vivo', 'Ao vivo para cadastrados',
       status.loading ? 'Consultando seu acesso…' :
       status.login ? 'Entre ou crie uma conta no Clube do Apoiador para assistir.' :
@@ -123,7 +125,7 @@ function createSasViews(runtime, react) {
       status.url ? 'A transmissão está disponível para sua conta.' : 'Sem transmissão no momento.',
       node('div', { className: 'sas-segment' },
         status.url && link('Assistir à transmissão', status.url, 'sas-pill sas-primary'),
-        link('Entrar ou criar conta', club),
+        !status.url && clubButton('Entrar ou criar conta'),
         node('button', { className: 'sas-pill', type: 'button', onClick: check }, 'Verificar acesso')))
   }
 

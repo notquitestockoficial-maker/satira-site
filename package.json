@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:clube": "esbuild clube.js --bundle --format=esm --target=es2022 --minify --outfile=clube.bundle.js"
+    "build:clube": "esbuild studio/clube/clube-sas.js --bundle --format=esm --target=es2022 --minify --outfile=studio/public/assets/clube-sas.js"
   },
   "dependencies": {
     "@block65/webcrypto-web-push": "2.0.0",

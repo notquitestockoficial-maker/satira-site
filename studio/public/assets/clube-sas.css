@@ -1,0 +1,35 @@
+/* Janelas do Clube do Apoiador no SAS. */
+.clube-dialog{position:fixed;inset:0;margin:auto;height:fit-content;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;padding:20px;border:1px solid rgba(255,255,255,.12);border-radius:20px;
+  background:#16131a;color:#f4efe8;font-family:'DM Sans',system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.clube-dialog::backdrop{background:rgba(5,4,7,.72);backdrop-filter:blur(4px)}
+.clube-dialog h2{margin:0;font:700 20px/1.2 'Space Grotesk','DM Sans',sans-serif;letter-spacing:-.01em}
+.clube-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.clube-bar form{margin:0}
+.clube-x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.clube-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.04);color:inherit;font:600 15px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
+.clube-btn[hidden]{display:none}
+.clube-primary{background:#ffb35c;border-color:#ffb35c;color:#1a1208}
+.clube-btn:disabled{opacity:.6;cursor:progress}
+.clube-btn:focus-visible,.clube-x:focus-visible,.clube-link:focus-visible,.clube-form input:focus-visible{outline:2px solid #00e6ad;outline-offset:2px}
+#club-guest,#club-member,#club-benefits{display:grid;gap:14px}
+#club-guest[hidden],#club-member[hidden],#club-benefits[hidden]{display:none}
+.clube-dialog details summary{cursor:pointer;font-weight:600;color:#00e6ad;padding:6px 0}
+.clube-form{display:grid;gap:12px;margin-top:10px}
+.clube-form label{display:grid;gap:6px;font-size:14px;color:#cfc8d6}
+.clube-form input{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#0e0c11;color:#fff;font:16px 'DM Sans',sans-serif}
+.clube-hint{margin:0;color:#a59cae;font-size:14px}
+.clube-privacy p{margin:8px 0 0;color:#a59cae;font-size:13px;line-height:1.5}
+.clube-privacy a{color:#00e6ad}
+.clube-message{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(0,230,173,.1);color:#9ff5dc;font-size:14px}
+.clube-message[hidden]{display:none}
+.clube-name{margin:0;font-size:18px;font-weight:700}
+.clube-row{display:flex;flex-wrap:wrap;gap:10px}
+.clube-small{justify-content:space-between}
+.clube-link{background:none;border:0;padding:8px 0;color:#a59cae;font:500 14px 'DM Sans',sans-serif;text-decoration:underline;cursor:pointer}
+.clube-events{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.clube-events li{display:flex;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:14px}
+.clube-events time{color:#00e6ad;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:13px}
+#alerts-empty[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.clube-dialog[open]{animation:clube-in .18s ease-out}}
+@keyframes clube-in{from{opacity:0;transform:translateY(8px)}}

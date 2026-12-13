@@ -93,7 +93,7 @@ async function sendAlerts(env) {
     db.prepare('DELETE FROM sessions WHERE expires <= ?').bind(now)
   ]);
   if (!env.VAPID_PUBLIC || !env.VAPID_PRIVATE) return;
-  const config = await fetch(new URL('/clube-config.json', env.SITE_ORIGIN), { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
+  const config = await fetch(env.CONFIG_URL || new URL('/clube-config.json', env.SITE_ORIGIN), { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
   if (!config.ok) return;
   const shows = futureShows(await config.json(), now).sort((a, b) => a.starts.localeCompare(b.starts));
   const formatter = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
