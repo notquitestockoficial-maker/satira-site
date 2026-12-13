@@ -11,7 +11,7 @@ import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  const [selectedBandId, setSelectedBandId] = useState<BandId>('satira');
+  const [selectedBandId, setSelectedBandId] = useState<BandId>('aztral');
   const [bookingDate, setBookingDate] = useState('');
 
   const activeBand = BANDS.find((band) => band.id === selectedBandId) ?? BANDS[0];

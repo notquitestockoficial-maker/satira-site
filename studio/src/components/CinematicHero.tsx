@@ -368,7 +368,7 @@ export function CinematicHero({ activeBand, onSelectAndGo, onBookClick }: Cinema
     <section
       ref={heroRef}
       id="topo"
-      aria-label="Apresentação Sátira, Aztral e Sintonize no Litoral Norte de São Paulo"
+      aria-label="Apresentação Aztral, Sátira e Sintonize no Litoral Norte de São Paulo"
       className="relative isolate h-[100svh] min-h-[540px] w-full overflow-hidden bg-[#09090f]"
     >
       {/* Hidden offscreen span to measure exact width of current band name at 100px */}
@@ -401,10 +401,10 @@ export function CinematicHero({ activeBand, onSelectAndGo, onBookClick }: Cinema
           <div className="flex items-center justify-between">
             <a
               href="#topo"
-              aria-label={displayBand.name}
+              aria-label="Aztral"
               className="whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2a24c]/70 rounded-sm transition-all duration-200 py-1"
             >
-              <BandWordmark bandId={displayBand.id} size="nav" />
+              <BandWordmark bandId="aztral" size="nav" />
             </a>
 
             <button

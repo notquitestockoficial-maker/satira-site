@@ -7,8 +7,8 @@ const archive = '/src/assets/images/show-'
 const sponsorship = 'https://wa.me/5512991094862?text='
 
 const bands = [
-  { shirt: 'satira_camiseta_preta.webp', name: 'Sátira', logo: 'satira_logo_clean.png', accent: '#00e6ad', theme: 'Reggae e brasilidades', handle: 'oficialsatira' },
   { shirt: 'nqs_x_aztral_camiseta_preta.webp', name: 'Aztral', logo: 'aztral_logo_clean.png', accent: '#ffd153', theme: 'Rock nacional', handle: 'aztraloficial' },
+  { shirt: 'satira_camiseta_preta.webp', name: 'Sátira', logo: 'satira_logo_clean.png', accent: '#00e6ad', theme: 'Reggae e brasilidades', handle: 'oficialsatira' },
   { shirt: 'nqs_x_sintonize_camiseta_preta.webp', name: 'Sintonize', mark: 'SINTON!ZE', accent: '#ffa43e', theme: 'Duo acústico', handle: 'sintonize.musica' }
 ]
 

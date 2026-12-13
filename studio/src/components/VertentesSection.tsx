@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Instagram, Music2 } from 'lucide-react';
-import { BANDS, type BandId, type BandProfile, type SetMoment } from '../data/bands';
+import { BANDS, type BandId, type BandProfile } from '../data/bands';
 import { BandWordmark } from './BandWordmark';
 
 interface VertentesSectionProps {
@@ -9,17 +9,9 @@ interface VertentesSectionProps {
   onBookBand: (id: BandId) => void;
 }
 
-const MOMENTS: Array<'Todos' | SetMoment> = ['Todos', 'Abertura', 'Clímax', 'Encerramento'];
-
 export function VertentesSection({ activeBand, onSelectBand, onBookBand }: VertentesSectionProps) {
   const [viewMode, setViewMode] = useState<'focus' | 'compare'>('focus');
-  const [momentFilter, setMomentFilter] = useState<'Todos' | SetMoment>('Todos');
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
-
-  const filteredSetlist =
-    momentFilter === 'Todos'
-      ? activeBand.setlist
-      : activeBand.setlist.filter((track) => track.moment === momentFilter);
 
   return (
     <section id="vertentes" className="border-b border-[#3a2e36] bg-[#09090b] py-20">
@@ -209,49 +201,21 @@ export function VertentesSection({ activeBand, onSelectBand, onBookBand }: Verte
                 </div>
 
                 <div className="space-y-4">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <h4 className="text-sm font-semibold text-[#f7efe5]">Prévia de repertório da vertente</h4>
-                    <div
-                      role="group"
-                      aria-label="Filtrar músicas por momento do show"
-                      className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#3a2e36] bg-[#09090b] p-1"
-                    >
-                      {MOMENTS.map((moment) => {
-                        const active = momentFilter === moment;
-                        return (
-                          <button
-                            key={moment}
-                            type="button"
-                            onClick={() => setMomentFilter(moment)}
-                            className={`inline-flex min-h-10 items-center px-3.5 py-2 text-xs font-medium rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
-                              active ? 'bg-[#221a20] text-[#f7efe5]' : 'text-[#b7aaa2] hover:text-[#f7efe5]'
-                            }`}
-                          >
-                            {moment}
-                          </button>
-                        );
-                      })}
-                    </div>
+                  <div className="space-y-1">
+                    <h4 className="text-sm font-semibold text-[#f7efe5]">Bandas e artistas do repertório</h4>
+                    <p className="text-sm text-[#b7aaa2]">{activeBand.repertoireIntro}</p>
                   </div>
-
-                  <div className="divide-y divide-[#3a2e36] border-y border-[#3a2e36]">
-                    {filteredSetlist.map((track, idx) => (
-                      <div key={track.title} className="flex items-center justify-between gap-4 py-3 text-sm">
-                        <div className="min-w-0">
-                          <p className="truncate font-medium text-[#f7efe5]">
-                            <span className="font-mono-tabular mr-3 text-xs text-[#b7aaa2]">
-                              {String(idx + 1).padStart(2, '0')}
-                            </span>
-                            {track.title}
-                          </p>
-                          <p className="pl-7 text-xs text-[#b7aaa2]">
-                            {track.artist} <span aria-hidden="true">·</span> {track.moment}
-                          </p>
-                        </div>
-                        <span className="font-mono-tabular text-xs text-[#b7aaa2] shrink-0">{track.duration}</span>
-                      </div>
+                  <ul aria-label={`Artistas do repertório da ${activeBand.name}`} className="flex flex-wrap gap-2">
+                    {activeBand.repertoireArtists.map((artist) => (
+                      <li
+                        key={artist}
+                        className="rounded-full border border-[#3a2e36] bg-[#09090b] px-3.5 py-2 text-sm font-medium text-[#f7efe5]"
+                      >
+                        {artist}
+                      </li>
                     ))}
-                  </div>
+                    <li className="px-1.5 py-2 text-sm text-[#b7aaa2]">entre outros.</li>
+                  </ul>
                 </div>
               </div>
 

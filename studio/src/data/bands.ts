@@ -35,6 +35,8 @@ export interface BandProfile {
   accentSubtleBg: string;
   accentBorder: string;
   setlist: SetlistTrack[];
+  repertoireIntro: string;
+  repertoireArtists: string[];
 }
 
 export interface SharedMember {
@@ -136,43 +138,8 @@ export const AGENDA_SHOWS: AgendaShow[] = [
 
 export const BANDS: BandProfile[] = [
   {
-    id: 'satira',
-    index: '01',
-    name: 'Sátira',
-    stylizedName: 'SÁTIRA',
-    handle: '@oficialsatira',
-    instagramUrl: 'https://www.instagram.com/oficialsatira/',
-    linkLabel: 'Ver @oficialsatira',
-    genreLine: 'Reggae · Brasilidades',
-    formationLabel: 'Banda completa · 4 músicos',
-    headline: 'Reggae de raiz, grooves solares e brasilidades que conectam toda a pista.',
-    summary:
-      'Formação elétrica completa focada no reggae nacional e internacional somado a clássicos da música brasileira. Ideal para casas à beira-mar, festivais, pôr do sol e eventos abertos.',
-    bestFor: 'Bares da praia, festivais culturais, pôr do sol e casas de show',
-    durationRange: '2h30 a 3h30',
-    soundSetup: '4 músicos · Guitarras limpas e skank reggae, subgrave firme, bateria one-drop e brasilidades',
-    energyLevel: 'Solar e envolvente',
-    stageImage: '/src/assets/images/satira_card_trio_2026.jpg',
-    imageAlt: 'Os três integrantes da Sátira sorrindo com baixo, guitarra e baquetas, e o logotipo oficial Sátira',
-    imagePosition: 'object-[50%_10%]',
-    accentText: 'text-emerald-400',
-    accentBg: 'bg-emerald-400 text-zinc-950',
-    accentBgHover: 'hover:bg-emerald-300',
-    accentRing: 'focus-visible:ring-emerald-400',
-    accentSubtleBg: 'bg-emerald-400/10',
-    accentBorder: 'border-emerald-400/40',
-    setlist: [
-      { title: 'Tudo Nos É Dado', artist: 'Mato Seco', moment: 'Abertura', duration: '04:40' },
-      { title: 'Desenho de Deus', artist: 'Armandinho', moment: 'Abertura', duration: '03:45' },
-      { title: 'Liberdade pra Dentro da Cabeça', artist: 'Natiruts', moment: 'Clímax', duration: '04:05' },
-      { title: 'País Tropical', artist: 'Jorge Ben Jor', moment: 'Clímax', duration: '04:20' },
-      { title: 'Could You Be Loved', artist: 'Bob Marley', moment: 'Encerramento', duration: '04:00' },
-      { title: 'Anunciação', artist: 'Alceu Valença', moment: 'Encerramento', duration: '04:15' },
-    ],
-  },
-  {
     id: 'aztral',
-    index: '02',
+    index: '01',
     name: 'Aztral',
     stylizedName: 'AZTRAL',
     handle: '@aztraloficial',
@@ -196,13 +163,52 @@ export const BANDS: BandProfile[] = [
     accentRing: 'focus-visible:ring-amber-400',
     accentSubtleBg: 'bg-amber-400/10',
     accentBorder: 'border-amber-400/40',
+    repertoireIntro: 'Rock nacional dos anos 80, 90 e 2000.',
+    repertoireArtists: ['Biquíni', 'Charlie Brown Jr', 'CPM22', 'Detonautas', 'Ira!', 'Mamonas Assassinas', 'Paralamas', 'RPM', 'Tihuana', 'Titãs', 'Ultraje'],
     setlist: [
       { title: 'Tempo Perdido', artist: 'Legião Urbana', moment: 'Abertura', duration: '04:10' },
-      { title: 'Aluga-se / Meu Erro', artist: 'Paralamas do Sucesso', moment: 'Abertura', duration: '03:50' },
-      { title: 'Zóio de Lula', artist: 'Charlie Brown Jr.', moment: 'Clímax', duration: '04:15' },
+      { title: 'Aluga-se / Meu Erro', artist: 'Paralamas', moment: 'Abertura', duration: '03:50' },
+      { title: 'Zóio de Lula', artist: 'Charlie Brown Jr', moment: 'Clímax', duration: '04:15' },
       { title: 'Pescador de Ilusões', artist: 'O Rappa', moment: 'Clímax', duration: '04:35' },
       { title: 'Mulher de Fases', artist: 'Raimundos', moment: 'Encerramento', duration: '03:40' },
-      { title: 'Um Minuto para o Fim do Mundo', artist: 'CPM 22', moment: 'Encerramento', duration: '03:55' },
+      { title: 'Um Minuto para o Fim do Mundo', artist: 'CPM22', moment: 'Encerramento', duration: '03:55' },
+    ],
+  },
+  {
+    id: 'satira',
+    index: '02',
+    name: 'Sátira',
+    stylizedName: 'SÁTIRA',
+    handle: '@oficialsatira',
+    instagramUrl: 'https://www.instagram.com/oficialsatira/',
+    linkLabel: 'Ver @oficialsatira',
+    genreLine: 'Reggae · Brasilidades',
+    formationLabel: 'Banda completa · 4 músicos',
+    headline: 'Reggae de raiz, grooves solares e brasilidades que conectam toda a pista.',
+    summary:
+      'Formação elétrica completa focada no reggae nacional e internacional somado a clássicos da música brasileira. Ideal para casas à beira-mar, festivais, pôr do sol e eventos abertos.',
+    bestFor: 'Bares da praia, festivais culturais, pôr do sol e casas de show',
+    durationRange: '2h30 a 3h30',
+    soundSetup: '4 músicos · Guitarras limpas e skank reggae, subgrave firme, bateria one-drop e brasilidades',
+    energyLevel: 'Solar e envolvente',
+    stageImage: '/src/assets/images/satira_card_trio_2026.jpg',
+    imageAlt: 'Os três integrantes da Sátira sorrindo com baixo, guitarra e baquetas, e o logotipo oficial Sátira',
+    imagePosition: 'object-[50%_10%]',
+    accentText: 'text-emerald-400',
+    accentBg: 'bg-emerald-400 text-zinc-950',
+    accentBgHover: 'hover:bg-emerald-300',
+    accentRing: 'focus-visible:ring-emerald-400',
+    accentSubtleBg: 'bg-emerald-400/10',
+    accentBorder: 'border-emerald-400/40',
+    repertoireIntro: 'Reggae e brasilidades.',
+    repertoireArtists: ['Charlie Brown Jr', 'Mato Seco', 'Nando Reis', 'Natiruts', 'O Rappa', 'Planta e Raiz', 'Rael', 'Seu Jorge'],
+    setlist: [
+      { title: 'Tudo Nos É Dado', artist: 'Mato Seco', moment: 'Abertura', duration: '04:40' },
+      { title: 'Desenho de Deus', artist: 'Armandinho', moment: 'Abertura', duration: '03:45' },
+      { title: 'Liberdade pra Dentro da Cabeça', artist: 'Natiruts', moment: 'Clímax', duration: '04:05' },
+      { title: 'País Tropical', artist: 'Jorge Ben Jor', moment: 'Clímax', duration: '04:20' },
+      { title: 'Could You Be Loved', artist: 'Bob Marley', moment: 'Encerramento', duration: '04:00' },
+      { title: 'Anunciação', artist: 'Alceu Valença', moment: 'Encerramento', duration: '04:15' },
     ],
   },
   {
@@ -231,6 +237,8 @@ export const BANDS: BandProfile[] = [
     accentRing: 'focus-visible:ring-orange-400',
     accentSubtleBg: 'bg-orange-400/10',
     accentBorder: 'border-orange-400/40',
+    repertoireIntro: 'Mistura os repertórios da Aztral e da Sátira e acrescenta outros nomes.',
+    repertoireArtists: ['1Kilo', 'Armandinho', 'Djavan', 'Hungria', 'Tribalistas', 'Vanessa da Mata', 'Vitor Kley'],
     setlist: [
       { title: 'Oceano', artist: 'Djavan', moment: 'Abertura', duration: '04:10' },
       { title: 'Presente de um Beija-Flor', artist: 'Natiruts', moment: 'Abertura', duration: '03:50' },
@@ -239,7 +247,7 @@ export const BANDS: BandProfile[] = [
       { title: 'Burguesinha', artist: 'Seu Jorge', moment: 'Encerramento', duration: '04:00' },
       { title: 'Vou Deixar', artist: 'Skank', moment: 'Encerramento', duration: '04:15' },
     ],
-  },
+  }
 ];
 
 // Funções da formação da Sátira. A Aztral tem formação própria de 3 integrantes (só Lincoln e Vitor tocam nas duas).
