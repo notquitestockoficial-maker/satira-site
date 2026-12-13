@@ -177,7 +177,7 @@ const bookingDistance = bookingForm.elements.distancia;
 const bookingQuote = document.querySelector('#booking-quote');
 const bookingMap = document.querySelector('#booking-map');
 const cityOrigin = 'Centro, Caraguatatuba - SP';
-const bandWhatsApp = '5512992105254';
+const bandWhatsApp = '5512991094862';
 // Preencher os dois valores aprovados pela banda (em reais) para ativar o cálculo.
 const bookingRates = { base: null, porKm: null };
 const reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });

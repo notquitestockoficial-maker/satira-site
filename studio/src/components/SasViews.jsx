@@ -5,7 +5,7 @@ import './sas-ui.css'
 const club = 'https://satira.notquitestock.com.br/#clube'
 const images = '/src/assets/images/'
 const archive = 'https://satira.notquitestock.com.br/media/shows/'
-const sponsorship = 'https://wa.me/5512992105254?text='
+const sponsorship = 'https://wa.me/5512991094862?text='
 
 const bands = [
   { shirt: 'satira_camiseta_preta.webp', name: 'Sátira', logo: 'satira_logo_clean.png', accent: '#00e6ad', theme: 'Reggae e brasilidades', handle: 'oficialsatira' },

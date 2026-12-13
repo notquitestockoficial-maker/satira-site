@@ -48,7 +48,7 @@ function renderAccount(view = 'conta') {
   benefitLink.hidden = !member || !discount;
   if (member && discount) {
     const text = `Quero usar meu desconto do Clube Sátira. Meu número de membro é ${member.id}.`;
-    benefitLink.href = `https://wa.me/5512992105254?text=${encodeURIComponent(text)}`;
+    benefitLink.href = `https://wa.me/5512991094862?text=${encodeURIComponent(text)}`;
   }
 }
 
