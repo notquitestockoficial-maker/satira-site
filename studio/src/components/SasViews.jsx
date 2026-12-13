@@ -108,7 +108,11 @@ function createSasViews(runtime, react) {
     const [status, setStatus] = useState({ loading: true })
     const check = () => {
       setStatus({ loading: true })
-      fetch('https://api-satira.notquitestock.com.br/live', { credentials: 'include', cache: 'no-store' })
+      // Consulta a sessão antes: sem conta, não pede a transmissão (evita um 401 a cada visita).
+      const api = 'https://api-satira.notquitestock.com.br'
+      fetch(api + '/session', { credentials: 'include', cache: 'no-store' })
+        .then(response => response.ok ? response.json() : Promise.reject(new Error('unavailable')))
+        .then(session => session.member ? fetch(api + '/live', { credentials: 'include', cache: 'no-store' }) : { status: 401 })
         .then(async response => {
           if (response.status === 401) return { login: true }
           if (!response.ok) throw new Error('unavailable')

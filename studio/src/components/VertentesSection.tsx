@@ -223,7 +223,7 @@ export function VertentesSection({ activeBand, onSelectBand, onBookBand }: Verte
                             key={moment}
                             type="button"
                             onClick={() => setMomentFilter(moment)}
-                            className={`px-3 py-1 text-xs font-medium rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+                            className={`inline-flex min-h-10 items-center px-3.5 py-2 text-xs font-medium rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
                               active ? 'bg-[#221a20] text-[#f7efe5]' : 'text-[#b7aaa2] hover:text-[#f7efe5]'
                             }`}
                           >

@@ -48,7 +48,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
     }
 
     if (!acceptedTerms) {
-      setErrorMsg('Confirme a leitura do condições da solicitação.');
+      setErrorMsg('Confirme a leitura das condições da solicitação.');
       return;
     }
 
