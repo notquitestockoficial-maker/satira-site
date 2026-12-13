@@ -3,6 +3,7 @@ import { BANDS, type BandId } from './data/bands';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { CinematicHero } from './components/CinematicHero';
 import { VertentesSection } from './components/VertentesSection';
+import { AztralDestaque } from './components/AztralDestaque';
 import { AoVivoSection } from './components/AoVivoSection';
 import { IntegrantesSection } from './components/IntegrantesSection';
 import { VestuarioSection } from './components/VestuarioSection';
@@ -45,6 +46,8 @@ export default function App() {
             onSelectAndGo={(id) => scrollToSection('vertentes', id)}
             onBookClick={() => scrollToSection('contratar')}
           />
+
+          <AztralDestaque onBook={() => scrollToSection('contratar', 'aztral')} />
 
           <VertentesSection
             activeBand={activeBand}

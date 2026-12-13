@@ -136,6 +136,14 @@ export const AGENDA_SHOWS: AgendaShow[] = [
   },
 ];
 
+export type AztralShowFormatId = 'acustico' | 'eletrico' | 'acustico-aos-riffs';
+
+export const AZTRAL_SHOW_FORMATS: Array<{ id: AztralShowFormatId; name: string; lineup: string; detail: string }> = [
+  { id: 'acustico', name: 'Acústico', lineup: 'Violão, baixo e bateria', detail: 'Clássicos do rock nacional em versão acústica, para eventos de clima mais leve.' },
+  { id: 'eletrico', name: 'Elétrico', lineup: 'Guitarra, baixo e bateria', detail: 'O show completo de rock, com riffs e pressão de palco do começo ao fim.' },
+  { id: 'acustico-aos-riffs', name: 'Do Acústico aos Riffs de Guitarra', lineup: '1º bloco acústico · 2º bloco elétrico', detail: 'A banda abre no formato acústico e vira a chave para o elétrico no segundo bloco.' },
+];
+
 export const BANDS: BandProfile[] = [
   {
     id: 'aztral',
@@ -147,16 +155,16 @@ export const BANDS: BandProfile[] = [
     linkLabel: 'Ver @aztraloficial',
     genreLine: 'Rock Nacional',
     formationLabel: 'Banda completa · 3 músicos',
-    headline: 'Guitarras na frente e clássicos do rock nacional com pressão de festival.',
+    headline: 'A banda principal do SAS: clássicos do rock nacional com pressão de festival.',
     summary:
-      'Formação própria de três integrantes, com Lincoln e Vitor também na Sátira: repertório direto de Rock Nacional, refrões que todo mundo canta junto e dinâmica de palco pensada para pubs, motofests e noites intensas.',
-    bestFor: 'Pubs de rock, festivais, eventos municipais, festas e casas noturnas',
+      'O nome mais forte do SAS. Três integrantes, com Lincoln e Vitor também na Sátira, em três formatos de show: Acústico, Elétrico ou Do Acústico aos Riffs de Guitarra. Refrões que todo mundo canta junto para festivais, eventos municipais e casas de grande porte, no Litoral Norte e na serra.',
+    bestFor: 'Festivais, eventos municipais, motofests, casas noturnas e pubs de rock',
     durationRange: '2h30 a 3h00',
     soundSetup: '3 músicos · Overdrive encorpado, riffs de guitarra marcantes, baixo agressivo e bateria pesada',
     energyLevel: 'Alta voltagem',
-    stageImage: '/src/assets/images/aztral_card_clean_1797035252753.jpg',
-    imageAlt: 'Os integrantes da banda Aztral em palco de rock nacional com o logotipo oficial Aztral',
-    imagePosition: 'object-[50%_62%]',
+    stageImage: '/src/assets/images/aztral_card_estudio_2026.jpg',
+    imageAlt: 'A Aztral no estúdio: baixista e guitarrista em pé e o baterista atrás do bumbo com o logo Aztral',
+    imagePosition: 'object-[50%_30%]',
     accentText: 'text-amber-400',
     accentBg: 'bg-amber-400 text-zinc-950',
     accentBgHover: 'hover:bg-amber-300',
@@ -187,7 +195,7 @@ export const BANDS: BandProfile[] = [
     headline: 'Reggae de raiz, grooves solares e brasilidades que conectam toda a pista.',
     summary:
       'Formação elétrica completa focada no reggae nacional e internacional somado a clássicos da música brasileira. Ideal para casas à beira-mar, festivais, pôr do sol e eventos abertos.',
-    bestFor: 'Bares da praia, festivais culturais, pôr do sol e casas de show',
+    bestFor: 'Bares da praia, quiosques, pôr do sol e eventos de médio porte',
     durationRange: '2h30 a 3h30',
     soundSetup: '4 músicos · Guitarras limpas e skank reggae, subgrave firme, bateria one-drop e brasilidades',
     energyLevel: 'Solar e envolvente',

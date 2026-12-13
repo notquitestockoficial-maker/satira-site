@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { BANDS, WHATSAPP_NUMBER, type BandId, type BandProfile } from '../data/bands';
+import { AZTRAL_SHOW_FORMATS, BANDS, WHATSAPP_NUMBER, type AztralShowFormatId, type BandId, type BandProfile } from '../data/bands';
 
 interface BookingSectionProps {
   activeBand: BandProfile;
@@ -16,6 +16,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
   const [showDate, setShowDate] = useState('');
   const [startTime, setStartTime] = useState('');
   const [soundOption, setSoundOption] = useState<SoundOption>('casa');
+  const [aztralFormat, setAztralFormat] = useState<AztralShowFormatId>('acustico-aos-riffs');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
@@ -61,6 +62,9 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
       `Olá! Quero consultar disponibilidade e orçamento de show:`,
       `• Vertente escolhida: ${activeBand.name} (${activeBand.handle})`,
       `• Estilo: ${activeBand.genreLine}`,
+      activeBand.id === 'aztral'
+        ? `• Formato do show: ${AZTRAL_SHOW_FORMATS.find((f) => f.id === aztralFormat)?.name} (${AZTRAL_SHOW_FORMATS.find((f) => f.id === aztralFormat)?.lineup})`
+        : '',
       `• Local / Evento: ${venueName.trim()}`,
       `• Endereço / Cidade: ${location.trim()}`,
       `• Data e horário: ${formatDatePt(showDate)} às ${startTime}`,
@@ -145,6 +149,36 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
                   })}
                 </div>
               </div>
+
+              {activeBand.id === 'aztral' && (
+                <fieldset className="space-y-2">
+                  <legend className="block text-xs font-medium text-[#f7efe5]">Formato do show da Aztral</legend>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {AZTRAL_SHOW_FORMATS.map((format) => {
+                      const selected = aztralFormat === format.id;
+                      return (
+                        <button
+                          key={format.id}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => {
+                            setAztralFormat(format.id);
+                            setSubmittedUrl(null);
+                          }}
+                          className={`rounded-xl border px-3.5 py-2.5 text-left transition-colors duration-150 cursor-pointer ${
+                            selected
+                              ? 'border-amber-400/60 bg-[#21191e] text-amber-300'
+                              : 'border-[#3a2e36] bg-[#1d1820] text-[#b7aaa2] hover:text-[#f7efe5]'
+                          }`}
+                        >
+                          <span className="block text-xs font-semibold">{format.name}</span>
+                          <span className="block text-[11px] opacity-80">{format.lineup}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              )}
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="sm:col-span-2 block space-y-1.5 text-xs font-medium text-[#f7efe5]">
@@ -235,7 +269,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
 
               <details id="privacidade" className="rounded-xl border border-[#3a2e36] bg-[#1d1820] text-xs text-[#e0d1c9]">
                 <summary className="cursor-pointer">Privacidade no orçamento</summary>
-                <p>Os dados preenchidos montam o pedido no seu navegador. Se você optar por enviar no WhatsApp, a equipe recebe a vertente, nome e endereço do evento, data, horário e configuração de som para responder ao pedido. O WhatsApp tem política própria. Para consultar, corrigir ou pedir a exclusão dos dados enviados, fale com a equipe pelo mesmo canal.</p>
+                <p>Os dados preenchidos montam o pedido no seu navegador. Se você optar por enviar no WhatsApp, a equipe recebe a vertente, o formato do show (Aztral), nome e endereço do evento, data, horário e configuração de som para responder ao pedido. O WhatsApp tem política própria. Para consultar, corrigir ou pedir a exclusão dos dados enviados, fale com a equipe pelo mesmo canal.</p>
               </details>
               <label className="flex items-start gap-2.5 text-xs text-[#f7efe5] cursor-pointer">
                 <input
