@@ -20,7 +20,7 @@ const venues = {
 }
 
 function createSasViews(runtime, react) {
-  const { useState, useEffect } = react
+  const { useState, useEffect, useRef } = react
   const node = (tag, props, ...children) =>
     children.length > 1 ? runtime.jsxs(tag, { ...props, children }) :
     runtime.jsx(tag, children.length ? { ...props, children: children[0] } : props)
@@ -56,8 +56,35 @@ function createSasViews(runtime, react) {
   }
 
   function Venues({ items }) {
-    return node('div', { className: 'sas-venue-row', tabIndex: 0, role: 'region', 'aria-label': 'Palcos por cidade' },
-      items.map(venue => runtime.jsx(VenueCard, { venue }, venue.venue)))
+    const row = useRef(null)
+    const [edges, setEdges] = useState({ start: true, end: false })
+    const update = () => {
+      const el = row.current
+      if (!el) return
+      setEdges({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 })
+    }
+    useEffect(() => {
+      update()
+      window.addEventListener('resize', update)
+      return () => window.removeEventListener('resize', update)
+    }, [])
+    const go = dir => {
+      const el = row.current
+      if (!el) return
+      const card = el.querySelector('.sas-venue')
+      const step = card ? card.getBoundingClientRect().width + 16 : el.clientWidth * .8
+      el.scrollBy({ left: dir * step, behavior: 'smooth' })
+    }
+    const arrow = (dir, label, disabled) => node('button', {
+      type: 'button', className: 'sas-venue-arrow', 'data-dir': dir > 0 ? 'next' : 'prev',
+      'aria-label': label, disabled, onClick: () => go(dir)
+    }, node('svg', { viewBox: '0 0 24 24', width: 20, height: 20, 'aria-hidden': true, fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      node('path', { d: dir > 0 ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6' })))
+    return node('div', { className: 'sas-venue-wrap', 'data-start': edges.start, 'data-end': edges.end },
+      arrow(-1, 'Ver palcos anteriores', edges.start),
+      node('div', { ref: row, onScroll: update, className: 'sas-venue-row', tabIndex: 0, role: 'region', 'aria-label': 'Palcos por cidade' },
+        items.map(venue => runtime.jsx(VenueCard, { venue }, venue.venue))),
+      arrow(1, 'Ver mais palcos', edges.end))
   }
 
   function Merch() {
