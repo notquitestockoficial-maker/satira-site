@@ -9,7 +9,7 @@ interface AgendaEditorProps {
   onChange: () => void;
 }
 
-const vazio = { id: '', date: '', time: '', band: 'Aztral', title: '', place: '', link: '' };
+const vazio = { id: '', date: '', time: '', band: 'Aztral', title: '', place: '', address: '', link: '' };
 
 /** Editor da agenda. Só aparece para membros do Clube marcados como administradores no servidor. */
 export function AgendaEditor({ shows, onChange }: AgendaEditorProps) {
@@ -80,6 +80,9 @@ export function AgendaEditor({ shows, onChange }: AgendaEditorProps) {
         <label className="grid gap-1 text-sm font-medium text-[#f7efe5] sm:col-span-2">Local
           <input required maxLength={100} placeholder="Mirante do Camaroeiro · Caraguatatuba" className={campo} value={form.place} onChange={(e) => setForm({ ...form, place: e.target.value })} />
         </label>
+        <label className="grid gap-1 text-sm font-medium text-[#f7efe5] sm:col-span-2">Endereço (opcional)
+          <input maxLength={160} placeholder="Rua, número · bairro · cidade" autoComplete="off" className={campo} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
+        </label>
         <label className="grid gap-1 text-sm font-medium text-[#f7efe5] sm:col-span-2">Link do post (opcional)
           <input type="url" inputMode="url" placeholder="https://www.instagram.com/p/..." className={campo} value={form.link} onChange={(e) => setForm({ ...form, link: e.target.value })} />
         </label>
@@ -104,7 +107,7 @@ export function AgendaEditor({ shows, onChange }: AgendaEditorProps) {
                 </span>
                 <span className="flex gap-2">
                   <button type="button" className="min-h-[40px] rounded-full border border-[#3a2e36] px-4 text-sm text-[#f7efe5] cursor-pointer"
-                    onClick={() => { setForm({ id: s.id || '', date: s.date, time: s.time || '', band: s.band, title: s.title, place: s.place, link: s.link || '' }); setMsg(null); document.getElementById('agenda-editor')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                    onClick={() => { setForm({ id: s.id || '', date: s.date, time: s.time || '', band: s.band, title: s.title, place: s.place, address: s.address || '', link: s.link || '' }); setMsg(null); document.getElementById('agenda-editor')?.scrollIntoView({ behavior: 'smooth' }); }}>
                     Editar
                   </button>
                   <button type="button" className="min-h-[40px] rounded-full border border-red-500/60 px-4 text-sm text-red-300 cursor-pointer"

@@ -1,5 +1,6 @@
 import { Venues } from './SasViews';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { EventoCard } from './EventoCard';
 import { AgendaEditor, CLUBE_API } from './AgendaEditor';
 import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
@@ -57,15 +58,23 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
     const chave = (x: AgendaShow) => `${x.date}|${x.title.toLowerCase()}`;
     const vistos = new Set(apiShows.map(chave));
     const todos = [...apiShows, ...AGENDA_SHOWS.filter((x) => !vistos.has(chave(x)))];
-    const proximos = todos.filter((x) => x.date >= todayIso).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
-    const passados = todos.filter((x) => x.date < todayIso).sort((a, b) => b.date.localeCompare(a.date));
-    return { proximos, passados, todos: [...proximos, ...passados] };
+    // Uma sequência só, em ordem de data e horário. A lista rola sozinha até o próximo show.
+    const ordem = [...todos].sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+    return { todos: ordem };
   }, [apiShows, todayIso]);
 
   const eventsByDate = useMemo(() => {
-    const m = new Map<string, AgendaShow>();
-    for (const show of shows.todos) if (!m.has(show.date)) m.set(show.date, show);
+    const m = new Map<string, AgendaShow[]>();
+    for (const show of shows.todos) m.set(show.date, [...(m.get(show.date) || []), show]);
     return m;
+  }, [shows]);
+  const [aberto, setAberto] = useState<AgendaShow[] | null>(null);
+  const fecharCard = useCallback(() => setAberto(null), []);
+  const lista = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = lista.current;
+    const alvo = box?.querySelector<HTMLElement>('[data-proximo="1"]');
+    if (box && alvo) box.scrollTop = alvo.offsetTop - box.offsetTop - 6;
   }, [shows]);
 
   const calendarData = useMemo(() => {
@@ -85,7 +94,7 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
       return {
         dayNumber,
         iso,
-        event: eventsByDate.get(iso) ?? null,
+        event: eventsByDate.get(iso)?.[0] ?? null,
         isToday: iso === todayIso,
         isBookable: iso > todayIso && !eventsByDate.has(iso),
       };
@@ -115,14 +124,14 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
               </p>
             </div>
 
-            <div className="sas-agenda">
-              {shows.todos.map((show) => (
-                <a
+            <div className="sas-agenda" ref={lista}>
+              {shows.todos.map((show, idx) => (
+                <button
+                  type="button"
                   key={`${show.date}-${show.time || ''}-${show.title}`}
-                  href={show.link || ({ Aztral: 'https://www.instagram.com/aztraloficial/', 'Sátira': 'https://www.instagram.com/oficialsatira/', Sintonize: 'https://www.instagram.com/sintonize.musica/' } as Record<string, string>)[show.band] || '#agenda'}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="sas-event"
+                  data-proximo={show.date >= todayIso && (idx === 0 || shows.todos[idx - 1].date < todayIso) ? '1' : undefined}
+                  onClick={() => setAberto([show])}
+                  className="sas-event w-full text-left cursor-pointer"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -130,7 +139,7 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
                         dateTime={show.date}
                         className={`font-mono-tabular text-xs font-semibold ${activeBand.accentText}`}
                       >
-                        {formatShortBrDate(show.date)}{show.time ? ` · ${show.time}` : ''}
+                        {formatShortBrDate(show.date)}{show.time ? ` · ${show.time.replace(':', 'h').replace(/h00$/, 'h')}` : ''}
                       </time>
                       {show.date >= todayIso && (
                         <span className="shrink-0 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold uppercase text-black">Próximo</span>
@@ -139,7 +148,7 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
                     <p className="mt-0.5 truncate font-semibold text-[#f7efe5] group-hover:text-white">{show.title}</p>
                     <p className="mt-0.5 truncate text-xs text-[#b7aaa2]">{show.band} · {show.place}</p>
                   </div>
-                </a>
+                </button>
               ))}
             </div>
           </div>
@@ -192,22 +201,22 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
 
                 {calendarData.days.map((day) => {
                   if (day.event) {
+                    const evs = eventsByDate.get(day.iso) || [day.event];
                     return (
-                      <a
+                      <button
+                        type="button"
                         key={day.iso}
-                        href={day.event.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${formatShortBrDate(day.iso)} — ${day.event.title}, ${day.event.place}`}
-                        className={`flex h-11 sm:h-12 flex-col items-center justify-center rounded-xl border ${activeBand.accentBorder} ${activeBand.accentSubtleBg} text-[#f7efe5] hover:brightness-110 transition-all`}
+                        onClick={() => setAberto(evs)}
+                        aria-label={`${formatShortBrDate(day.iso)}: ${evs.map((e) => `${e.title}, ${e.place}`).join('; ')}. Ver detalhes`}
+                        className={`flex h-11 sm:h-12 flex-col items-center justify-center rounded-xl border ${activeBand.accentBorder} ${activeBand.accentSubtleBg} text-[#f7efe5] hover:brightness-110 transition-all cursor-pointer`}
                       >
                         <span className="font-mono-tabular text-xs font-bold leading-none">
                           {day.dayNumber}
                         </span>
                         <span className={`mt-1 text-[10px] font-semibold leading-none ${activeBand.accentText}`}>
-                          Show
+                          {evs.length > 1 ? `${evs.length} shows` : 'Show'}
                         </span>
-                      </a>
+                      </button>
                     );
                   }
 
@@ -255,6 +264,8 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
             </div>
           </div>
         </div>
+
+        {aberto && <EventoCard shows={aberto} hojeIso={todayIso} onClose={fecharCard} />}
 
         {admin && <AgendaEditor shows={apiShows} onChange={carregar} />}
 

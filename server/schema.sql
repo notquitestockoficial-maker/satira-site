@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS agenda (
   band TEXT NOT NULL,
   title TEXT NOT NULL,
   place TEXT NOT NULL,
+  address TEXT NOT NULL DEFAULT '',
   link TEXT NOT NULL DEFAULT '',
   updated_by TEXT NOT NULL,
   updated_at INTEGER NOT NULL

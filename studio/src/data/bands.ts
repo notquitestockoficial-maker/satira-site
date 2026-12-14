@@ -61,6 +61,7 @@ export interface AgendaShow {
   time?: string;
   title: string;
   place: string;
+  address?: string;
   band: string;
   link: string;
 }
@@ -72,16 +73,18 @@ export const AGENDA_SHOWS: AgendaShow[] = [
     time: '20:00',
     title: 'Caraguá em Movimento',
     place: 'Mirante do Camaroeiro · Caraguatatuba',
+    address: 'Rua Prainha · Caraguatatuba (SP)',
     band: 'Aztral',
-    link: 'https://www.instagram.com/aztraloficial/',
+    link: '',
   },
   {
     date: '2026-12-19',
     time: '14:00',
     title: 'Aztral no Quiosque da Joana',
-    place: 'Quiosque da Joana',
+    place: 'Quiosque da Joana · Caraguatatuba',
+    address: 'Av. Dr. Arthur da Costa Filho, 2280 · Sumaré · Caraguatatuba (SP)',
     band: 'Aztral',
-    link: 'https://www.instagram.com/aztraloficial/',
+    link: '',
   },
   {
     date: '2026-12-15',
@@ -89,7 +92,7 @@ export const AGENDA_SHOWS: AgendaShow[] = [
     title: 'Aztral na Resenha Conveniência',
     place: 'Resenha Conveniência · Caraguatatuba',
     band: 'Aztral',
-    link: 'https://www.instagram.com/aztraloficial/',
+    link: '',
   },
   {
     date: '2026-11-20',

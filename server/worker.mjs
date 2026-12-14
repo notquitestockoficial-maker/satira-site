@@ -153,6 +153,7 @@ function agendaShow(data) {
   const band = AGENDA_BANDS.find(b => b === data.band);
   const title = agendaText(data.title, 80);
   const place = agendaText(data.place, 100);
+  const address = agendaText(data.address, 160);
   let link = agendaText(data.link, 300);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date + 'T12:00:00Z'))) return 'Informe uma data válida.';
   if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return 'Informe o horário como 19:30.';
@@ -163,7 +164,7 @@ function agendaShow(data) {
     try { const u = new URL(link); if (u.protocol !== 'https:') return 'O link precisa começar com https://'; link = u.href; }
     catch { return 'Link inválido.'; }
   }
-  return { date, time, band, title, place, link };
+  return { date, time, band, title, place, address, link };
 }
 
 export { documentNumber, pushEndpoint, agendaShow };
@@ -234,7 +235,7 @@ export default {
         return response({ url: live });
       }
       if (route === 'GET /agenda') {
-        const { results } = await db.prepare('SELECT id, date, time, band, title, place, link FROM agenda ORDER BY date DESC, time DESC LIMIT 300').all();
+        const { results } = await db.prepare('SELECT id, date, time, band, title, place, address, link FROM agenda ORDER BY date DESC, time DESC LIMIT 300').all();
         return response({ shows: results });
       }
       if (route === 'GET /session') {
@@ -329,10 +330,10 @@ export default {
         const show = agendaShow(data);
         if (typeof show === 'string') return response({ error: show }, 400);
         const id = typeof data.id === 'string' && /^[\w-]{8,40}$/.test(data.id) ? data.id : crypto.randomUUID();
-        await db.prepare(`INSERT INTO agenda (id, date, time, band, title, place, link, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        await db.prepare(`INSERT INTO agenda (id, date, time, band, title, place, address, link, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
           ON CONFLICT(id) DO UPDATE SET date = excluded.date, time = excluded.time, band = excluded.band, title = excluded.title,
-          place = excluded.place, link = excluded.link, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
-          .bind(id, show.date, show.time, show.band, show.title, show.place, show.link, member.id, Date.now()).run();
+          place = excluded.place, address = excluded.address, link = excluded.link, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
+          .bind(id, show.date, show.time, show.band, show.title, show.place, show.address, show.link, member.id, Date.now()).run();
         return response({ show: { id, ...show } });
       }
       if (route === 'POST /subscription' || route === 'DELETE /subscription') {
