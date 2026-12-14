@@ -30,7 +30,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     if (this.state.hasError) {
       return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#09090b] px-6 py-16 text-center text-[#f7efe5]">
-          <div className="max-w-md space-y-5 rounded-[22px] border border-[#3a2e36] bg-[#151318] p-8">
+          <div className="max-w-md space-y-5 rounded-[22px] glass-panel p-8">
             <h1 className="text-2xl font-bold tracking-tight">Algo saiu do esperado</h1>
             <p className="text-sm leading-relaxed text-[#b7aaa2]">
               Não foi possível concluir a operação agora. Tente recarregar a página para continuar navegando.

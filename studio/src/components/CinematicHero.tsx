@@ -391,8 +391,8 @@ export function CinematicHero({ activeBand, onSelectAndGo, onBookClick }: Cinema
       {/* Pinned Glass Nav */}
       <header
         ref={navRef}
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolledPastHero ? 'bg-[#09090b]/85 backdrop-blur-md border-b border-[#3a2e36]' : ''
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolledPastHero ? 'glass-nav' : 'bg-gradient-to-b from-black/35 to-transparent'
         }`}
       >
         <div

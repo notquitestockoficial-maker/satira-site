@@ -115,7 +115,7 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
           </div>
 
           <div id="calendario" className="lg:col-span-7">
-            <div className="rounded-[22px] border border-[#3a2e36] bg-[#151318] p-5 sm:p-6 space-y-5">
+            <div className="rounded-[22px] glass-panel p-5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3a2e36] pb-4">
                 <div className="flex items-center gap-2.5">
                   <Calendar className={`h-4 w-4 ${activeBand.accentText}`} aria-hidden="true" />
@@ -132,7 +132,7 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
                     type="button"
                     onClick={() => shiftMonth(-1)}
                     aria-label="Mês anterior"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#3a2e36] bg-[#1d1820] text-[#f7efe5] hover:border-[#f2a24c]/50 transition-colors cursor-pointer"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full glass-panel-strong text-[#f7efe5] hover:border-[#f2a24c]/50 transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -140,7 +140,7 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
                     type="button"
                     onClick={() => shiftMonth(1)}
                     aria-label="Próximo mês"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#3a2e36] bg-[#1d1820] text-[#f7efe5] hover:border-[#f2a24c]/50 transition-colors cursor-pointer"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full glass-panel-strong text-[#f7efe5] hover:border-[#f2a24c]/50 transition-colors cursor-pointer"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -188,7 +188,7 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
                         type="button"
                         onClick={() => onSelectDateForBooking(day.iso)}
                         aria-label={`Solicitar ${activeBand.name} em ${formatShortBrDate(day.iso)}`}
-                        className="flex h-11 sm:h-12 items-center justify-center rounded-xl border border-[#3a2e36] bg-[#1d1820] font-mono-tabular text-xs font-medium text-[#f7efe5] hover:border-[#f2a24c]/60 hover:bg-[#221a20] transition-colors cursor-pointer"
+                        className="flex h-11 sm:h-12 items-center justify-center rounded-xl glass-panel-strong font-mono-tabular text-xs font-medium text-[#f7efe5] hover:border-[#f2a24c]/60 hover:bg-[#221a20] transition-colors cursor-pointer"
                       >
                         {day.dayNumber}
                       </button>

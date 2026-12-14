@@ -11,6 +11,7 @@ import { ClubeSection } from './components/ClubeSection';
 import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
 import { WhatsAppFlutuante } from './components/WhatsAppFlutuante';
+import { Reveal } from './components/Reveal';
 
 export default function App() {
   const [selectedBandId, setSelectedBandId] = useState<BandId>('aztral');
@@ -48,30 +49,44 @@ export default function App() {
             onBookClick={() => scrollToSection('contratar')}
           />
 
-          <AztralDestaque onBook={() => scrollToSection('contratar', 'aztral')} />
+          <Reveal>
+            <AztralDestaque onBook={() => scrollToSection('contratar', 'aztral')} />
+          </Reveal>
 
-          <VertentesSection
-            activeBand={activeBand}
-            onSelectBand={setSelectedBandId}
-            onBookBand={(id) => scrollToSection('contratar', id)}
-          />
+          <Reveal>
+            <VertentesSection
+              activeBand={activeBand}
+              onSelectBand={setSelectedBandId}
+              onBookBand={(id) => scrollToSection('contratar', id)}
+            />
+          </Reveal>
 
-          <AoVivoSection />
+          <Reveal>
+            <AoVivoSection />
+          </Reveal>
 
-          <IntegrantesSection
-            activeBand={activeBand}
-            onSelectDateForBooking={handleSelectDateFromAgenda}
-          />
+          <Reveal>
+            <IntegrantesSection
+              activeBand={activeBand}
+              onSelectDateForBooking={handleSelectDateFromAgenda}
+            />
+          </Reveal>
 
-          <VestuarioSection />
+          <Reveal>
+            <VestuarioSection />
+          </Reveal>
 
-          <ClubeSection />
+          <Reveal>
+            <ClubeSection />
+          </Reveal>
 
-          <BookingSection
-            activeBand={activeBand}
-            onSelectBand={setSelectedBandId}
-            selectedDate={bookingDate}
-          />
+          <Reveal>
+            <BookingSection
+              activeBand={activeBand}
+              onSelectBand={setSelectedBandId}
+              selectedDate={bookingDate}
+            />
+          </Reveal>
         </main>
 
         <Footer />
