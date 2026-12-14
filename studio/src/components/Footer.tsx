@@ -9,7 +9,7 @@ export function Footer() {
           <p>Caraguatatuba &amp; Litoral Norte SP · Três bandas, três propostas de show.</p>
         </div>
 
-        <nav aria-label="Links do rodapé" className="flex flex-wrap items-center gap-5">
+        <nav aria-label="Links do rodapé" className="flex flex-wrap items-center gap-x-5 gap-y-0">
           <a href="#vertentes" className="hover:text-[#ffcd83] transition-colors">
             Vertentes
           </a>
@@ -31,7 +31,7 @@ export function Footer() {
           </a>
         </nav>
 
-        <div className="flex flex-wrap items-center gap-5">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-0">
           <a
             href="https://www.instagram.com/aztraloficial/"
             target="_blank"
@@ -51,13 +51,13 @@ export function Footer() {
             @oficialsatira
           </a>
           <a
-            href="https://www.instagram.com/p/DdzFhzcRgKz/"
+            href="https://www.instagram.com/sintonize.musica/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 hover:text-[#ffcd83] transition-colors"
           >
             <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
-            Sintonize
+            @sintonize.musica
           </a>
         </div>
       </div>

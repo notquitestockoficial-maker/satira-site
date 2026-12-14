@@ -66,3 +66,12 @@
 }
 @media (prefers-reduced-motion:reduce) { .sas-venue-face[data-turned=true] { animation:none; } }
 @media (max-width:560px) { .sas-nav .sas-pill { font-size:.76rem; padding-inline:.55rem; } .sas-venue-row { grid-auto-columns:minmax(215px,80%); } }
+
+/* Celular: alvos de toque com pelo menos 44px nos links pequenos (rodapé, agenda e cards do topo) */
+@media (pointer: coarse) {
+  footer a,
+  #integrantes a.whitespace-nowrap { min-height: 44px; display: inline-flex; align-items: center; }
+  #topo a[aria-label],
+  #topo a[href*="instagram"],
+  #vertentes a, #vertentes button { min-height: 44px; min-width: 44px; }
+}

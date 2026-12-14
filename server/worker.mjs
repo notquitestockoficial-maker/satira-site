@@ -142,7 +142,31 @@ async function sendAlerts(env) {
   }
 }
 
-export { documentNumber, pushEndpoint };
+const AGENDA_BANDS = ['Aztral', 'Sátira', 'Sintonize'];
+const isAdmin = (env, member) => !!member && String(env.AGENDA_ADMINS || '').split(',').map(v => v.trim()).filter(Boolean).includes(member.id);
+const agendaText = (value, max) => typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, max) : '';
+
+/** Confere um show da agenda vindo do editor do site. Devolve o show limpo ou uma mensagem de erro. */
+function agendaShow(data) {
+  const date = agendaText(data.date, 10);
+  const time = agendaText(data.time, 5);
+  const band = AGENDA_BANDS.find(b => b === data.band);
+  const title = agendaText(data.title, 80);
+  const place = agendaText(data.place, 100);
+  let link = agendaText(data.link, 300);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date + 'T12:00:00Z'))) return 'Informe uma data válida.';
+  if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return 'Informe o horário como 19:30.';
+  if (!band) return 'Escolha a banda.';
+  if (title.length < 2) return 'Informe o nome do show.';
+  if (place.length < 2) return 'Informe o local.';
+  if (link) {
+    try { const u = new URL(link); if (u.protocol !== 'https:') return 'O link precisa começar com https://'; link = u.href; }
+    catch { return 'Link inválido.'; }
+  }
+  return { date, time, band, title, place, link };
+}
+
+export { documentNumber, pushEndpoint, agendaShow };
 
 export default {
   async fetch(request, env) {
@@ -209,9 +233,13 @@ export default {
         } catch { /* Sem transmissão configurada. */ }
         return response({ url: live });
       }
+      if (route === 'GET /agenda') {
+        const { results } = await db.prepare('SELECT id, date, time, band, title, place, link FROM agenda ORDER BY date DESC, time DESC LIMIT 300').all();
+        return response({ shows: results });
+      }
       if (route === 'GET /session') {
         const member = await getMember();
-        return response({ member, discount: member ? env.DESCONTO || null : null, pushKey: env.VAPID_PRIVATE ? env.VAPID_PUBLIC || null : null });
+        return response({ member, admin: isAdmin(env, member), discount: member ? env.DESCONTO || null : null, pushKey: env.VAPID_PRIVATE ? env.VAPID_PUBLIC || null : null });
       }
 
       if (request.method !== 'POST' && request.method !== 'DELETE') return response({ error: 'Ação não encontrada.' }, 404);
@@ -289,6 +317,24 @@ export default {
         return response({ member: { id: member.id, name: member.name } }, 200, await startSession(db, member.id, sessionHash));
       }
 
+      if (route === 'POST /agenda' || route === 'DELETE /agenda') {
+        const member = await getMember();
+        if (!member) return response({ error: 'Entre na sua conta do Clube.' }, 401);
+        if (!isAdmin(env, member)) return response({ error: 'Sua conta não tem permissão para editar a agenda.' }, 403);
+        if (request.method === 'DELETE') {
+          if (typeof data.id !== 'string' || !/^[\w-]{8,40}$/.test(data.id)) return response({ error: 'Show inválido.' }, 400);
+          await db.prepare('DELETE FROM agenda WHERE id = ?').bind(data.id).run();
+          return response({});
+        }
+        const show = agendaShow(data);
+        if (typeof show === 'string') return response({ error: show }, 400);
+        const id = typeof data.id === 'string' && /^[\w-]{8,40}$/.test(data.id) ? data.id : crypto.randomUUID();
+        await db.prepare(`INSERT INTO agenda (id, date, time, band, title, place, link, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+          ON CONFLICT(id) DO UPDATE SET date = excluded.date, time = excluded.time, band = excluded.band, title = excluded.title,
+          place = excluded.place, link = excluded.link, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
+          .bind(id, show.date, show.time, show.band, show.title, show.place, show.link, member.id, Date.now()).run();
+        return response({ show: { id, ...show } });
+      }
       if (route === 'POST /subscription' || route === 'DELETE /subscription') {
         const member = await getMember();
         if (!member) return response({ error: 'Entre na sua conta.' }, 401);

@@ -1,9 +1,11 @@
 import { Venues } from './SasViews';
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AgendaEditor, CLUBE_API } from './AgendaEditor';
 import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   AGENDA_SHOWS,
   CIRCUIT_VENUES,
+  type AgendaShow,
   type BandProfile,
 } from '../data/bands';
 
@@ -34,10 +36,37 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
     return new Date(year, (month || 1) - 1, 1);
   });
 
-  const eventsByDate = useMemo(
-    () => new Map(AGENDA_SHOWS.map((show) => [show.date, show])),
-    [],
-  );
+  // Agenda: a lista fixa do site mais o que a banda publica pelo editor (API do Clube).
+  const [apiShows, setApiShows] = useState<AgendaShow[]>([]);
+  const [admin, setAdmin] = useState(false);
+  const carregar = useCallback(() => {
+    fetch(CLUBE_API + '/agenda', { credentials: 'include', cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (j && Array.isArray(j.shows)) setApiShows(j.shows); })
+      .catch(() => { /* sem API: fica a agenda fixa */ });
+  }, []);
+  useEffect(() => {
+    carregar();
+    fetch(CLUBE_API + '/session', { credentials: 'include', cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setAdmin(!!j?.admin))
+      .catch(() => {});
+  }, [carregar]);
+
+  const shows = useMemo(() => {
+    const chave = (x: AgendaShow) => `${x.date}|${x.title.toLowerCase()}`;
+    const vistos = new Set(apiShows.map(chave));
+    const todos = [...apiShows, ...AGENDA_SHOWS.filter((x) => !vistos.has(chave(x)))];
+    const proximos = todos.filter((x) => x.date >= todayIso).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+    const passados = todos.filter((x) => x.date < todayIso).sort((a, b) => b.date.localeCompare(a.date));
+    return { proximos, passados, todos: [...proximos, ...passados] };
+  }, [apiShows, todayIso]);
+
+  const eventsByDate = useMemo(() => {
+    const m = new Map<string, AgendaShow>();
+    for (const show of shows.todos) if (!m.has(show.date)) m.set(show.date, show);
+    return m;
+  }, [shows]);
 
   const calendarData = useMemo(() => {
     const year = viewMonth.getFullYear();
@@ -79,35 +108,36 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
                 Agenda · Litoral Norte SP
               </p>
               <h2 className="text-balance text-3xl font-bold tracking-tight text-[#f7efe5] sm:text-4xl">
-                Histórico de 2026 e datas livres
+                Próximos shows e datas livres
               </h2>
               <p className="text-sm leading-relaxed text-[#b7aaa2]">
-                Confira os shows realizados na temporada 2026 e clique em uma data disponível no calendário para solicitar {activeBand.name}.
+                Veja onde as bandas tocam nos próximos dias, o histórico da temporada e clique em uma data livre no calendário para solicitar {activeBand.name}.
               </p>
             </div>
 
             <div className="sas-agenda">
-              {AGENDA_SHOWS.map((show) => (
+              {shows.todos.map((show) => (
                 <a
-                  key={`${show.date}-${show.title}`}
-                  href={show.link}
+                  key={`${show.date}-${show.time || ''}-${show.title}`}
+                  href={show.link || ({ Aztral: 'https://www.instagram.com/aztraloficial/', 'Sátira': 'https://www.instagram.com/oficialsatira/', Sintonize: 'https://www.instagram.com/sintonize.musica/' } as Record<string, string>)[show.band] || '#agenda'}
                   target="_blank"
                   rel="noreferrer"
                   className="sas-event"
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       <time
                         dateTime={show.date}
                         className={`font-mono-tabular text-xs font-semibold ${activeBand.accentText}`}
                       >
-                        {formatShortBrDate(show.date)}
+                        {formatShortBrDate(show.date)}{show.time ? ` · ${show.time}` : ''}
                       </time>
-                      <span className="truncate font-semibold text-[#f7efe5] group-hover:text-white">
-                        {show.title}
-                      </span>
+                      {show.date >= todayIso && (
+                        <span className="shrink-0 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold uppercase text-black">Próximo</span>
+                      )}
                     </div>
-                    <p className="mt-0.5 truncate text-xs text-[#b7aaa2]">{show.place}</p>
+                    <p className="mt-0.5 truncate font-semibold text-[#f7efe5] group-hover:text-white">{show.title}</p>
+                    <p className="mt-0.5 truncate text-xs text-[#b7aaa2]">{show.band} · {show.place}</p>
                   </div>
                 </a>
               ))}
@@ -225,6 +255,8 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
             </div>
           </div>
         </div>
+
+        {admin && <AgendaEditor shows={apiShows} onChange={carregar} />}
 
         <div id="palcos" className="border-t border-[#3a2e36] pt-12">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">

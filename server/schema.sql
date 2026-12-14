@@ -41,3 +41,17 @@ CREATE INDEX IF NOT EXISTS sessions_member ON sessions(member_id);
 CREATE INDEX IF NOT EXISTS subscriptions_member ON subscriptions(member_id);
 CREATE INDEX IF NOT EXISTS challenges_expiry ON challenges(expires);
 CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires);
+
+-- Agenda editável pelo site (só membros administradores, listados em AGENDA_ADMINS)
+CREATE TABLE IF NOT EXISTS agenda (
+  id TEXT PRIMARY KEY,
+  date TEXT NOT NULL,
+  time TEXT NOT NULL DEFAULT '',
+  band TEXT NOT NULL,
+  title TEXT NOT NULL,
+  place TEXT NOT NULL,
+  link TEXT NOT NULL DEFAULT '',
+  updated_by TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS agenda_date ON agenda(date);

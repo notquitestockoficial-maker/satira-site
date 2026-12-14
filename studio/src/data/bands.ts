@@ -56,14 +56,41 @@ export interface CircuitVenue {
 }
 
 export interface AgendaShow {
+  id?: string;
   date: string;
+  time?: string;
   title: string;
   place: string;
   band: string;
   link: string;
 }
 
+/** Agenda fixa de reserva. A agenda editável vem da API do Clube (/agenda) e é somada a esta. */
 export const AGENDA_SHOWS: AgendaShow[] = [
+  {
+    date: '2026-12-19',
+    time: '20:00',
+    title: 'Caraguá em Movimento',
+    place: 'Mirante do Camaroeiro · Caraguatatuba',
+    band: 'Aztral',
+    link: 'https://www.instagram.com/aztraloficial/',
+  },
+  {
+    date: '2026-12-19',
+    time: '14:00',
+    title: 'Aztral no Quiosque da Joana',
+    place: 'Quiosque da Joana',
+    band: 'Aztral',
+    link: 'https://www.instagram.com/aztraloficial/',
+  },
+  {
+    date: '2026-12-15',
+    time: '19:30',
+    title: 'Aztral na Resenha Conveniência',
+    place: 'Resenha Conveniência · Caraguatatuba',
+    band: 'Aztral',
+    link: 'https://www.instagram.com/aztraloficial/',
+  },
   {
     date: '2026-11-20',
     title: 'Rock Jam Session',
@@ -196,7 +223,7 @@ export const BANDS: BandProfile[] = [
     summary:
       'Formação elétrica completa focada no reggae nacional e internacional somado a clássicos da música brasileira. Ideal para casas à beira-mar, festivais, pôr do sol e eventos abertos.',
     bestFor: 'Bares da praia, quiosques, pôr do sol e eventos de médio porte',
-    durationRange: '2h30 a 3h30',
+    durationRange: '2h30 a 3h00',
     soundSetup: '4 músicos · Guitarras limpas e skank reggae, subgrave firme, bateria one-drop e brasilidades',
     energyLevel: 'Solar e envolvente',
     stageImage: '/src/assets/images/satira_card_trio_2026.jpg',
