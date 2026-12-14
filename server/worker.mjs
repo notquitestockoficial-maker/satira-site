@@ -145,7 +145,10 @@ async function sendAlerts(env) {
 }
 
 const AGENDA_BANDS = ['Aztral', 'Sátira', 'Sintonize'];
-const isAdmin = (env, member) => !!member && String(env.AGENDA_ADMINS || '').split(',').map(v => v.trim()).filter(Boolean).includes(member.id);
+const lista = valor => String(valor || '').split(',').map(v => v.trim().toLowerCase()).filter(Boolean);
+// Quem edita a agenda: ids em AGENDA_ADMINS ou e-mails de conta do site em AGENDA_ADMIN_EMAILS (segredo, fora do repositório).
+const isAdmin = (env, member) => !!member && (lista(env.AGENDA_ADMINS).includes(String(member.id).toLowerCase())
+  || (typeof member.email === 'string' && lista(env.AGENDA_ADMIN_EMAILS).includes(member.email.toLowerCase())));
 const agendaText = (value, max) => typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, max) : '';
 
 /** Confere um show da agenda vindo do editor do site. Devolve o show limpo ou uma mensagem de erro. */
