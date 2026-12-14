@@ -7,7 +7,7 @@ const archive = '/src/assets/images/show-'
 const sponsorship = 'https://wa.me/5512991094862?text='
 
 const bands = [
-  { shirt: 'nqs_x_aztral_camiseta_preta.webp', name: 'Aztral', logo: 'aztral_logo_clean.png', accent: '#ffd153', theme: 'Rock nacional', handle: 'aztraloficial' },
+  { shirt: 'nqs_x_aztral_camiseta_preta.webp', name: 'Aztral', logo: 'aztral_logo_clean.png', photos: { 'band-shirt': 'aztral_camiseta_preta.webp', cup: 'aztral_copo_preto.webp', hoodie: 'aztral_canguru_preto.webp' }, accent: '#ffd153', theme: 'Rock nacional', handle: 'aztraloficial' },
   { shirt: 'satira_camiseta_preta.webp', name: 'Sátira', logo: 'satira_logo_clean.png', accent: '#00e6ad', theme: 'Reggae e brasilidades', handle: 'oficialsatira' },
   { shirt: 'nqs_x_sintonize_camiseta_preta.webp', name: 'Sintonize', mark: 'SINTON!ZE', accent: '#ffa43e', theme: 'Duo acústico', handle: 'sintonize.musica' }
 ]
@@ -92,9 +92,9 @@ function createSasViews(runtime, react) {
     const band = bands[active]
     const products = [
       ['shirt', 'Camiseta NQS × ' + band.name, 'Edição de colaboração'],
-      ['band-shirt', 'Camiseta ' + band.name, 'Arte exclusiva da banda'],
-      ['cup', 'Copo ' + band.name, 'Arte da banda'],
-      ['hoodie', 'Jaqueta canguru ' + band.name, 'Costas com a assinatura da banda']
+      ['band-shirt', 'Camiseta ' + band.name, band.photos ? 'Logo no peito e grande nas costas' : 'Arte exclusiva da banda'],
+      ['cup', 'Copo ' + band.name, band.photos ? 'Copo preto com o logo' : 'Arte da banda'],
+      ['hoodie', 'Jaqueta canguru ' + band.name, band.photos ? 'Logo no peito e grande nas costas' : 'Costas com a assinatura da banda']
     ]
     return section('vestuario', 'Vestuário das bandas', 'Escolha uma banda para ver as peças. As artes novas são prévias da coleção.',
       node('div', { className: 'sas-segment', role: 'group', 'aria-label': 'Selecionar kit de vestuário' },
@@ -106,6 +106,10 @@ function createSasViews(runtime, react) {
         products.map(([type, name, description]) => runtime.jsxs('article', { className: 'sas-product', children: [
           type === 'shirt' && band.shirt
             ? node('img', { className: 'sas-product-photo', src: images + band.shirt, alt: 'Frente e costas da camiseta NQS × ' + band.name, loading: 'lazy' })
+            : band.photos && band.photos[type]
+            ? node('img', { className: 'sas-product-photo', src: images + band.photos[type], loading: 'lazy',
+                alt: type === 'cup' ? 'Copo preto com o logo da ' + band.name
+                  : (type === 'hoodie' ? 'Jaqueta canguru preta' : 'Camiseta preta') + ' da ' + band.name + ': frente com logo pequeno no peito e costas com logo grande' })
             : node('div', { className: 'sas-mockup', role: 'img', 'aria-label': 'Prévia de ' + name },
               node('div', { className: 'sas-garment sas-' + (type === 'band-shirt' ? 'shirt' : type) },
                 node('div', { className: 'sas-garment-print', 'aria-hidden': true },
