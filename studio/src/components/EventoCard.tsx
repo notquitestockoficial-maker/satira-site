@@ -1,6 +1,7 @@
+import { AnimatedIcon } from './AnimatedIcon';
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { CalendarDays, Clock, MapPin, Instagram, Navigation, X } from 'lucide-react';
+import { CalendarDays, Clock, MapPin, Instagram, X } from 'lucide-react';
 import type { AgendaShow } from '../data/bands';
 
 const INSTAGRAM: Record<string, string> = {
@@ -82,8 +83,8 @@ export function EventoCard({ shows, hojeIso, onClose }: EventoCardProps) {
               </ul>
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <a href={rota(show)} target="_blank" rel="noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-amber-400 px-4 text-sm font-bold text-black">
-                  <Navigation className="h-4 w-4" aria-hidden="true" />Como chegar
+                  className="sas-anim-btn inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full bg-amber-400 px-4 text-sm font-bold text-black">
+                  <AnimatedIcon name="mapa" className="h-7 w-7 -ml-1" />Como chegar
                 </a>
                 <a href={show.link || INSTAGRAM[show.band] || 'https://www.instagram.com/'} target="_blank" rel="noreferrer"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#3a2e36] px-4 text-sm font-semibold text-[#f7efe5]">

@@ -3,6 +3,7 @@ import {
   verifyAuthenticationResponse, verifyRegistrationResponse
 } from '@simplewebauthn/server';
 import { buildPushPayload } from '@block65/webcrypto-web-push';
+import { contaAtual, rotaConta } from './contas.mjs';
 
 const encoder = new TextEncoder();
 const sessionCookie = '__Host-satira';
@@ -90,7 +91,8 @@ async function sendAlerts(env) {
   const now = Date.now();
   await db.batch([
     db.prepare('DELETE FROM challenges WHERE expires <= ?').bind(now),
-    db.prepare('DELETE FROM sessions WHERE expires <= ?').bind(now)
+    db.prepare('DELETE FROM sessions WHERE expires <= ?').bind(now),
+    db.prepare('DELETE FROM conta_sessoes WHERE expires_at <= ?').bind(Date.now())
   ]);
   if (!env.VAPID_PUBLIC || !env.VAPID_PRIVATE) return;
   const config = await fetch(env.CONFIG_URL || new URL('/clube-config.json', env.SITE_ORIGIN), { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
@@ -180,6 +182,11 @@ export default {
       'Cache-Control': 'no-store',
       'Content-Type': 'application/json; charset=utf-8',
       'X-Content-Type-Options': 'nosniff',
+      'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+      'Cross-Origin-Resource-Policy': 'same-site',
       Vary: 'Origin'
     };
     if (origin === allowedOrigin || sasLive) {
@@ -238,9 +245,10 @@ export default {
         const { results } = await db.prepare('SELECT id, date, time, band, title, place, address, link FROM agenda ORDER BY date DESC, time DESC LIMIT 300').all();
         return response({ shows: results });
       }
+      if (route === 'GET /conta') return rotaConta(request, env, response);
       if (route === 'GET /session') {
         const member = await getMember();
-        return response({ member, admin: isAdmin(env, member), discount: member ? env.DESCONTO || null : null, pushKey: env.VAPID_PRIVATE ? env.VAPID_PUBLIC || null : null });
+        return response({ member, admin: isAdmin(env, member) || isAdmin(env, await contaAtual(request, env)), discount: member ? env.DESCONTO || null : null, pushKey: env.VAPID_PRIVATE ? env.VAPID_PUBLIC || null : null });
       }
 
       if (request.method !== 'POST' && request.method !== 'DELETE') return response({ error: 'Ação não encontrada.' }, 404);
@@ -258,6 +266,7 @@ export default {
       let data;
       try { data = JSON.parse(raw); } catch { return response({ error: 'Pedido inválido.' }, 400); }
       if (!data || typeof data !== 'object') return response({ error: 'Pedido inválido.' }, 400);
+      if (route === 'POST /conta') return rotaConta(request, env, response, data);
 
       if (route === 'POST /join/options') {
         const name = typeof data.name === 'string' ? data.name.trim().replace(/\s+/g, ' ') : '';
@@ -319,8 +328,8 @@ export default {
       }
 
       if (route === 'POST /agenda' || route === 'DELETE /agenda') {
-        const member = await getMember();
-        if (!member) return response({ error: 'Entre na sua conta do Clube.' }, 401);
+        const member = await getMember() ?? await contaAtual(request, env);
+        if (!member) return response({ error: 'Entre na sua conta.' }, 401);
         if (!isAdmin(env, member)) return response({ error: 'Sua conta não tem permissão para editar a agenda.' }, 403);
         if (request.method === 'DELETE') {
           if (typeof data.id !== 'string' || !/^[\w-]{8,40}$/.test(data.id)) return response({ error: 'Show inválido.' }, 400);

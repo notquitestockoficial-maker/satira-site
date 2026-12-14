@@ -1,4 +1,6 @@
-import { Guitar, Instagram, Play } from 'lucide-react';
+import { AnimatedIcon } from './AnimatedIcon';
+import { VideoYoutube } from './Legal';
+import { Instagram, Play } from 'lucide-react';
 import { AZTRAL_SHOW_FORMATS } from '../data/bands';
 import { BandWordmark } from './BandWordmark';
 import { SoundwaveLottie } from './SoundwaveLottie';
@@ -61,9 +63,9 @@ export function AztralDestaque({ onBook }: AztralDestaqueProps) {
             <button
               type="button"
               onClick={onBook}
-              className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-300 cursor-pointer"
+              className="sas-anim-btn inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-300 cursor-pointer"
             >
-              <Guitar className="h-4 w-4" aria-hidden="true" />
+              <AnimatedIcon name="estrela" className="h-5 w-5 -ml-1" />
               Contratar a Aztral
             </button>
           </div>
@@ -137,14 +139,7 @@ export function AztralDestaque({ onBook }: AztralDestaqueProps) {
           </h3>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="overflow-hidden rounded-[18px] border border-[#3a2e36] bg-black lg:col-span-7 aspect-video">
-              <iframe
-                className="h-full w-full"
-                src="https://www.youtube.com/embed/igJc9N5oOaw"
-                title="Sons da Praia com Miguel Tavares - Entrevista Aztral"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+              <VideoYoutube id="igJc9N5oOaw" title="Sons da Praia com Miguel Tavares - Entrevista Aztral" />
             </div>
             <div className="space-y-3 lg:col-span-5">
               <div className="rounded-[18px] glass-panel p-5 space-y-2">

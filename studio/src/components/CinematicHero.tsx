@@ -1,4 +1,5 @@
 import { Navigation } from './SasViews';
+import { ContaMenu } from './ContaSas';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Disc3, Instagram } from 'lucide-react';
 import { BANDS, type BandId, type BandProfile } from '../data/bands';
@@ -425,27 +426,14 @@ export function CinematicHero({ activeBand, onSelectAndGo, onBookClick }: Cinema
             >
               <BandWordmark bandId="aztral" size="nav" />
             </a>
-
-            <button
-              type="button"
-              onClick={onBookClick}
-              className="md:hidden h-9 px-4 rounded-full bg-[#f2a24c] text-[#17100a] text-xs font-semibold hover:bg-[#ffcd83] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Contratar
-            </button>
+            <div className="md:hidden"><ContaMenu onBook={onBookClick} compacto /></div>
           </div>
 
           <Navigation />
 
           <div className="hidden md:flex items-center gap-5 shrink-0">
             <span className="text-xs font-medium text-[#f7efe5]/85 whitespace-nowrap">Litoral Norte · SP</span>
-            <button
-              type="button"
-              onClick={onBookClick}
-              className="h-10 px-6 rounded-full bg-[#f2a24c] text-[#17100a] text-sm font-semibold hover:bg-[#ffcd83] hover:-translate-y-px transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Contratar
-            </button>
+            <ContaMenu onBook={onBookClick} />
           </div>
         </div>
       </header>

@@ -25,7 +25,9 @@ export function Footer() {
           <a href="#vestuario" className="hover:text-[#ffcd83] transition-colors">
             Vestuário
           </a>
-          <a href="#privacidade" className="hover:text-[#ffcd83] transition-colors">Privacidade</a>
+          <a href="#termos-de-uso" className="hover:text-[#ffcd83] transition-colors">Termos</a>
+          <a href="#politica-de-privacidade" className="hover:text-[#ffcd83] transition-colors">Privacidade</a>
+          <a href="#politica-de-cookies" className="hover:text-[#ffcd83] transition-colors">Cookies</a>
           <a href="#contratar" className="hover:text-[#ffcd83] transition-colors">
             Contratar
           </a>

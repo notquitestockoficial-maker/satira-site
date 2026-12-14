@@ -1,3 +1,4 @@
+import { AnimatedIcon } from './AnimatedIcon';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { AZTRAL_SHOW_FORMATS, BANDS, WHATSAPP_NUMBER, type AztralShowFormatId, type BandId, type BandProfile } from '../data/bands';
@@ -305,8 +306,9 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
                     href={submittedUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-400 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0"
+                    className="sas-anim-btn inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-emerald-400 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0"
                   >
+                    <AnimatedIcon name="zap" className="h-6 w-6 -ml-1" autoplay />
                     Abrir WhatsApp
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
@@ -319,8 +321,9 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
                 </p>
                 <button
                   type="submit"
-                  className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${activeBand.accentBg} ${activeBand.accentBgHover}`}
+                  className={`sas-anim-btn inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${activeBand.accentBg} ${activeBand.accentBgHover}`}
                 >
+                  <AnimatedIcon name="estrela" className="h-5 w-5 -ml-1" />
                   Gerar pedido para {activeBand.name}
                 </button>
               </div>

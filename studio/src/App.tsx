@@ -1,3 +1,5 @@
+import { ContaDialog } from './components/ContaSas';
+import { AvisoCookies, PaginasLegais } from './components/Legal';
 import { useState } from 'react';
 import { BANDS, type BandId } from './data/bands';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -42,6 +44,9 @@ export default function App() {
           className="satira-grain pointer-events-none fixed inset-0 z-[42] opacity-40"
         />
 
+        <ContaDialog />
+        <PaginasLegais />
+        <AvisoCookies />
         <main>
           <CinematicHero
             activeBand={activeBand}
