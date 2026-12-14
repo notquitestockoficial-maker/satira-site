@@ -10,6 +10,7 @@ import { VestuarioSection } from './components/VestuarioSection';
 import { ClubeSection } from './components/ClubeSection';
 import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
+import { WhatsAppFlutuante } from './components/WhatsAppFlutuante';
 
 export default function App() {
   const [selectedBandId, setSelectedBandId] = useState<BandId>('aztral');
@@ -74,6 +75,7 @@ export default function App() {
         </main>
 
         <Footer />
+        <WhatsAppFlutuante />
       </div>
     </ErrorBoundary>
   );

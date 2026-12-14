@@ -10,7 +10,7 @@ interface VertentesSectionProps {
 }
 
 export function VertentesSection({ activeBand, onSelectBand, onBookBand }: VertentesSectionProps) {
-  const [viewMode, setViewMode] = useState<'focus' | 'compare'>('focus');
+  const [viewMode, setViewMode] = useState<'focus' | 'compare'>('compare');
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
 
   return (
@@ -33,6 +33,17 @@ export function VertentesSection({ activeBand, onSelectBand, onBookBand }: Verte
           >
             <button
               type="button"
+              onClick={() => setViewMode('compare')}
+              className={`px-4 py-2 text-xs font-semibold rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+                viewMode === 'compare'
+                  ? 'bg-[#f2a24c] text-[#17100a]'
+                  : 'text-[#b7aaa2] hover:text-[#f7efe5]'
+              }`}
+            >
+              Ver as 3 bandas
+            </button>
+            <button
+              type="button"
               onClick={() => setViewMode('focus')}
               className={`px-4 py-2 text-xs font-semibold rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
                 viewMode === 'focus'
@@ -41,17 +52,6 @@ export function VertentesSection({ activeBand, onSelectBand, onBookBand }: Verte
               }`}
             >
               Detalhar vertente
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('compare')}
-              className={`px-4 py-2 text-xs font-semibold rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
-                viewMode === 'compare'
-                  ? 'bg-[#f2a24c] text-[#17100a]'
-                  : 'text-[#b7aaa2] hover:text-[#f7efe5]'
-              }`}
-            >
-              Comparar as 3 juntas
             </button>
           </div>
         </div>
@@ -159,12 +159,28 @@ export function VertentesSection({ activeBand, onSelectBand, onBookBand }: Verte
                         : 'border-[#3a2e36] bg-[#151318] hover:border-[#f2a24c]/40 hover:bg-[#1d1820]/70'
                     }`}
                   >
+                    <div className="mb-4 aspect-[16/9] overflow-hidden rounded-[12px] border border-[#3a2e36] bg-[#1d1820]">
+                      {!imageErrors[band.id] ? (
+                        <img
+                          src={band.stageImage}
+                          alt={band.imageAlt}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={() => setImageErrors((prev) => ({ ...prev, [band.id]: true }))}
+                          className={`h-full w-full object-cover ${band.imagePosition ?? 'object-center'}`}
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center">
+                          <Music2 className={`h-7 w-7 ${band.accentText}`} aria-hidden="true" />
+                        </div>
+                      )}
+                    </div>
                     <div className="flex items-center justify-between gap-4">
                       <h3 className="flex items-center gap-2.5">
                         <span className={`font-mono-tabular text-sm ${isSelected ? band.accentText : 'text-[#b7aaa2]'}`}>
                           {band.index}.
                         </span>
-                        <BandWordmark bandId={band.id} size="card" showSwoosh={false} />
+                        <BandWordmark bandId={band.id} size="card" />
                       </h3>
                       <span className="text-xs text-[#b7aaa2] whitespace-nowrap shrink-0">{band.handle}</span>
                     </div>

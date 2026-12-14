@@ -6,7 +6,7 @@ interface BandWordmarkProps {
   showSwoosh?: boolean;
 }
 
-export function BandWordmark({ bandId, size = 'card', showSwoosh = true }: BandWordmarkProps) {
+export function BandWordmark({ bandId, size = 'card' }: BandWordmarkProps) {
   if (bandId === 'satira') {
     const widthClass =
       size === 'nav'
@@ -47,49 +47,22 @@ export function BandWordmark({ bandId, size = 'card', showSwoosh = true }: BandW
     );
   }
 
-  // Sintonize: SINTON!ZE brush-script sticker style
-  const sizeClass =
+  // Sintonize: logo original (letras de estêncil com contorno branco), recortado da arte oficial do duo
+  const widthClass =
     size === 'nav'
-      ? 'text-base md:text-lg'
+      ? 'w-[96px] sm:w-[116px]'
       : size === 'section'
-      ? 'text-2xl sm:text-3xl'
-      : 'text-xl';
-
-  const strokeWidth = size === 'nav' ? '4px' : size === 'section' ? '6px' : '5px';
+      ? 'w-[190px] sm:w-[228px]'
+      : 'w-[128px]';
 
   return (
-    <span className="relative inline-flex flex-col items-start -rotate-[2.5deg] select-none">
-      <span className={`relative inline-block font-band-grafia leading-none ${sizeClass}`}>
-        <span
-          aria-hidden="true"
-          className="pointer-events-none select-none text-white"
-          style={{
-            WebkitTextStroke: `${strokeWidth} #ffffff`,
-            textShadow: '0 3px 10px rgba(0, 0, 0, 0.55)',
-          }}
-        >
-          SINTON!ZE
-        </span>
-        <span className="absolute inset-0 text-zinc-950">SINTON!ZE</span>
-      </span>
-
-      {showSwoosh && (
-        <svg
-          viewBox="0 0 180 14"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="mt-0.5 h-2 w-full overflow-visible"
-        >
-          <path
-            d="M4 9.5 C 58 4.2, 124 2.6, 176 4.2 L 166 9.2 C 118 8.2, 56 9.8, 10 12.6 Z"
-            fill="#09090b"
-            stroke="#ffffff"
-            strokeWidth="3.2"
-            strokeLinejoin="round"
-            style={{ paintOrder: 'stroke fill' }}
-          />
-        </svg>
-      )}
+    <span className="inline-flex items-center select-none">
+      <img
+        src="/src/assets/images/sintonize_logo_clean.png"
+        alt="Sintonize"
+        referrerPolicy="no-referrer"
+        className={`block h-auto aspect-[1324/302] object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.55)] ${widthClass}`}
+      />
     </span>
   );
 }
