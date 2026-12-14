@@ -94,7 +94,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
               Você pode alternar entre as três vertentes antes de enviar o pedido. O WhatsApp já recebe a configuração escolhida, o perfil de som necessário e o endereço informado.
             </p>
 
-            <div className="rounded-[22px] border border-[#3a2e36] bg-[#151318] p-5 space-y-4">
+            <div className="rounded-[22px] glass-panel p-5 space-y-4">
               <div className="space-y-1">
                 <p className="text-xs text-[#b7aaa2]">Vertente selecionada no pedido</p>
                 <p className={`text-lg font-bold ${activeBand.accentText}`}>{activeBand.name}</p>
@@ -258,7 +258,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
                 </div>
 
                 </div>
-              <details className="rounded-xl border border-[#3a2e36] bg-[#1d1820] p-4 text-xs text-[#b7aaa2]">
+              <details className="rounded-xl glass-panel-strong p-4 text-xs text-[#b7aaa2]">
                 <summary className="cursor-pointer font-medium text-[#f7efe5]">
                   Condições da solicitação e requisitos técnicos
                 </summary>
@@ -267,7 +267,7 @@ export function BookingSection({ activeBand, onSelectBand, selectedDate }: Booki
                 </p>
               </details>
 
-              <details id="privacidade" className="rounded-xl border border-[#3a2e36] bg-[#1d1820] text-xs text-[#e0d1c9]">
+              <details id="privacidade" className="rounded-xl glass-panel-strong text-xs text-[#e0d1c9]">
                 <summary className="cursor-pointer">Privacidade no orçamento</summary>
                 <p>Os dados preenchidos montam o pedido no seu navegador. Se você optar por enviar no WhatsApp, a equipe recebe a vertente, o formato do show (Aztral), nome e endereço do evento, data, horário e configuração de som para responder ao pedido. O WhatsApp tem política própria. Para consultar, corrigir ou pedir a exclusão dos dados enviados, fale com a equipe pelo mesmo canal.</p>
               </details>

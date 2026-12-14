@@ -29,7 +29,7 @@ export function VertentesSection({ activeBand, onSelectBand, onBookBand }: Verte
           <div
             role="group"
             aria-label="Modo de visualização das vertentes"
-            className="inline-flex items-center gap-1 self-start rounded-full border border-[#3a2e36] bg-[#151318] p-1"
+            className="inline-flex items-center gap-1 self-start rounded-full glass-panel p-1"
           >
             <button
               type="button"
@@ -63,7 +63,7 @@ export function VertentesSection({ activeBand, onSelectBand, onBookBand }: Verte
               return (
                 <article
                   key={band.id}
-                  className={`flex flex-col justify-between rounded-[22px] border bg-[#151318] transition-colors duration-150 ${
+                  className={`flex flex-col justify-between rounded-[22px] border backdrop-blur-xl backdrop-saturate-150 bg-[rgba(21,19,24,0.52)] transition-colors duration-150 ${
                     isSelected ? band.accentBorder : 'border-[#3a2e36] hover:border-[#f2a24c]/35'
                   }`}
                 >
@@ -155,11 +155,11 @@ export function VertentesSection({ activeBand, onSelectBand, onBookBand }: Verte
                     onClick={() => onSelectBand(band.id)}
                     className={`w-full text-left rounded-[18px] border p-5 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${band.accentRing} ${
                       isSelected
-                        ? `${band.accentBorder} bg-[#1d1820]`
-                        : 'border-[#3a2e36] bg-[#151318] hover:border-[#f2a24c]/40 hover:bg-[#1d1820]/70'
+                        ? `${band.accentBorder} backdrop-blur-xl backdrop-saturate-150 bg-[rgba(29,24,32,0.6)]`
+                        : 'border-[#3a2e36] backdrop-blur-xl backdrop-saturate-150 bg-[rgba(21,19,24,0.52)] hover:border-[#f2a24c]/40 hover:bg-[rgba(29,24,32,0.5)]'
                     }`}
                   >
-                    <div className="mb-4 aspect-[16/9] overflow-hidden rounded-[12px] border border-[#3a2e36] bg-[#1d1820]">
+                    <div className="mb-4 aspect-[16/9] overflow-hidden rounded-[12px] glass-panel-strong">
                       {!imageErrors[band.id] ? (
                         <img
                           src={band.stageImage}
@@ -193,7 +193,7 @@ export function VertentesSection({ activeBand, onSelectBand, onBookBand }: Verte
 
             <div
               id="repertorio"
-              className="lg:col-span-7 rounded-[22px] border border-[#3a2e36] bg-[#151318] p-6 sm:p-8 flex flex-col justify-between gap-8"
+              className="lg:col-span-7 rounded-[22px] glass-panel p-6 sm:p-8 flex flex-col justify-between gap-8"
             >
               <div className="space-y-6">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between border-b border-[#3a2e36] pb-6">

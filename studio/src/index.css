@@ -17,6 +17,11 @@
     --satira-accent: #f2a24c;
     --satira-accent-2: #ffcd83;
     --satira-btn-ink: #17100a;
+
+    --glass-tint: 21, 19, 24;
+    --glass-tint-strong: 29, 24, 32;
+    --glass-border: rgba(247, 239, 229, 0.1);
+    --glass-highlight: rgba(247, 239, 229, 0.14);
   }
 
   .font-band-grafia {
@@ -103,6 +108,51 @@
   );
 }
 
+/* Liquid glass: translucent frosted panels in the spirit of iOS/macOS, kept
+   on the site's existing dark + amber palette. Swaps in for the old flat
+   "border + solid bg" card pattern without changing any layout. */
+.glass-panel,
+.glass-panel-strong {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(247, 239, 229, 0.07), rgba(247, 239, 229, 0.015) 40%),
+    rgba(var(--glass-tint), 0.52);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 0 0 1px rgba(247, 239, 229, 0.02),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.glass-panel-strong {
+  background:
+    linear-gradient(180deg, rgba(247, 239, 229, 0.08), rgba(247, 239, 229, 0.02) 40%),
+    rgba(var(--glass-tint-strong), 0.6);
+}
+
+.glass-nav {
+  background: rgba(9, 9, 11, 0.45);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 -1px 0 rgba(247, 239, 229, 0.06);
+}
+
+/* Gentle fade + rise as each section enters the viewport. */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -111,6 +161,12 @@
   .animate-coastal-drift,
   .animate-sea-shimmer {
     animation: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   *,

@@ -1,6 +1,7 @@
-import { Guitar, Play } from 'lucide-react';
+import { Guitar, Instagram, Play } from 'lucide-react';
 import { AZTRAL_SHOW_FORMATS } from '../data/bands';
 import { BandWordmark } from './BandWordmark';
+import { SoundwaveLottie } from './SoundwaveLottie';
 
 interface AztralDestaqueProps {
   onBook: () => void;
@@ -72,7 +73,7 @@ export function AztralDestaque({ onBook }: AztralDestaqueProps) {
           <h3 className="text-sm font-semibold text-[#f7efe5]">Três formatos de show</h3>
           <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {AZTRAL_SHOW_FORMATS.map((format, idx) => (
-              <li key={format.id} className="rounded-[18px] border border-[#3a2e36] bg-[#151318] p-5 space-y-2">
+              <li key={format.id} className="rounded-[18px] glass-panel p-5 space-y-2">
                 <p className="font-mono-tabular text-xs text-amber-400">{String(idx + 1).padStart(2, '0')}</p>
                 <p className="text-lg font-bold text-[#f7efe5]">{format.name}</p>
                 <p className="text-xs font-medium text-amber-300/90">{format.lineup}</p>
@@ -87,7 +88,7 @@ export function AztralDestaque({ onBook }: AztralDestaqueProps) {
             <h3 className="text-sm font-semibold text-[#f7efe5]">Integrantes</h3>
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {MEMBERS.map((member) => (
-                <li key={member.name} className="rounded-[18px] border border-[#3a2e36] bg-[#151318] p-4 space-y-1">
+                <li key={member.name} className="rounded-[18px] glass-panel p-4 space-y-1">
                   <p className="text-base font-bold text-[#f7efe5]">{member.name}</p>
                   <p className="text-xs font-medium text-amber-300/90">{member.role}</p>
                   <p className="text-xs leading-relaxed text-[#b7aaa2]">{member.note}</p>
@@ -97,7 +98,7 @@ export function AztralDestaque({ onBook }: AztralDestaqueProps) {
           </div>
           <div className="space-y-4 lg:col-span-5">
             <h3 className="text-sm font-semibold text-[#f7efe5]">Estrutura própria</h3>
-            <p className="rounded-[18px] border border-[#3a2e36] bg-[#151318] p-4 text-sm leading-relaxed text-[#b7aaa2]">
+            <p className="rounded-[18px] glass-panel p-4 text-sm leading-relaxed text-[#b7aaa2]">
               Para bares, pubs e eventos de pequeno e médio porte, a banda leva o próprio som: 2 PAs, 1 retorno, 1 subgrave,
               mesa de 8 canais, amplificadores de guitarra e de baixo, 2 microfones de voz e 4 de bateria.
             </p>
@@ -129,9 +130,50 @@ export function AztralDestaque({ onBook }: AztralDestaqueProps) {
           ))}
         </div>
 
+        <div className="space-y-4">
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-[#f7efe5]">
+            Podcast &amp; exposição
+            <SoundwaveLottie className="h-5 w-5" />
+          </h3>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="overflow-hidden rounded-[18px] border border-[#3a2e36] bg-black lg:col-span-7 aspect-video">
+              <iframe
+                className="h-full w-full"
+                src="https://www.youtube.com/embed/igJc9N5oOaw"
+                title="Sons da Praia com Miguel Tavares - Entrevista Aztral"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+            <div className="space-y-3 lg:col-span-5">
+              <div className="rounded-[18px] glass-panel p-5 space-y-2">
+                <p className="flex items-center gap-1.5 text-sm font-semibold text-[#f7efe5]">
+                  <Play className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                  Sons da Praia com Miguel Tavares
+                </p>
+                <p className="text-sm leading-relaxed text-[#b7aaa2]">
+                  Entrevista da Aztral no podcast Sons da Praia, falando sobre a trajetória e os próximos passos da banda.
+                </p>
+              </div>
+              <a
+                href="https://www.instagram.com/reel/DZkQ-mRRVFE/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-[18px] glass-panel p-4 transition-colors hover:border-amber-400/40"
+              >
+                <Instagram className="h-4 w-4 flex-none text-amber-400" aria-hidden="true" />
+                <span className="text-sm font-medium text-[#f7efe5]">
+                  Salve do Detonautas pra Aztral &middot; ver reel no Instagram
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {PHOTOS.map((photo) => (
-            <div key={photo.src} className="overflow-hidden rounded-[18px] border border-[#3a2e36] bg-[#151318] aspect-[3/4]">
+            <div key={photo.src} className="overflow-hidden rounded-[18px] glass-panel aspect-[3/4]">
               <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover" />
             </div>
           ))}
