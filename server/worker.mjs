@@ -179,7 +179,7 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin');
     const allowedOrigin = env.SITE_ORIGIN;
-    const sasLive = origin === 'https://sas.notquitestock.com.br'
+    const sasLive = origin === 'https://aztral.notquitestock.com.br'
       && url.pathname === '/live' && request.method === 'GET';
     const headers = {
       'Cache-Control': 'no-store',

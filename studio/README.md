@@ -1,6 +1,6 @@
 # Site SAS
 
-A versão pública está em https://sas.notquitestock.com.br/. O Worker usa a pasta `sas/`
+A versão pública está em https://aztral.notquitestock.com.br/. O Worker usa a pasta `sas/`
 da branch `main` deste repositório, servida pelo Cloudflare. O Clube do Apoiador (contas com chave
 de acesso, avisos e ao vivo) roda no próprio SAS: as janelas ficam em `clube/clube-sas.js` (gerado com
 `npm run build:clube` na raiz) e o servidor em `server/worker.mjs` (`api-satira.notquitestock.com.br`).

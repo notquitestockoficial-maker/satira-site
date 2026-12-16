@@ -80,7 +80,7 @@ const L = ({ to, children }: { to: Pagina; children: ReactNode }) => <a classNam
 
 function Termos() {
   return <>
-    <p>Estes Termos valem para o site sas.notquitestock.com.br, das bandas Sátira, Aztral e Sintonize (juntas, “SAS”), em Caraguatatuba (SP). Ao criar uma conta, você concorda com eles.</p>
+    <p>Estes Termos valem para o site aztral.notquitestock.com.br, das bandas Sátira, Aztral e Sintonize (juntas, “SAS”), em Caraguatatuba (SP). Ao criar uma conta, você concorda com eles.</p>
     <H>1. O que o site oferece</H>
     <p>Informações sobre as bandas, agenda de shows, pedidos de orçamento enviados pelo WhatsApp, prévias de vestuário, o Clube do Apoiador e uma conta pessoal para guardar seus dados de contato e endereço.</p>
     <H>2. Sua conta</H>
