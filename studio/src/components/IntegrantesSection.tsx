@@ -202,19 +202,25 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
                 {calendarData.days.map((day) => {
                   if (day.event) {
                     const evs = eventsByDate.get(day.iso) || [day.event];
+                    const horario = (e: AgendaShow) => e.time ? e.time.replace(':', 'h').replace(/h00$/, 'h') : 'horário a confirmar';
+                    const dica = evs.map((e) => `${horario(e)} · ${e.title}`).join(' | ');
                     return (
                       <button
                         type="button"
                         key={day.iso}
                         onClick={() => setAberto(evs)}
-                        aria-label={`${formatShortBrDate(day.iso)}: ${evs.map((e) => `${e.title}, ${e.place}`).join('; ')}. Ver detalhes`}
-                        className={`flex h-11 sm:h-12 flex-col items-center justify-center rounded-xl border ${activeBand.accentBorder} ${activeBand.accentSubtleBg} text-[#f7efe5] hover:brightness-110 transition-all cursor-pointer`}
+                        title={dica}
+                        aria-label={`${formatShortBrDate(day.iso)}: ${evs.map((e) => `${e.title}, ${horario(e)}, ${e.place}`).join('; ')}. Ver detalhes`}
+                        className={`group flex h-11 sm:h-12 flex-col items-center justify-center rounded-xl border ${activeBand.accentBorder} ${activeBand.accentSubtleBg} text-[#f7efe5] hover:brightness-110 transition-all cursor-pointer`}
                       >
                         <span className="font-mono-tabular text-xs font-bold leading-none">
                           {day.dayNumber}
                         </span>
-                        <span className={`mt-1 text-[10px] font-semibold leading-none ${activeBand.accentText}`}>
+                        <span className={`mt-1 text-[10px] font-semibold leading-none ${activeBand.accentText} group-hover:hidden`}>
                           {evs.length > 1 ? `${evs.length} shows` : 'Show'}
+                        </span>
+                        <span className={`mt-1 hidden text-[10px] font-semibold leading-none ${activeBand.accentText} group-hover:block`}>
+                          {evs.length > 1 ? `${evs.length}×` : horario(evs[0])}
                         </span>
                       </button>
                     );

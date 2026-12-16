@@ -48,9 +48,19 @@ export function AgendaEditor({ shows, onChange }: AgendaEditorProps) {
     }
     const editando = !!form.id;
     if (await enviar('POST', form)) {
-      setMsg({ tipo: 'ok', texto: editando ? 'Show atualizado na agenda.' : 'Show publicado na agenda.' });
-      setForm(vazio);
+      setMsg({ tipo: 'ok', texto: editando ? 'Show atualizado na agenda.' : 'Show publicado na agenda. Local e banda ficaram preenchidos pra agilizar o próximo.' });
+      // Ao publicar um show novo (não editar), mantém banda/local/endereço preenchidos — é comum
+      // lançar vários shows seguidos na mesma banda/local, e assim só muda data, horário e nome.
+      setForm(editando ? vazio : { ...vazio, band: form.band, place: form.place, address: form.address });
     }
+  };
+
+  /** Pré-preenche o formulário com os dados de um show já publicado, mas sem o id —
+   * salvar cria um show novo (igual ao original, pronto pra só ajustar data/horário/nome). */
+  const duplicar = (s: AgendaShow) => {
+    setForm({ id: '', date: '', time: s.time || '', band: s.band, title: s.title, place: s.place, address: s.address || '', link: '' });
+    setMsg(null);
+    document.getElementById('agenda-editor')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const campo = 'w-full rounded-xl border border-[#3a2e36] bg-[#0d0b0e] px-3 py-3 text-base text-[#f7efe5] focus:border-[#f2a24c] focus:outline-none';
@@ -64,7 +74,7 @@ export function AgendaEditor({ shows, onChange }: AgendaEditorProps) {
       </div>
       <form onSubmit={salvar} className="grid gap-3 sm:grid-cols-2">
         <label className="grid gap-1 text-sm font-medium text-[#f7efe5]">Data
-          <input type="date" required className={campo} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
+          <input type="date" required autoFocus className={campo} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
         </label>
         <label className="grid gap-1 text-sm font-medium text-[#f7efe5]">Horário
           <input type="time" className={campo} value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })} />
@@ -109,6 +119,10 @@ export function AgendaEditor({ shows, onChange }: AgendaEditorProps) {
                   <button type="button" className="min-h-[40px] rounded-full border border-[#3a2e36] px-4 text-sm text-[#f7efe5] cursor-pointer"
                     onClick={() => { setForm({ id: s.id || '', date: s.date, time: s.time || '', band: s.band, title: s.title, place: s.place, address: s.address || '', link: s.link || '' }); setMsg(null); document.getElementById('agenda-editor')?.scrollIntoView({ behavior: 'smooth' }); }}>
                     Editar
+                  </button>
+                  <button type="button" className="min-h-[40px] rounded-full border border-[#3a2e36] px-4 text-sm text-[#f7efe5] cursor-pointer"
+                    onClick={() => duplicar(s)} title="Começa um show novo com os mesmos dados, só mudando a data">
+                    Duplicar
                   </button>
                   <button type="button" className="min-h-[40px] rounded-full border border-red-500/60 px-4 text-sm text-red-300 cursor-pointer"
                     onClick={async () => { if (window.confirm(`Tirar "${s.title}" da agenda?`) && await enviar('DELETE', { id: s.id })) setMsg({ tipo: 'ok', texto: 'Show removido.' }); }}>
