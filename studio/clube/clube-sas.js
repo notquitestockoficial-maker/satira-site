@@ -1,6 +1,6 @@
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
 
-const apiOrigin = 'https://api-satira.notquitestock.com.br';
+const apiOrigin = 'https://api.aztral.com.br';
 const select = (selector, parent = document) => parent.querySelector(selector);
 
 // Clube do Apoiador no SAS: as janelas são criadas aqui para não depender do React.
