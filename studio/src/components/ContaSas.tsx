@@ -6,7 +6,7 @@ import { AnimatedIcon } from './AnimatedIcon';
 /* Conta do site SAS: e-mail e senha, no mesmo padrão da conta do Coelho Motorsport.
    A sessão fica num cookie HttpOnly do domínio api-satira; nenhum dado da conta fica guardado no navegador. */
 
-const API = 'https://api-satira.notquitestock.com.br/conta';
+const API = 'https://api.aztral.com.br/conta';
 
 export interface Endereco { cep: string; street: string; number: string; complement: string; neighborhood: string; city: string; state: string }
 export interface Usuario { id: string; name: string; email: string; phone: string; address: Endereco | null; marketing: boolean; createdAt: number }

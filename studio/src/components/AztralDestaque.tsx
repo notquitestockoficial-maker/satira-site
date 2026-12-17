@@ -11,13 +11,13 @@ interface AztralDestaqueProps {
 
 const VIDEOS = [
   {
-    src: 'https://api-satira.notquitestock.com.br/midia/aztral_acustico_aos_riffs.mp4',
+    src: 'https://api.aztral.com.br/midia/aztral_acustico_aos_riffs.mp4',
     poster: '/src/assets/images/aztral_acustico_aos_riffs.jpg',
     title: 'Do Acústico aos Riffs de Guitarra',
     caption: 'Vídeo de divulgação do formato que começa acústico e termina elétrico.',
   },
   {
-    src: 'https://api-satira.notquitestock.com.br/midia/aztral_ao_vivo.mp4',
+    src: 'https://api.aztral.com.br/midia/aztral_ao_vivo.mp4',
     poster: '/src/assets/images/aztral_ao_vivo.jpg',
     title: 'Aztral ao vivo',
     caption: 'Show elétrico da Aztral ao ar livre.',

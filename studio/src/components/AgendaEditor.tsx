@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { AgendaShow } from '../data/bands';
 
-export const CLUBE_API = 'https://api-satira.notquitestock.com.br';
+export const CLUBE_API = 'https://api.aztral.com.br';
 const BANDS = ['Aztral', 'Sátira', 'Sintonize'];
 
 interface AgendaEditorProps {
