@@ -178,7 +178,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin');
-    const allowedOrigin = env.SITE_ORIGIN;
+    const allowedOrigins = [env.SITE_ORIGIN, 'https://aztral.com.br', 'https://www.aztral.com.br', 'https://sas.notquitestock.com.br', 'https://aztral.notquitestock.com.br'];
+    const allowedOrigin = allowedOrigins.includes(origin) ? origin : env.SITE_ORIGIN;
     const sasLive = origin === 'https://aztral.notquitestock.com.br'
       && url.pathname === '/live' && request.method === 'GET';
     const headers = {
@@ -192,7 +193,7 @@ export default {
       'Cross-Origin-Resource-Policy': 'same-site',
       Vary: 'Origin'
     };
-    if (origin === allowedOrigin || sasLive) {
+    if (allowedOrigins.includes(origin) || sasLive) {
       headers['Access-Control-Allow-Origin'] = origin;
       headers['Access-Control-Allow-Credentials'] = 'true';
     }
@@ -219,7 +220,7 @@ export default {
       const ready = !!env.DOCUMENT_KEY && !!env.MEMBERS;
       return response({ ready, push: !!env.VAPID_PUBLIC && !!env.VAPID_PRIVATE }, ready ? 200 : 503);
     }
-    if (origin !== allowedOrigin && !sasLive) return response({ error: 'Origem não autorizada.' }, 403);
+    if (!allowedOrigins.includes(origin) && !sasLive) return response({ error: 'Origem não autorizada.' }, 403);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: {
       ...headers,
       'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
