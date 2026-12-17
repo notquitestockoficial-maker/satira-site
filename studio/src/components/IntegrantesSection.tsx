@@ -1,3 +1,4 @@
+import { useConta } from './ContaSas';
 import { Venues } from './SasViews';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EventoCard } from './EventoCard';
@@ -46,13 +47,15 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
       .then((j) => { if (j && Array.isArray(j.shows)) setApiShows(j.shows); })
       .catch(() => { /* sem API: fica a agenda fixa */ });
   }, []);
+  const { usuario } = useConta();
+  useEffect(() => { carregar(); }, [carregar]);
+  // Confere a permissão de novo sempre que alguém entra ou sai da conta (sem precisar recarregar a página).
   useEffect(() => {
-    carregar();
     fetch(CLUBE_API + '/session', { credentials: 'include', cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => setAdmin(!!j?.admin))
-      .catch(() => {});
-  }, [carregar]);
+      .catch(() => setAdmin(false));
+  }, [usuario?.id]);
 
   const shows = useMemo(() => {
     const chave = (x: AgendaShow) => `${x.date}|${x.title.toLowerCase()}`;
@@ -274,6 +277,11 @@ export function IntegrantesSection({ activeBand, onSelectDateForBooking }: Integ
         {aberto && <EventoCard shows={aberto} hojeIso={todayIso} onClose={fecharCard} />}
 
         {admin && <AgendaEditor shows={apiShows} onChange={carregar} />}
+        {!admin && usuario && (
+          <p className="mt-4 text-xs text-zinc-400">
+            Conectado como {usuario.email}. Esta conta não está liberada para editar a agenda; fale com a equipe do site.
+          </p>
+        )}
 
         <div id="palcos" className="border-t border-[#3a2e36] pt-12">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
