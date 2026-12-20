@@ -217,6 +217,7 @@ const A = {
     if (b.confirm !== 'EXCLUIR') throw new ContaError(400, 'Digite EXCLUIR para confirmar.');
     const db = c.env.MEMBERS;
     await db.batch([db.prepare('DELETE FROM conta_sessoes WHERE conta_id = ?').bind(u.id), db.prepare('DELETE FROM conta_consentimentos WHERE conta_id = ?').bind(u.id),
+      db.prepare('DELETE FROM depoimentos WHERE autor_id = ?').bind(u.id),
       db.prepare('DELETE FROM contas WHERE id = ?').bind(u.id)]);
     return [{ ok: true, user: null }, 200, ''];
   }

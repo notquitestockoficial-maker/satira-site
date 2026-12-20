@@ -172,7 +172,21 @@ function agendaShow(data) {
   return { date, time, band, title, place, address, link };
 }
 
-export { documentNumber, pushEndpoint, agendaShow };
+function nomeCurto(nome) {
+  const partes = String(nome || 'Fã').trim().split(/\s+/);
+  return (partes[0].slice(0, 20) + (partes.length > 1 ? ' ' + partes.at(-1)[0].toUpperCase() + '.' : '')) || 'Fã';
+}
+function depoimento(data) {
+  const texto = typeof data.texto === 'string' ? data.texto.normalize('NFC').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').replace(/\n{3,}/g, '\n\n').trim() : '';
+  if (texto.length < 10 || texto.length > 600) return 'Escreva de 10 a 600 caracteres.';
+  if (/(https?:\/\/|www\.|\.com\b|\.br\b)/i.test(texto)) return 'Links não são permitidos nos depoimentos.';
+  const show = typeof data.show === 'string' ? data.show.trim().slice(0, 80) : '';
+  const nota = data.nota == null || data.nota === '' ? null : Number(data.nota);
+  if (nota !== null && !(Number.isInteger(nota) && nota >= 1 && nota <= 5)) return 'Nota inválida.';
+  return { texto, show, nota };
+}
+
+export { documentNumber, pushEndpoint, agendaShow, depoimento, nomeCurto };
 
 export default {
   async fetch(request, env) {
@@ -250,6 +264,12 @@ export default {
         return response({ shows: results });
       }
       if (route === 'GET /conta') return rotaConta(request, env, response);
+      if (route === 'GET /depoimentos') {
+        const quem = await contaAtual(request, env) ?? await getMember();
+        const { results } = await db.prepare('SELECT id, autor_id, nome, texto, show, nota, criado FROM depoimentos ORDER BY criado DESC LIMIT 60').all();
+        return response({ admin: isAdmin(env, quem), podeEnviar: !!quem,
+          items: results.map(r => ({ id: r.id, nome: r.nome, texto: r.texto, show: r.show, nota: r.nota, criado: r.criado, meu: !!quem && r.autor_id === quem.id })) });
+      }
       if (route === 'GET /session') {
         const member = await getMember();
         return response({ member, admin: isAdmin(env, member) || isAdmin(env, await contaAtual(request, env)), discount: member ? env.DESCONTO || null : null, pushKey: env.VAPID_PRIVATE ? env.VAPID_PUBLIC || null : null });
@@ -348,6 +368,27 @@ export default {
           place = excluded.place, address = excluded.address, link = excluded.link, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
           .bind(id, show.date, show.time, show.band, show.title, show.place, show.address, show.link, member.id, Date.now()).run();
         return response({ show: { id, ...show } });
+      }
+      if (route === 'POST /depoimentos' || route === 'DELETE /depoimentos') {
+        const quem = await contaAtual(request, env) ?? await getMember();
+        if (!quem) return response({ error: 'Entre na sua conta para deixar seu depoimento.' }, 401);
+        if (request.method === 'DELETE') {
+          if (typeof data.id !== 'string' || !/^[\w-]{8,40}$/.test(data.id)) return response({ error: 'Depoimento inválido.' }, 400);
+          const alvo = await db.prepare('SELECT autor_id FROM depoimentos WHERE id = ?').bind(data.id).first();
+          if (!alvo) return response({});
+          if (alvo.autor_id !== quem.id && !isAdmin(env, quem)) return response({ error: 'Você só pode apagar o seu depoimento.' }, 403);
+          await db.prepare('DELETE FROM depoimentos WHERE id = ?').bind(data.id).run();
+          return response({});
+        }
+        const dep = depoimento(data);
+        if (typeof dep === 'string') return response({ error: dep }, 400);
+        const dia = Date.now() - 86400000;
+        const { n } = await db.prepare('SELECT COUNT(*) AS n FROM depoimentos WHERE autor_id = ? AND criado > ?').bind(quem.id, dia).first();
+        if (n >= 3) return response({ error: 'Você já enviou 3 depoimentos hoje. Volte amanhã.' }, 429);
+        const id = crypto.randomUUID(), criado = Date.now(), nome = nomeCurto(quem.name);
+        await db.prepare('INSERT INTO depoimentos (id, autor_id, nome, texto, show, nota, criado) VALUES (?, ?, ?, ?, ?, ?, ?)')
+          .bind(id, quem.id, nome, dep.texto, dep.show, dep.nota, criado).run();
+        return response({ item: { id, nome, ...dep, criado, meu: true } }, 201);
       }
       if (route === 'POST /subscription' || route === 'DELETE /subscription') {
         const member = await getMember();

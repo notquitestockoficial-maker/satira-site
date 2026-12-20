@@ -17,7 +17,12 @@
     />
     <link rel="canonical" href="https://aztral.com.br/" />
     <link rel="stylesheet" href="/assets/clube-sas.css" />
-    <link rel="apple-touch-icon" href="/src/assets/images/clube-192.png" />
+    <link rel="stylesheet" href="/assets/aztral-video.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/aztral-favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/aztral-favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/aztral-favicon-512.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/aztral-apple-touch-icon.png" />
     <meta property="og:url" content="https://aztral.com.br/" />
     <meta property="og:image" content="https://aztral.com.br/src/assets/images/hero_aztral_sunset_1797033818760.jpg" />
     <meta property="og:image:width" content="1376" />
@@ -33,8 +38,30 @@
     />
   </head>
   <body class="bg-[#09090b] text-[#f7efe5] antialiased overflow-x-hidden selection:bg-[#f2a24c]/25 selection:text-[#ffcd83]">
+    <section class="aztral-video-hero" aria-labelledby="aztral-video-title">
+      <div class="aztral-video-hero__inner">
+        <div>
+          <p class="aztral-video-hero__eyebrow">Aztral acústico</p>
+          <h1 id="aztral-video-title">Aperta o play.<br />Sente o som.</h1>
+          <p class="aztral-video-hero__copy">Um registro acústico da Aztral para conhecer a energia da banda antes do próximo show.</p>
+          <div class="aztral-video-hero__meta" aria-label="Detalhes do vídeo">
+            <span>Vídeo vertical</span>
+            <span>1 min 49 s</span>
+            <span>Com som</span>
+          </div>
+        </div>
+        <div class="aztral-video-card" data-aztral-video>
+          <video data-src="/assets/aztral-acustico.mp4" poster="/assets/aztral-acustico-poster.jpg" preload="none" playsinline aria-label="Vídeo Aztral Acústico"></video>
+          <button class="aztral-video-card__play" type="button" data-aztral-video-play aria-label="Assistir ao vídeo Aztral Acústico com som">
+            <span class="aztral-video-card__icon" aria-hidden="true">▶</span>
+            <span>Assistir com som</span>
+          </button>
+        </div>
+      </div>
+    </section>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/assets/aztral-video.js" vite-ignore></script>
     <script type="module" src="/assets/clube-sas.js" vite-ignore></script>
   </body>
 </html>

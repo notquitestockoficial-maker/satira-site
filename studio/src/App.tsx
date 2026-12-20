@@ -14,6 +14,7 @@ import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
 import { WhatsAppFlutuante } from './components/WhatsAppFlutuante';
 import { Reveal } from './components/Reveal';
+import { DepoimentosSection } from './components/DepoimentosSection';
 
 export default function App() {
   const [selectedBandId, setSelectedBandId] = useState<BandId>('aztral');
@@ -75,6 +76,10 @@ export default function App() {
               activeBand={activeBand}
               onSelectDateForBooking={handleSelectDateFromAgenda}
             />
+          </Reveal>
+
+          <Reveal>
+            <DepoimentosSection />
           </Reveal>
 
           <Reveal>
