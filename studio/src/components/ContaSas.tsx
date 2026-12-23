@@ -10,7 +10,8 @@ const API = 'https://api.aztral.com.br/conta';
 
 export interface Endereco { cep: string; street: string; number: string; complement: string; neighborhood: string; city: string; state: string }
 export interface Usuario { id: string; name: string; email: string; phone: string; address: Endereco | null; marketing: boolean; createdAt: number }
-type Tela = 'entrar' | 'criar' | 'conta' | 'senha' | 'endereco' | 'excluir';
+type Tela = 'entrar' | 'criar' | 'conta' | 'senha' | 'endereco' | 'excluir' | 'redefinir';
+let tokenRedefinir = '';
 
 let estado: { carregado: boolean; disponivel: boolean; usuario: Usuario | null } = { carregado: false, disponivel: true, usuario: null };
 const ouvintes = new Set<() => void>();
@@ -169,6 +170,12 @@ export function ContaDialog() {
       void carregarConta();
     };
     window.addEventListener('sas-conta', abrir);
+    const q = new URLSearchParams(location.search), t = q.get('redefinir') ?? '';
+    if (/^[a-f0-9]{64}$/.test(t)) {
+      tokenRedefinir = t; q.delete('redefinir');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+      setTela('redefinir');
+    }
     return () => window.removeEventListener('sas-conta', abrir);
   }, []);
 
@@ -210,7 +217,7 @@ export function ContaDialog() {
 
   if (!visivel) return null;
 
-  const titulos: Record<Tela, string> = { entrar: 'Entrar', criar: 'Criar conta', conta: 'Minha conta', senha: 'Mudar senha', endereco: 'Endereço', excluir: 'Excluir conta' };
+  const titulos: Record<Tela, string> = { entrar: 'Entrar', criar: 'Criar conta', conta: 'Minha conta', senha: 'Mudar senha', endereco: 'Endereço', excluir: 'Excluir conta', redefinir: 'Criar nova senha' };
 
   let corpo: ReactNode;
   if (!disponivel) {
@@ -286,6 +293,16 @@ export function ContaDialog() {
           <p className="text-xs text-[#e0d1c9]/70">Conta criada em {new Date(usuario.createdAt).toLocaleDateString('pt-BR')}. Veja a <a className={link} href="#politica-de-privacidade">Política de Privacidade</a>.</p>
         </div>
       </div>
+    );
+  } else if (visivel === 'redefinir') {
+    corpo = (
+      <form className="space-y-4" onSubmit={enviar(d => d.newPassword !== d.confirm ? 'As duas senhas não são iguais.' : ({ action: 'reset-password', token: tokenRedefinir, newPassword: d.newPassword }),
+        () => { tokenRedefinir = ''; setTela('conta'); setAviso('Senha criada. Você já está conectado.'); })}>
+        <p className="text-sm text-[#e0d1c9]">Escolha uma senha nova para a sua conta. Este link vale uma vez só.</p>
+        <Senha label="Nova senha" name="newPassword" nova />
+        <Senha label="Repita a nova senha" name="confirm" nova />
+        <button className={botao} disabled={enviando}>{enviando ? 'Salvando…' : 'Salvar nova senha'}</button>
+      </form>
     );
   } else if (visivel === 'senha') {
     corpo = (

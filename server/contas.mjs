@@ -204,6 +204,24 @@ const A = {
     if (changed.meta.changes !== 1) throw new ContaError(409, 'A senha já foi alterada. Entre novamente.');
     return [{ ok: true, user: view(u) }, 200, token];
   },
+  async 'reset-password'(c, b) {
+    const token = typeof b.token === 'string' && /^[a-f0-9]{64}$/.test(b.token) ? b.token : null;
+    await limit(c, 'reset-password', { minutes: 15, ip: 20, subject: token ?? 'x', subjectMax: 5 });
+    if (!token) throw new ContaError(400, 'Link de redefinição inválido. Peça um novo à equipe.');
+    const db = c.env.MEMBERS, now = Date.now(), th = await tokenHash(token);
+    const r = await db.prepare('SELECT conta_id FROM conta_redefinicoes WHERE token_hash = ? AND expires_at > ?').bind(th, now).first();
+    if (!r) throw new ContaError(410, 'Este link expirou ou já foi usado. Peça um novo à equipe.');
+    const hash = await hashPassword(readPassword(b.newPassword), c.env), sess = randomToken();
+    const [used] = await db.batch([
+      db.prepare('DELETE FROM conta_redefinicoes WHERE token_hash = ?').bind(th),
+      db.prepare('UPDATE contas SET password_hash = ?, updated_at = ? WHERE id = ?').bind(hash, now, r.conta_id),
+      db.prepare('DELETE FROM conta_sessoes WHERE conta_id = ?').bind(r.conta_id),
+      db.prepare('DELETE FROM conta_redefinicoes WHERE conta_id = ? OR expires_at <= ?').bind(r.conta_id, now),
+      db.prepare('INSERT INTO conta_sessoes (token_hash, conta_id, expires_at) VALUES (?, ?, ?)').bind(await tokenHash(sess), r.conta_id, now + SESSION_SECONDS * 1000)
+    ]);
+    if (used.meta.changes !== 1) throw new ContaError(410, 'Este link expirou ou já foi usado. Peça um novo à equipe.');
+    return [{ ok: true, user: view(await byId(c, r.conta_id)) }, 200, sess];
+  },
   async export(c) {
     const u = await requireUser(c);
     await limit(c, 'export', { minutes: 60, ip: 20, subject: u.id, subjectMax: 10 });
@@ -217,7 +235,7 @@ const A = {
     if (b.confirm !== 'EXCLUIR') throw new ContaError(400, 'Digite EXCLUIR para confirmar.');
     const db = c.env.MEMBERS;
     await db.batch([db.prepare('DELETE FROM conta_sessoes WHERE conta_id = ?').bind(u.id), db.prepare('DELETE FROM conta_consentimentos WHERE conta_id = ?').bind(u.id),
-      db.prepare('DELETE FROM depoimentos WHERE autor_id = ?').bind(u.id),
+      db.prepare('DELETE FROM depoimentos WHERE autor_id = ?').bind(u.id), db.prepare('DELETE FROM conta_redefinicoes WHERE conta_id = ?').bind(u.id),
       db.prepare('DELETE FROM contas WHERE id = ?').bind(u.id)]);
     return [{ ok: true, user: null }, 200, ''];
   }
