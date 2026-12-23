@@ -10,11 +10,11 @@ const token = randomBytes(32).toString('hex');
 const hash = createHash('sha256').update(token).digest('hex');
 const exp = Date.now() + 60 * 60 * 1000;
 const file = 'server/.link-senha.tmp.sql';
-writeFileSync(file, `INSERT INTO conta_redefinicoes (token_hash, conta_id, expires_at) SELECT '${hash}', id, ${exp} FROM contas WHERE email = '${email}';\nSELECT changes() AS criadas;`);
+writeFileSync(file, `INSERT INTO conta_redefinicoes (token_hash, conta_id, expires_at) SELECT '${hash}', id, ${exp} FROM contas WHERE email = '${email}';`);
 let out;
 try { out = execFileSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['wrangler', 'd1', 'execute', 'satira-clube', '--remote', '--file', file, '--yes', '--json'], { encoding: 'utf8', shell: process.platform === 'win32' }); }
 finally { unlinkSync(file); }
-const criadas = JSON.parse(out.slice(out.indexOf('['))).flatMap(r => r.results || []).find(r => 'criadas' in r)?.criadas;
+const criadas = JSON.parse(out.slice(out.indexOf('[')))[0]?.meta?.changes;
 if (criadas !== 1) { console.error('Nenhuma conta encontrada com esse e-mail.'); process.exit(2); }
 console.log('Link (vale 1 hora, uso único):');
 console.log('https://aztral.com.br/?redefinir=' + token);
